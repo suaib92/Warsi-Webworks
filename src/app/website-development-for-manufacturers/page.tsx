@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import InternalLinks from "@/components/seo/InternalLinks";
 
 export const metadata: Metadata = {
   title: "Website Development for Manufacturers | B2B Wholesale Portals",
-  description: "Enterprise-grade website development for manufacturers and factories. We build B2B eCommerce portals, product catalogs, and scalable digital architectures.",
+  description: "Enterprise website development for manufacturers and factories. We build B2B eCommerce portals, product catalogs, and scalable digital architectures.",
   alternates: {
     canonical: "https://warsiwebworks.com/website-development-for-manufacturers"
   },
@@ -15,7 +15,12 @@ export const metadata: Metadata = {
     url: "https://warsiwebworks.com/website-development-for-manufacturers",
     siteName: "Warsi WebWorks",
     type: "website",
-  }
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "Website Development for Manufacturers | B2B Wholesale Portals",
+    description: "Enterprise website development for manufacturers and factories. We build B2B eCommerce portals, product catalogs, and scalable digital architectures.",
+  },
 };
 
 export default function ManufacturersWebsiteDevelopment() {
@@ -77,6 +82,14 @@ export default function ManufacturersWebsiteDevelopment() {
             "@type": "Answer",
             "text": "Absolutely. We engineer secure B2B wholesale portals featuring custom pricing tiers, bulk ordering interfaces, RFQ (Request for Quote) systems, and multi-currency support designed specifically for large-scale manufacturing operations."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you handle catalogs with thousands of products?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We use Headless CMS architectures and advanced database indexing (like Algolia or Elasticsearch) integrated into Next.js. This ensures that even if you have 50,000 SKUs, a user can search, filter by highly specific technical attributes, and view product pages instantly, without the agonizing loading times typical of older platforms."
+          }
         }
       ]
     }
@@ -104,7 +117,7 @@ export default function ManufacturersWebsiteDevelopment() {
 
         <section className="prose prose-invert max-w-none mb-16 space-y-6 text-text-body text-lg leading-relaxed">
           <p>
-            The manufacturing industry has fundamentally shifted. Gone are the days when a factory could rely solely on trade shows, cold calling, and print catalogs to secure international contracts. Today's B2B procurement officers start their search online. If your digital presence fails to accurately reflect the scale, quality, and reliability of your physical operations, you are losing massive contracts to competitors who have embraced digital transformation.
+            The manufacturing industry has fundamentally shifted. Gone are the days when a factory could rely solely on trade shows, cold calling, and print catalogs to secure international contracts. Today&apos;s B2B procurement officers start their search online. If your digital presence fails to accurately reflect the scale, quality, and reliability of your physical operations, you are losing massive contracts to competitors who have embraced digital transformation.
           </p>
           <p>
             <strong>Website development for manufacturers</strong> requires a drastically different approach than standard retail web design. B2B buying cycles are long, complex, and involve multiple stakeholders. Your website must serve as a comprehensive, authoritative resource that answers technical questions, demonstrates manufacturing capacity, and seamlessly facilitates Request for Quotes (RFQs). At Warsi WebWorks, we engineer industrial platforms that digitize your entire catalog and turn your website into your most profitable sales channel.
@@ -179,14 +192,14 @@ export default function ManufacturersWebsiteDevelopment() {
               If you manufacture hundreds or thousands of specific parts, optimizing each page manually is impossible. We employ <strong>Programmatic SEO</strong> to automatically generate highly optimized landing pages for every single SKU, category, and material type in your inventory.
             </p>
             <p>
-              When an engineer searches for a highly specific term like "custom forged aluminum bracket manufacturer," our architecture ensures your exact product page appears. We implement comprehensive Product and Organization Schema Markup, making your technical data instantly readable by Google's algorithms. This long-tail strategy captures highly qualified traffic—buyers who know exactly what they want and are ready to issue a purchase order.
+              When an engineer searches for a highly specific term like &quot;custom forged aluminum bracket manufacturer,&quot; our architecture ensures your exact product page appears. We implement comprehensive Product and Organization Schema Markup, making your technical data instantly readable by Google&apos;s algorithms. This long-tail strategy captures highly qualified traffic—buyers who know exactly what they want and are ready to issue a purchase order.
             </p>
           </div>
         </section>
 
         <section className="mb-16">
           <div className="bg-surface/50 border-l-4 border-accent rounded-r-[12px] p-8 italic text-text-body text-lg">
-            "We had a great product but our 15-year-old website was holding us back from international markets. Warsi WebWorks built us a Next.js platform that digitized our entire 2,000-item catalog. Within six months, our organic RFQs from the US and European markets increased by over 400%. The site paid for itself with the first major export contract."
+            &quot;We had a great product but our 15-year-old website was holding us back from international markets. Warsi WebWorks built us a Next.js platform that digitized our entire 2,000-item catalog. Within six months, our organic RFQs from the US and European markets increased by over 400%. The site paid for itself with the first major export contract.&quot;
             <span className="block mt-6 font-semibold text-text-primary not-italic">— Managing Director, Auto Parts Manufacturing Co.</span>
           </div>
         </section>
@@ -263,7 +276,7 @@ export default function ManufacturersWebsiteDevelopment() {
         <div className="mt-16 text-center bg-card border border-border-subtle rounded-[24px] p-12">
           <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-6">Ready to Digitize Your Factory?</h2>
           <p className="text-xl text-text-body mb-8 max-w-2xl mx-auto">
-            Don't let outdated technology cost you international contracts. Partner with Warsi WebWorks to build an enterprise B2B platform that scales your global sales.
+            Don&apos;t let outdated technology cost you international contracts. Partner with Warsi WebWorks to build an enterprise B2B platform that scales your global sales.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/contact" className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white font-bold px-8 py-4 rounded-[8px] transition-all duration-300">

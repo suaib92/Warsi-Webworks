@@ -1,12 +1,35 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "About Warsi WebWorks | Enterprise Digital Engineering & Consulting",
   description: "Warsi WebWorks is a premium digital engineering studio. We build enterprise React applications, Next.js architectures, and programmatic SEO solutions for ambitious businesses.",
   alternates: {
     canonical: "https://warsiwebworks.com/about",
+  },
+  openGraph: {
+    title: "About Warsi WebWorks | Enterprise Digital Engineering & Consulting",
+    description: "Learn about Warsi WebWorks — a premium digital engineering studio building enterprise React applications, Next.js architectures, and programmatic SEO solutions.",
+    url: "https://warsiwebworks.com/about",
+    siteName: "Warsi WebWorks",
+    locale: "en_US",
+    type: "website",
+    images: [
+      {
+        url: "https://warsiwebworks.com/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "About Warsi WebWorks - Premium Digital Engineering Studio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Warsi WebWorks | Enterprise Digital Engineering & Consulting",
+    description: "Learn about Warsi WebWorks — a premium digital engineering studio building enterprise React applications, Next.js architectures, and programmatic SEO solutions.",
+    images: ["https://warsiwebworks.com/og-image.png"],
   },
 };
 
@@ -51,6 +74,10 @@ export default function About() {
       
       {/* Hero Section */}
       <div className="container mx-auto px-6 md:px-12 max-w-5xl mb-24">
+        <Breadcrumbs items={[
+          { name: "Home", url: "/" },
+          { name: "About", url: "/about" }
+        ]} />
         <p className="text-text-muted font-semibold tracking-[0.08em] uppercase text-[11px] mb-4">The Studio</p>
         <h1 className="text-5xl md:text-7xl font-bold text-text-primary tracking-tighter mb-8 leading-tight">
           Engineering Digital Dominance.
@@ -77,7 +104,7 @@ export default function About() {
             <div>
               <h3 className="text-2xl font-bold text-text-primary mb-4">1. Code as a Business Asset</h3>
               <p className="text-text-body text-lg leading-relaxed mb-4">
-                We believe that software should be an appreciating asset, not a depreciating expense. When we write code, we are building proprietary intellectual property for your company. We strictly utilize modern, enterprise-grade stacks—Next.js, React, Node.js, and TypeScript. By enforcing rigorous typing, building atomic design systems, and writing modular components, we ensure your codebase can scale infinitely without requiring a costly "tear down and rebuild" two years later.
+                We believe that software should be an appreciating asset, not a depreciating expense. When we write code, we are building proprietary intellectual property for your company. We strictly utilize modern, enterprise-grade stacks—Next.js, React, Node.js, and TypeScript. By enforcing rigorous typing, building atomic design systems, and writing modular components, we ensure your codebase can scale infinitely without requiring a costly &quot;tear down and rebuild&quot; two years later.
               </p>
             </div>
             
@@ -91,7 +118,7 @@ export default function About() {
             <div>
               <h3 className="text-2xl font-bold text-text-primary mb-4">3. Data-Driven Search Dominance</h3>
               <p className="text-text-body text-lg leading-relaxed mb-4">
-                We do not "guess" what will rank on Google. Search algorithms are mathematical constructs, and we treat SEO as a data science discipline. By implementing sophisticated JSON-LD Schema architectures and executing programmatic SEO strategies, we feed search engines exactly the semantic entity data they require to categorize your business as the ultimate topical authority in your sector.
+                We do not &quot;guess&quot; what will rank on Google. Search algorithms are mathematical constructs, and we treat SEO as a data science discipline. By implementing sophisticated JSON-LD Schema architectures and executing programmatic SEO strategies, we feed search engines exactly the semantic entity data they require to categorize your business as the ultimate topical authority in your sector.
               </p>
             </div>
             
@@ -122,10 +149,10 @@ export default function About() {
             
             <div className="prose prose-invert text-text-body text-lg max-w-none">
               <p>
-                Suaib founded Warsi WebWorks to bridge a critical gap he observed in the digital services market: businesses were being forced to choose between highly creative design agencies that couldn't write scalable code, and rigid software firms that didn't understand conversion psychology or SEO.
+                Suaib founded Warsi WebWorks to bridge a critical gap he observed in the digital services market: businesses were being forced to choose between highly creative design agencies that couldn&apos;t write scalable code, and rigid software firms that didn&apos;t understand conversion psychology or SEO.
               </p>
               <p>
-                As a Principal Software Engineer with deep expertise in the React ecosystem, Node.js backend architecture, and massive-scale database management, Suaib leads the technical strategy for every project the studio undertakes. He insists on a "hands-on keyboard" approach to technical leadership, personally overseeing the system architecture, code reviews, and database schemas for our enterprise clients.
+                As a Principal Software Engineer with deep expertise in the React ecosystem, Node.js backend architecture, and massive-scale database management, Suaib leads the technical strategy for every project the studio undertakes. He insists on a &quot;hands-on keyboard&quot; approach to technical leadership, personally overseeing the system architecture, code reviews, and database schemas for our enterprise clients.
               </p>
               <p>
                 Beyond writing code, Suaib acts as a strategic technical consultant for founders and executive teams. He has a proven track record of diagnosing deep technical debt in legacy systems and orchestrating complex migrations to modern Headless architectures with zero downtime. His overarching goal is to transform your digital presence from an operational bottleneck into your most reliable revenue-generating asset.

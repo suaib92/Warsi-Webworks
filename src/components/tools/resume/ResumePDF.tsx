@@ -1,6 +1,6 @@
 "use client";
 
-import { Document, Page, Text, View, StyleSheet, Font, Link, PDFDownloadLink } from '@react-pdf/renderer';
+import { Document, Page, Text, View, StyleSheet, PDFDownloadLink } from '@react-pdf/renderer';
 import { useResume } from './ResumeContext';
 import { ResumeData } from '@/lib/types/resume';
 import { Button } from '@/components/ui/button';

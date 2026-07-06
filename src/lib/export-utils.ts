@@ -44,10 +44,6 @@ export async function exportToPDF(elementId: string, filename: string = 'documen
     const imgWidth = img.width;
     const imgHeight = img.height;
     
-    const ratio = Math.min(pdfWidth / imgWidth, pdfHeight / imgHeight);
-    const imgX = 0;
-    const imgY = 0;
-
     // We calculate if it needs multiple pages. For simplicity and standard A4 scaling:
     // If the image is taller than A4, we need to add pages.
     const scaledHeight = imgHeight * (pdfWidth / imgWidth);

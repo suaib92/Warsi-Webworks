@@ -32,14 +32,16 @@ const LINK_RULES: LinkRule[] = [
   { keyword: /Startups/i, url: "/website-development-for-startups" },
 ];
 
-export function applyInternalLinks(htmlContent: string): string {
+export function applyInternalLinks(htmlContent: string, city: string = 'moradabad'): string {
   let processedContent = htmlContent;
 
   // Track which URLs we've already linked to so we don't spam the same link 10 times in one article
   const appliedUrls = new Set<string>();
 
   LINK_RULES.forEach((rule) => {
-    if (appliedUrls.has(rule.url)) return; // Only one link per target URL per article
+    // Replace -moradabad with the actual city in the URL
+    const url = rule.url.replace('-moradabad', `-${city}`);
+    if (appliedUrls.has(url)) return; // Only one link per target URL per article
 
     let regexPattern: string;
 
@@ -67,9 +69,9 @@ export function applyInternalLinks(htmlContent: string): string {
       // Replace the FIRST occurrence only
       processedContent = processedContent.replace(
         regex,
-        `<a href="${rule.url}" class="text-accent font-bold hover:underline" title="$1 services">$1</a>`
+        `<a href="${url}" class="text-accent font-bold hover:underline" title="$1 services">$1</a>`
       );
-      appliedUrls.add(rule.url);
+      appliedUrls.add(url);
     }
   });
 

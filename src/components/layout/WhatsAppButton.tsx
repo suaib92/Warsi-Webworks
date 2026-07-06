@@ -11,7 +11,7 @@ export default function WhatsAppButton() {
       aria-label="Chat on WhatsApp"
       className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-accent hover:bg-accent-hover text-white rounded-full flex items-center justify-center shadow-lg shadow-accent/30 hover:shadow-xl hover:shadow-accent/40 transition-all duration-300 hover:scale-110 active:scale-95"
     >
-      <MessageCircle className="w-7 h-7" />
+      <MessageCircle className="w-7 h-7" aria-hidden="true" />
     </a>
   );
 }

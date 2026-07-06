@@ -1,13 +1,46 @@
 import type { Metadata } from "next";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Terms of Service | Warsi WebWorks",
+  description: "Read the terms of service for Warsi WebWorks. Learn about our project agreements, intellectual property, limitation of liability, and service terms.",
+  alternates: {
+    canonical: "https://warsiwebworks.com/terms",
+  },
+  openGraph: {
+    title: "Terms of Service | Warsi WebWorks",
+    description: "Read the terms of service for Warsi WebWorks.",
+    url: "https://warsiwebworks.com/terms",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms of Service | Warsi WebWorks",
+    description: "Read the terms of service for Warsi WebWorks.",
+  },
 };
 
 export default function Terms() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service | Warsi WebWorks",
+    "description": "Read the terms of service for Warsi WebWorks.",
+    "url": "https://warsiwebworks.com/terms",
+    "dateModified": "2026-05-01",
+  };
+
   return (
     <main className="pt-32 pb-20 bg-base min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="container mx-auto px-6 md:px-12 max-w-4xl">
+        <Breadcrumbs items={[
+          { name: "Home", url: "/" },
+          { name: "Terms", url: "/terms" }
+        ]} />
         <h1 className="text-4xl md:text-6xl font-bold text-text-primary tracking-tighter mb-8">Terms of Service</h1>
         <p className="text-text-muted mb-12">Last updated: May 2026</p>
 

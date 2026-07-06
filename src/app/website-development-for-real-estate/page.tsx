@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import InternalLinks from "@/components/seo/InternalLinks";
@@ -15,7 +15,12 @@ export const metadata: Metadata = {
     url: "https://warsiwebworks.com/website-development-for-real-estate",
     siteName: "Warsi WebWorks",
     type: "website",
-  }
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "Website Development for Real Estate | Property Portals & Agency Sites",
+    description: "High-performance website development for real estate agencies, developers, and property portals. We build fast, secure, and MLS-integrated real estate platforms.",
+  },
 };
 
 export default function RealEstateWebsiteDevelopment() {
@@ -77,6 +82,14 @@ export default function RealEstateWebsiteDevelopment() {
             "@type": "Answer",
             "text": "Yes. Beyond public-facing websites, we develop secure back-end portals for property managers, landlords, and tenants to handle rent payments, maintenance requests, and lease document management."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you build landing pages for new development projects?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Certainly. For commercial developers and agencies launching off-plan projects, we create dedicated, high-conversion microsites. These pages feature interactive floor plan selectors, neighborhood amenities maps, construction progress timelines, and VIP registration forms designed to capture investor leads before the project even breaks ground."
+          }
         }
       ]
     }
@@ -107,7 +120,7 @@ export default function RealEstateWebsiteDevelopment() {
             The real estate industry is intensely competitive, and the battle for clients is won online. Whether you are a commercial developer launching a new luxury high-rise, a residential agency brokering local homes, or an investor building a regional property portal, your digital presence is your most valuable asset. <strong>Website development for real estate</strong> is about much more than uploading photos of houses; it is about creating an immersive, frictionless experience that turns casual browsers into highly qualified leads.
           </p>
           <p>
-            At Warsi WebWorks, we build bespoke real estate platforms engineered to handle massive databases of high-resolution media while maintaining lightning-fast load times. We understand that property buyers make decisions emotionally but validate them logically. Our platforms cater to both by pairing breathtaking, cinematic UI design with robust, data-driven property filtering systems and localized SEO strategies that ensure your listings are found before your competitors'.
+            At Warsi WebWorks, we build bespoke real estate platforms engineered to handle massive databases of high-resolution media while maintaining lightning-fast load times. We understand that property buyers make decisions emotionally but validate them logically. Our platforms cater to both by pairing breathtaking, cinematic UI design with robust, data-driven property filtering systems and localized SEO strategies that ensure your listings are found before your competitors&apos;.
           </p>
         </section>
 
@@ -118,10 +131,10 @@ export default function RealEstateWebsiteDevelopment() {
               Many real estate agencies struggle with generic WordPress templates or restrictive SaaS platforms. These solutions inevitably lead to bloated code, sluggish performance (especially when loading image-heavy property pages), and a frustrating user experience on mobile devices. In an industry where a slow-loading page can cost you a multi-million dollar commission, standard web design is a liability.
             </p>
             <p>
-              We solve this by leveraging modern Headless CMS architecture and Next.js. This approach decouples the front-end design from the back-end database. The result? Your property listings load instantly, images are automatically optimized for the user's specific device, and your agents can easily update property statuses via an intuitive backend without needing technical skills.
+              We solve this by leveraging modern Headless CMS architecture and Next.js. This approach decouples the front-end design from the back-end database. The result? Your property listings load instantly, images are automatically optimized for the user&apos;s specific device, and your agents can easily update property statuses via an intuitive backend without needing technical skills.
             </p>
             <p>
-              Furthermore, we integrate advanced lead capture mechanisms. Instead of a generic "Contact Us" form, we implement contextual inquiries—allowing a user to request a showing, download a floor plan, or calculate a mortgage directly from the specific property page they are viewing. This significantly increases conversion rates and provides your sales team with the precise context they need to close the deal.
+              Furthermore, we integrate advanced lead capture mechanisms. Instead of a generic &quot;Contact Us&quot; form, we implement contextual inquiries—allowing a user to request a showing, download a floor plan, or calculate a mortgage directly from the specific property page they are viewing. This significantly increases conversion rates and provides your sales team with the precise context they need to close the deal.
             </p>
           </div>
         </section>
@@ -176,7 +189,7 @@ export default function RealEstateWebsiteDevelopment() {
           <h2 className="text-3xl font-bold text-text-primary mb-6">Real Estate SEO: Capturing Local Demand</h2>
           <div className="space-y-6 text-text-body text-lg leading-relaxed">
             <p>
-              In real estate, location is everything—and the same applies to your search engine rankings. We specialize in Hyper-Local SEO, ensuring that when potential buyers search for terms like "luxury apartments in [Neighborhood]" or "commercial real estate brokers in [City]," your agency appears at the top.
+              In real estate, location is everything—and the same applies to your search engine rankings. We specialize in Hyper-Local SEO, ensuring that when potential buyers search for terms like &quot;luxury apartments in [Neighborhood]&quot; or &quot;commercial real estate brokers in [City],&quot; your agency appears at the top.
             </p>
             <p>
               We achieve this through Programmatic SEO architecture. If your agency operates across 50 different neighborhoods, we programmatically generate 50 highly optimized, unique neighborhood guide pages. These pages feature dynamic data such as average property prices in the area, active listings, and local amenities, establishing your site as the ultimate local authority.
@@ -189,7 +202,7 @@ export default function RealEstateWebsiteDevelopment() {
 
         <section className="mb-16">
           <div className="bg-surface/50 border-l-4 border-accent rounded-r-[12px] p-8 italic text-text-body text-lg">
-            "We were losing high-net-worth clients because our old website took too long to load our luxury property galleries on mobile devices. Warsi WebWorks rebuilt our entire portal using Next.js. Not only did our load times drop to under a second, but their automated SEO structure helped us rank #1 for 'luxury villas' in our target city. The ROI was immediate."
+            &quot;We were losing high-net-worth clients because our old website took too long to load our luxury property galleries on mobile devices. Warsi WebWorks rebuilt our entire portal using Next.js. Not only did our load times drop to under a second, but their automated SEO structure helped us rank #1 for &apos;luxury villas&apos; in our target city. The ROI was immediate.&quot;
             <span className="block mt-6 font-semibold text-text-primary not-italic">— Founder, Premium Real Estate Brokerage</span>
           </div>
         </section>

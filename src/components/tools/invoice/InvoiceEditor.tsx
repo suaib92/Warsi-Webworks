@@ -1,6 +1,7 @@
 "use client";
 
 import { useInvoice } from './InvoiceContext';
+import type { InvoiceData } from '@/lib/types/invoice';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
@@ -32,7 +33,7 @@ export function InvoiceEditor() {
             <Button 
               key={tpl} 
               variant={data.template === tpl ? 'default' : 'outline'}
-              onClick={() => updateData({ template: tpl as any })}
+              onClick={() => updateData({ template: tpl as InvoiceData['template'] })}
               className={`capitalize ${data.template === tpl ? 'bg-accent text-white' : ''}`}
             >
               {tpl}
@@ -179,7 +180,7 @@ export function InvoiceEditor() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-2">
             <label className="text-sm font-medium">Discount Type</label>
-            <select className="w-full h-10 px-3 py-2 rounded-md border border-input bg-base text-sm" value={data.discountType} onChange={e => updateData({ discountType: e.target.value as any })}>
+            <select className="w-full h-10 px-3 py-2 rounded-md border border-input bg-base text-sm" value={data.discountType} onChange={e => updateData({ discountType: e.target.value as InvoiceData['discountType'] })}>
               <option value="percentage">Percentage (%)</option>
               <option value="fixed">Fixed Amount</option>
             </select>

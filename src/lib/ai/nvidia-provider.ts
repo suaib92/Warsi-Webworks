@@ -58,14 +58,15 @@ export async function generateCompletion({
 
       return JSON.parse(content);
 
-    } catch (error: any) {
+    } catch (error: unknown) {
       attempt++;
+      const err = error as { message: string; status?: number };
       
       // Log the error
-      console.error(`[AI Error] Attempt ${attempt} failed:`, error.message);
+      console.error(`[AI Error] Attempt ${attempt} failed:`, err.message);
 
       // If it's a rate limit or server error, we can wait and retry
-      if (error.status === 429 || error.status >= 500) {
+      if (err.status && (err.status === 429 || err.status >= 500)) {
         if (attempt >= MAX_RETRIES) {
           throw new Error('AI Provider is currently overloaded. Please try again in a few moments.');
         }
@@ -74,7 +75,7 @@ export async function generateCompletion({
         await new Promise(resolve => setTimeout(resolve, waitTime));
       } else {
         // If it's a 400 Bad Request, API key issue, or parsing error, fail immediately
-        throw new Error(`AI generation failed: ${error.message}`);
+        throw new Error(`AI generation failed: ${err.message}`);
       }
     }
   }

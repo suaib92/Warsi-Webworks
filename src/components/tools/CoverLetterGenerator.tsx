@@ -45,8 +45,8 @@ export default function CoverLetterGenerator() {
       }
 
       setGeneratedLetter(data.coverLetter || '');
-    } catch (err: any) {
-      setError(err.message || 'An error occurred while generating the cover letter.');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'An error occurred while generating the cover letter.');
     } finally {
       setIsGenerating(false);
     }

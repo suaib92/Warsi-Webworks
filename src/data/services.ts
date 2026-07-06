@@ -70,7 +70,19 @@ export const descriptions = {
   ]
 };
 
-export const baseServices: Record<string, any> = {
+interface ServiceDetail {
+  title: string;
+  h1: string;
+  tagline: string;
+  features: string[];
+  benefits: string[];
+  extendedOverview: string;
+  methodology: { title: string; desc: string }[];
+  faqs: { q: string; a: string }[];
+  industryApplications: string;
+}
+
+export const baseServices: Record<string, ServiceDetail> = {
   "website-development": {
     title: "Website Development",
     h1: "Enterprise-Grade Website Development in",

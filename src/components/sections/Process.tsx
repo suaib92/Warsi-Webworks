@@ -69,7 +69,7 @@ export default function Process() {
           </div>
 
           <motion.div style={{ x }} className="flex gap-12 md:gap-24 px-6 md:px-[10vw] pt-32 w-[max-content]">
-            {steps.map((step, i) => (
+            {steps.map((step, _i) => (
               <div key={step.id} className="relative w-[80vw] md:w-[40vw] lg:w-[30vw] flex-shrink-0 group">
 
                 {/* Process Line */}

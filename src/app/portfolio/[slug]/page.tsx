@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
 const projectData: Record<string, {
   title: string;
@@ -104,7 +105,29 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: `See how Warsi WebWorks built a high-performance Next.js application for ${p.title}, increasing their conversions and local search visibility.`,
     alternates: {
       canonical: `https://warsiwebworks.com/portfolio/${slug}`,
-    }
+    },
+    openGraph: {
+      title: `${p.title} - ${p.tag} Web Development Case Study | Warsi WebWorks`,
+      description: `See how Warsi WebWorks built a high-performance Next.js application for ${p.title}, increasing their conversions and local search visibility.`,
+      url: `https://warsiwebworks.com/portfolio/${slug}`,
+      siteName: 'Warsi WebWorks',
+      locale: 'en_US',
+      type: 'article',
+      images: [
+        {
+          url: 'https://warsiwebworks.com/og-image.png',
+          width: 1200,
+          height: 630,
+          alt: `${p.title} - Case Study`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${p.title} - ${p.tag} Web Development Case Study | Warsi WebWorks`,
+      description: `See how Warsi WebWorks built a high-performance Next.js application for ${p.title}, increasing their conversions and local search visibility.`,
+      images: ['https://warsiwebworks.com/og-image.png'],
+    },
   };
 }
 
@@ -151,6 +174,11 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="container mx-auto px-6 md:px-12 max-w-5xl">
+        <Breadcrumbs items={[
+          { name: "Home", url: "/" },
+          { name: "Portfolio", url: "/portfolio" },
+          { name: p.title, url: `/portfolio/${slug}` }
+        ]} />
         <Link href="/portfolio" className="text-text-muted hover:text-accent text-sm mb-8 inline-block">&larr; Back to Portfolio</Link>
 
         {/* Hero Image — full width, no overlays, only floating metric */}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { Sparkles, Copy, CheckCircle2, ArrowRight, Download, FileText, FileSpreadsheet } from 'lucide-react';
+import { Sparkles, Copy, CheckCircle2, ArrowRight, FileText, FileSpreadsheet } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -36,8 +36,8 @@ export default function BusinessNameGenerator() {
       }
 
       setGeneratedNames(data.names || []);
-    } catch (err: any) {
-      setError(err.message || 'An error occurred while generating names.');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'An error occurred while generating names.');
     } finally {
       setIsGenerating(false);
     }

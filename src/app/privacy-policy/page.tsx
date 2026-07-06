@@ -1,13 +1,46 @@
 import type { Metadata } from "next";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Warsi WebWorks",
+  description: "Read the privacy policy for Warsi WebWorks. Learn how we collect, use, and protect your personal information when you use our website and services.",
+  alternates: {
+    canonical: "https://warsiwebworks.com/privacy-policy",
+  },
+  openGraph: {
+    title: "Privacy Policy | Warsi WebWorks",
+    description: "Read the privacy policy for Warsi WebWorks.",
+    url: "https://warsiwebworks.com/privacy-policy",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy | Warsi WebWorks",
+    description: "Read the privacy policy for Warsi WebWorks.",
+  },
 };
 
 export default function PrivacyPolicy() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy | Warsi WebWorks",
+    "description": "Read the privacy policy for Warsi WebWorks.",
+    "url": "https://warsiwebworks.com/privacy-policy",
+    "dateModified": "2026-05-01",
+  };
+
   return (
     <main className="pt-32 pb-20 bg-base min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="container mx-auto px-6 md:px-12 max-w-4xl">
+        <Breadcrumbs items={[
+          { name: "Home", url: "/" },
+          { name: "Privacy Policy", url: "/privacy-policy" }
+        ]} />
         <h1 className="text-4xl md:text-6xl font-bold text-text-primary tracking-tighter mb-8">Privacy Policy</h1>
         <p className="text-text-muted mb-12">Last updated: May 2026</p>
 

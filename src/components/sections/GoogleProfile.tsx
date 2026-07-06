@@ -189,7 +189,7 @@ export default function GoogleProfile() {
             </div>
 
             <div className="flex gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:overflow-visible lg:pb-0">
-              {reviews.map((review, index) => (
+              {reviews.map((review, _index) => (
                 <article
                   key={review.author}
                   className="grid min-w-[82vw] overflow-hidden rounded-[8px] border border-border-subtle bg-card transition-colors duration-300 hover:border-accent/60 hover:bg-card-hover sm:min-w-[560px] md:grid-cols-[180px_1fr] lg:min-w-0"

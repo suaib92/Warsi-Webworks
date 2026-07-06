@@ -1,4 +1,39 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Page Not Found | Warsi WebWorks",
+  description: "The page you're looking for doesn't exist. Return to Warsi WebWorks homepage.",
+  alternates: {
+    canonical: "https://warsiwebworks.com/404",
+  },
+  openGraph: {
+    title: "Page Not Found (404) | Warsi WebWorks",
+    description: "The page you're looking for doesn't exist. Return to Warsi WebWorks homepage and explore our services.",
+    url: "https://warsiwebworks.com/404",
+    siteName: "Warsi WebWorks",
+    locale: "en_US",
+    type: "website",
+    images: [
+      {
+        url: "https://warsiwebworks.com/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Page Not Found - Warsi WebWorks",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Page Not Found (404) | Warsi WebWorks",
+    description: "The page you're looking for doesn't exist. Return to Warsi WebWorks homepage and explore our services.",
+    images: ["https://warsiwebworks.com/og-image.png"],
+  },
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 
 export default function NotFound() {
   return (
@@ -6,7 +41,7 @@ export default function NotFound() {
       <div className="text-center px-6">
         <h1 className="text-8xl md:text-9xl font-black text-text-primary tracking-tighter">404</h1>
         <p className="text-xl md:text-2xl text-text-body mt-4 mb-8 max-w-md mx-auto">
-          Page not found. The digital realm you're looking for doesn't exist.
+          Page not found. The digital realm you&apos;re looking for doesn&apos;t exist.
         </p>
         <Link
           href="/"

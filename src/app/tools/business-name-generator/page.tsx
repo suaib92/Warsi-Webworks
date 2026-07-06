@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import InternalLinks from "@/components/seo/InternalLinks";
 import ToolLayout from '@/components/tools/ToolLayout';
@@ -10,7 +10,18 @@ export const metadata: Metadata = {
   description: 'Generate brandable, unique business names instantly. Enter a seed keyword and your industry to get over 50 available naming ideas.',
   alternates: {
     canonical: 'https://warsiwebworks.com/tools/business-name-generator',
-  }
+  },
+  openGraph: {
+    title: 'Free Business Name Generator | Startup Name Ideas',
+    description: 'Generate brandable, unique business names instantly. Enter a seed keyword and your industry to get over 50 available naming ideas.',
+    url: 'https://warsiwebworks.com/tools/business-name-generator',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Free Business Name Generator | Startup Name Ideas',
+    description: 'Generate brandable, unique business names instantly. Enter a seed keyword and your industry to get over 50 available naming ideas.',
+  },
 };
 
 export default function BusinessNameGeneratorPage() {
@@ -79,14 +90,14 @@ export default function BusinessNameGeneratorPage() {
         <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Tools", url: "/tools" }, { name: "business name generator", url: "/tools/business-name-generator" }]} />
       </div>
       <div className="container mx-auto px-4 md:px-6 max-w-5xl">
-        <RelatedTools currentTool="business-name" relatedToolIds={['website-cost', 'invoice', 'qr-code', 'word-counter', 'cover-letter']} />
+        <RelatedTools relatedToolIds={['website-cost', 'invoice', 'qr-code', 'word-counter', 'cover-letter']} />
       </div>
 
       <section className="bg-surface py-20 border-t border-border-section">
         <div className="container mx-auto px-4 md:px-6 max-w-4xl prose prose-neutral dark:prose-invert prose-headings:text-text-primary prose-a:text-accent">
           <h2>How to Choose the Perfect Business Name</h2>
           <p>
-            Your business name is the cornerstone of your brand identity. It's the first thing potential customers see, and it sets the tone for your entire company culture. A great name can propel your marketing efforts, while a confusing or unmemorable name can cost you leads and recognition.
+            Your business name is the cornerstone of your brand identity. It&apos;s the first thing potential customers see, and it sets the tone for your entire company culture. A great name can propel your marketing efforts, while a confusing or unmemorable name can cost you leads and recognition.
           </p>
           <p>
             Our Free Business Name Generator removes the friction from brainstorming. By utilizing industry-specific language models and prefix/suffix compounding, we generate dozens of brandable names in milliseconds. But generating the name is just step one.
@@ -94,18 +105,18 @@ export default function BusinessNameGeneratorPage() {
 
           <h3>The Psychology of Naming a Startup</h3>
           <p>
-            Successful companies rarely have generic names. Consider "Google", "Spotify", or "Airbnb". These names are successful because they adhere to specific psychological principles:
+            Successful companies rarely have generic names. Consider &quot;Google&quot;, &quot;Spotify&quot;, or &quot;Airbnb&quot;. These names are successful because they adhere to specific psychological principles:
           </p>
           <ul>
             <li><strong>Brevity:</strong> Short names (2-3 syllables) are easier to remember, easier to spell, and look better on mobile devices.</li>
-            <li><strong>Pronounceability:</strong> If people don't know how to say it, they won't talk about it. Avoid excessive consonants or unnatural character replacements (like replacing an 'S' with a 'Z' unnecessarily).</li>
-            <li><strong>Evocation vs. Description:</strong> Rather than explicitly describing what you do (e.g., "Fast Web Development LLC"), modern brands use evocative names that hint at a feeling or concept (e.g., "Vanguard", "Apex", "Lumina").</li>
+            <li><strong>Pronounceability:</strong> If people don&apos;t know how to say it, they won&apos;t talk about it. Avoid excessive consonants or unnatural character replacements (like replacing an &apos;S&apos; with a &apos;Z&apos; unnecessarily).</li>
+            <li><strong>Evocation vs. Description:</strong> Rather than explicitly describing what you do (e.g., &quot;Fast Web Development LLC&quot;), modern brands use evocative names that hint at a feeling or concept (e.g., &quot;Vanguard&quot;, &quot;Apex&quot;, &quot;Lumina&quot;).</li>
           </ul>
 
           <h3>Step-by-Step Guide: From Idea to Trademark</h3>
           <ol>
-            <li><strong>Brainstorm with the Generator:</strong> Enter a core keyword (e.g., "Ocean" if you want a calm, blue branding theme) and select your industry. Click generate and copy your top 5 favorites.</li>
-            <li><strong>Check Domain Availability:</strong> Immediately check if the `.com` is available. If it isn't, consider alternative TLDs like `.io`, `.co`, or `.tech` if you are in the technology sector. Avoid hyphenated domains if possible.</li>
+            <li><strong>Brainstorm with the Generator:</strong> Enter a core keyword (e.g., &quot;Ocean&quot; if you want a calm, blue branding theme) and select your industry. Click generate and copy your top 5 favorites.</li>
+            <li><strong>Check Domain Availability:</strong> Immediately check if the `.com` is available. If it isn&apos;t, consider alternative TLDs like `.io`, `.co`, or `.tech` if you are in the technology sector. Avoid hyphenated domains if possible.</li>
             <li><strong>Check Social Media Handles:</strong> Ensure you can secure the exact match (or a very close variation) on Twitter, Instagram, LinkedIn, and TikTok using a tool like Namechk.</li>
             <li><strong>Perform a Trademark Search:</strong> This is critical. Search your national trademark database to ensure no one else in your industry class is using the name.</li>
             <li><strong>Register Your LLC/Corp:</strong> Once cleared, file your paperwork to legally establish the entity.</li>
@@ -117,9 +128,9 @@ export default function BusinessNameGeneratorPage() {
             When selecting from the generated list, be careful not to fall into these common traps:
           </p>
           <ul>
-            <li><strong>Being Too Narrow:</strong> Naming your company "Delhi Web Design" limits you if you ever want to expand globally or offer SEO services later. Leave room to pivot.</li>
-            <li><strong>Following Fads:</strong> Over-using current naming trends (like adding 'ly' to everything) can make your business look dated in 5 years.</li>
-            <li><strong>Ignoring Cultural Implications:</strong> If you plan to operate internationally, do a quick translation check to ensure your fabricated name doesn't mean something offensive in another major language.</li>
+            <li><strong>Being Too Narrow:</strong> Naming your company &quot;Delhi Web Design&quot; limits you if you ever want to expand globally or offer SEO services later. Leave room to pivot.</li>
+            <li><strong>Following Fads:</strong> Over-using current naming trends (like adding &apos;ly&apos; to everything) can make your business look dated in 5 years.</li>
+            <li><strong>Ignoring Cultural Implications:</strong> If you plan to operate internationally, do a quick translation check to ensure your fabricated name doesn&apos;t mean something offensive in another major language.</li>
           </ul>
 
           <h3>Frequently Asked Questions</h3>

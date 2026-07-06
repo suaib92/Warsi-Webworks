@@ -8,14 +8,16 @@ export default function JsonLd() {
     "url": "https://warsiwebworks.com",
     "logo": "https://warsiwebworks.com/icon.png",
     "sameAs": [
-      "https://www.linkedin.com/in/mohd-suaib-warsi/"
+      "https://www.linkedin.com/in/mohd-suaib-warsi/",
+      "https://github.com/suaib92",
+      "https://linkedin.com/company/warsiwebworks"
     ],
     "contactPoint": {
       "@type": "ContactPoint",
-      "telephone": "+91-70787-19621",
+      "telephone": "+917078719621",
       "contactType": "customer service",
-      "areaServed": "IN",
-      "availableLanguage": "English"
+      "areaServed": ["IN", "US", "GB", "AE", "AU", "CA"],
+      "availableLanguage": ["en", "hi"]
     }
   };
 
@@ -23,12 +25,7 @@ export default function JsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Warsi WebWorks",
-    "url": "https://warsiwebworks.com",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": "https://warsiwebworks.com/search?q={search_term_string}",
-      "query-input": "required name=search_term_string"
-    }
+    "url": "https://warsiwebworks.com"
   };
 
   const localBusinessSchema = {
@@ -43,7 +40,7 @@ export default function JsonLd() {
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Moradabad",
-      "addressRegion": "UP",
+      "addressRegion": "Uttar Pradesh",
       "postalCode": "244001",
       "addressCountry": "IN"
     },

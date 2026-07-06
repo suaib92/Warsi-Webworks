@@ -60,7 +60,29 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: s.desc,
     alternates: {
       canonical: `https://warsiwebworks.com/services/${slug}`
-    }
+    },
+    openGraph: {
+      title: `Best ${s.title} in ${s.cityName} | Warsi WebWorks`,
+      description: s.desc,
+      url: `https://warsiwebworks.com/services/${slug}`,
+      siteName: 'Warsi WebWorks',
+      locale: 'en_US',
+      type: 'website',
+      images: [
+        {
+          url: 'https://warsiwebworks.com/og-image.png',
+          width: 1200,
+          height: 630,
+          alt: `Best ${s.title} in ${s.cityName}`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `Best ${s.title} in ${s.cityName} | Warsi WebWorks`,
+      description: s.desc,
+      images: ['https://warsiwebworks.com/og-image.png'],
+    },
   };
 }
 
@@ -145,7 +167,9 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
           { name: "Services", url: "/services" },
           { name: s.title, url: `/services/${slug}` }
         ]} />
-        <Link href={`/locations/${s.citySlug}`} className="text-text-muted hover:text-accent text-sm mb-8 inline-block">&larr; Back to {s.cityName} Hub</Link>
+        <Link href={`/locations/${s.citySlug}`} className="text-text-muted hover:text-accent text-sm mb-8 inline-block" aria-label={`Back to ${s.cityName} location page`}>
+          <span aria-hidden="true">&larr; </span>Back to {s.cityName} Hub
+        </Link>
         <p className="text-text-muted font-semibold tracking-[0.08em] uppercase text-[11px] mb-4">Service</p>
         <h1 className="text-4xl md:text-6xl font-bold text-text-primary tracking-tighter mb-4 leading-tight">{s.h1}</h1>
         <p className="text-xl text-accent font-semibold mb-8">{s.tagline}</p>
@@ -165,7 +189,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
           <p className="text-text-body leading-relaxed mb-4">
             As a leading agency based nearby, we deeply understand the digital landscape of the <strong>{s.cityRegion}</strong> region. 
             Home to over <strong>{s.cityPopulation} residents</strong>, {s.cityName} is a rapidly growing hub for <strong>{s.cityIndustry}</strong>. 
-            Whether you're a local startup looking to establish an online presence, or an established enterprise aiming to scale globally from {s.cityName}, our {s.title} solutions provide the technical foundation you need to succeed in this competitive local market.
+            Whether you&apos;re a local startup looking to establish an online presence, or an established enterprise aiming to scale globally from {s.cityName}, our {s.title} solutions provide the technical foundation you need to succeed in this competitive local market.
           </p>
           <p className="text-text-body leading-relaxed">
             <strong>Industry Applications:</strong> {s.industryApplications}
@@ -174,7 +198,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
 
         {/* Dynamic Testimonial Placeholder */}
         <div className="bg-surface/50 border-l-4 border-accent rounded-r-[12px] p-6 mb-16 italic text-text-body">
-          "Warsi WebWorks delivered exactly what we needed. Finding a reliable {s.title} partner who understands the local market in {s.cityName} was challenging until we found them. Highly recommended!"
+          &quot;Warsi WebWorks delivered exactly what we needed. Finding a reliable {s.title} partner who understands the local market in {s.cityName} was challenging until we found them. Highly recommended!&quot;
           <span className="block mt-4 font-semibold text-text-primary not-italic">— Local Business Owner, {s.cityName}</span>
         </div>
 
@@ -249,7 +273,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
         <InternalLinks category="service" currentSlug={s.serviceSlug} />
 
         <div className="mt-12 text-center">
-          <Link href="/#contact" className="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-white font-bold px-8 py-4 rounded-[8px] transition-all duration-300">
+          <Link href="/contact" className="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-white font-bold px-8 py-4 rounded-[8px] transition-all duration-300">
             Start Your Project in {s.cityName}
           </Link>
         </div>

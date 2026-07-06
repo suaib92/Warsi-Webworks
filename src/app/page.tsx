@@ -18,6 +18,28 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://warsiwebworks.com",
   },
+  openGraph: {
+    title: "Warsi WebWorks | Premium Digital Engineering Studio in Moradabad",
+    description: "Building world-class websites, ecommerce stores, and mobile apps for modern brands in Moradabad, Bareilly, Rampur, and across Uttar Pradesh.",
+    url: "https://warsiwebworks.com",
+    siteName: "Warsi WebWorks",
+    locale: "en_US",
+    type: "website",
+    images: [
+      {
+        url: "https://warsiwebworks.com/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Warsi WebWorks - Premium Digital Engineering Studio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Warsi WebWorks | Digital Engineering Studio",
+    description: "Building world-class websites, ecommerce stores, and mobile apps for modern brands.",
+    images: ["https://warsiwebworks.com/og-image.png"],
+  },
 };
 
 export default function Home() {
@@ -25,7 +47,7 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: "Warsi WebWorks",
-    image: "https://warsiwebworks.com/og-image.jpg",
+    image: "https://warsiwebworks.com/og-image.png",
     "@id": "https://warsiwebworks.com",
     url: "https://warsiwebworks.com",
     telephone: "+917078719621",

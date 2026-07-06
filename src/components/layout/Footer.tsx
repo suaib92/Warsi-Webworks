@@ -1,4 +1,3 @@
-"use client";
 import Link from "next/link";
 import Image from "next/image";
 import { Globe, MessageCircle, MapPin, Phone, Mail } from "lucide-react";
@@ -75,7 +74,7 @@ export default function Footer() {
                 <Link href="/blog" className="text-text-body hover:text-accent-light transition-colors">Blog</Link>
               </li>
               <li>
-                <Link href="/#contact" className="text-text-body hover:text-accent-light transition-colors">Contact Us</Link>
+                <Link href="/contact" className="text-text-body hover:text-accent-light transition-colors">Contact Us</Link>
               </li>
             </ul>
           </div>

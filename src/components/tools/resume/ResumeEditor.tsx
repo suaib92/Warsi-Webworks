@@ -25,7 +25,7 @@ export function ResumeEditor() {
       } else {
         alert(result.error || 'Failed to generate content');
       }
-    } catch (err) {
+    } catch {
       alert('An error occurred. Please try again.');
     } finally {
       setLoadingAction(null);

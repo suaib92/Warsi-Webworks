@@ -26,7 +26,31 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: post.excerpt,
     alternates: {
       canonical: `https://warsiwebworks.com/blog/${slug}`
-    }
+    },
+    openGraph: {
+      title: `${post.title} | Warsi WebWorks`,
+      description: post.excerpt,
+      url: `https://warsiwebworks.com/blog/${slug}`,
+      siteName: 'Warsi WebWorks',
+      locale: 'en_US',
+      type: 'article',
+      publishedTime: new Date(post.date).toISOString(),
+      authors: [post.author.name],
+      images: [
+        {
+          url: 'https://warsiwebworks.com/og-image.png',
+          width: 1200,
+          height: 630,
+          alt: post.title,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${post.title} | Warsi WebWorks`,
+      description: post.excerpt,
+      images: ['https://warsiwebworks.com/og-image.png'],
+    },
   };
 }
 
@@ -45,7 +69,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     "@type": "Article",
     "headline": post.title,
     "description": post.excerpt,
+    "image": "https://warsiwebworks.com/og-image.png",
     "datePublished": new Date(post.date).toISOString(),
+    "dateModified": new Date(post.date).toISOString(),
     "author": {
       "@type": "Person",
       "name": post.author.name,
@@ -54,7 +80,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     },
     "publisher": {
       "@type": "Organization",
-      "name": "Warsi WebWorks"
+      "name": "Warsi WebWorks",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://warsiwebworks.com/icon.png"
+      }
     },
     "url": `https://warsiwebworks.com/blog/${slug}`
   };

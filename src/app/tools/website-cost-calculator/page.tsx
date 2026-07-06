@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import InternalLinks from "@/components/seo/InternalLinks";
 import ToolLayout from '@/components/tools/ToolLayout';
@@ -10,7 +10,18 @@ export const metadata: Metadata = {
   description: 'Use our free website cost calculator to estimate the pricing of your next web development project. Get instant quotes for ecommerce, business, and custom apps.',
   alternates: {
     canonical: 'https://warsiwebworks.com/tools/website-cost-calculator',
-  }
+  },
+  openGraph: {
+    title: 'Website Cost Calculator | Estimate Web Development Pricing',
+    description: 'Use our free website cost calculator to estimate the pricing of your next web development project. Get instant quotes for ecommerce, business, and custom apps.',
+    url: 'https://warsiwebworks.com/tools/website-cost-calculator',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Website Cost Calculator | Estimate Web Development Pricing',
+    description: 'Use our free website cost calculator to estimate the pricing of your next web development project. Get instant quotes for ecommerce, business, and custom apps.',
+  },
 };
 
 export default function WebsiteCostCalculatorPage() {
@@ -79,14 +90,14 @@ export default function WebsiteCostCalculatorPage() {
         <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Tools", url: "/tools" }, { name: "website cost calculator", url: "/tools/website-cost-calculator" }]} />
       </div>
       <div className="container mx-auto px-4 md:px-6 max-w-5xl">
-        <RelatedTools currentTool="website-cost" relatedToolIds={['invoice', 'business-name', 'qr-code', 'salary', 'resume']} />
+        <RelatedTools relatedToolIds={['invoice', 'business-name', 'qr-code', 'salary', 'resume']} />
       </div>
 
       <section className="bg-surface py-20 border-t border-border-section">
         <div className="container mx-auto px-4 md:px-6 max-w-4xl prose prose-neutral dark:prose-invert prose-headings:text-text-primary prose-a:text-accent">
           <h2>How Much Does a Website Cost in 2026?</h2>
           <p>
-            One of the most common questions businesses ask before embarking on a digital transformation is: <strong>"How much will my website cost?"</strong> The reality is that web development pricing operates much like building a house. The final cost depends entirely on the foundation you need, the number of rooms (pages), the complexity of the plumbing (backend databases), and the quality of the finish (UI/UX design).
+            One of the most common questions businesses ask before embarking on a digital transformation is: <strong>&quot;How much will my website cost?&quot;</strong> The reality is that web development pricing operates much like building a house. The final cost depends entirely on the foundation you need, the number of rooms (pages), the complexity of the plumbing (backend databases), and the quality of the finish (UI/UX design).
           </p>
           <p>
             Whether you are a startup needing a sleek landing page or an enterprise requiring a full-scale custom web application, understanding the cost breakdown is crucial for budget planning.
@@ -99,7 +110,7 @@ export default function WebsiteCostCalculatorPage() {
             <li><strong>Page Count:</strong> The more pages your site needs, the more design and copywriting effort is required. A 50-page corporate site will inherently cost more than a 5-page brochure site.</li>
             <li><strong>User Authentication:</strong> Adding secure login, registration, and user profiles requires backend architecture, database security, and API integrations, which increases development time.</li>
             <li><strong>E-commerce & Payments:</strong> Integrating Stripe, PayPal, or Razorpay securely, managing shopping carts, and handling checkout flows are complex tasks that require rigorous testing.</li>
-            <li><strong>Content Management System (CMS):</strong> If you want to update the website yourself without touching code, you'll need an Admin Panel (like a headless CMS or a custom dashboard).</li>
+            <li><strong>Content Management System (CMS):</strong> If you want to update the website yourself without touching code, you&apos;ll need an Admin Panel (like a headless CMS or a custom dashboard).</li>
             <li><strong>SEO Optimization:</strong> Professional agencies build SEO directly into the architecture (Server-Side Rendering, Core Web Vitals optimization, Meta tags), which commands a premium over basic drag-and-drop builders.</li>
           </ul>
 
@@ -110,9 +121,9 @@ export default function WebsiteCostCalculatorPage() {
 
           <h3>Common Use Cases</h3>
           <ul>
-            <li><strong>The Local Business:</strong> Typically requires a 5-10 page "Business Website" with a contact form and SEO optimization. Estimated cost: $1,500 - $3,500.</li>
-            <li><strong>The SaaS Startup:</strong> Requires a "Custom Web App" with user authentication, database integration, and a sleek dark-mode UI. Estimated cost: $10,000 - $25,000+.</li>
-            <li><strong>The Boutique Store:</strong> Needs an "E-commerce" setup with inventory, product pages, and payment processing. Estimated cost: $5,000 - $12,000.</li>
+            <li><strong>The Local Business:</strong> Typically requires a 5-10 page &quot;Business Website&quot; with a contact form and SEO optimization. Estimated cost: $1,500 - $3,500.</li>
+            <li><strong>The SaaS Startup:</strong> Requires a &quot;Custom Web App&quot; with user authentication, database integration, and a sleek dark-mode UI. Estimated cost: $10,000 - $25,000+.</li>
+            <li><strong>The Boutique Store:</strong> Needs an &quot;E-commerce&quot; setup with inventory, product pages, and payment processing. Estimated cost: $5,000 - $12,000.</li>
           </ul>
 
           <h3>Frequently Asked Questions</h3>

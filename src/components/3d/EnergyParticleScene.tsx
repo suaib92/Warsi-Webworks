@@ -137,6 +137,9 @@ function NetworkScene({
     return ls;
   }, [linePos]);
 
+  // The Three.js useFrame callback mutates buffer geometry for performance.
+  // This pattern is standard for R3F but the ESLint immutability rule forbids it.
+  /* eslint-disable react-hooks/immutability */
   useFrame((state) => {
     const mesh = nodesMeshRef.current;
     if (!mesh) return;
@@ -222,6 +225,7 @@ function NetworkScene({
     linesObj.geometry.setDrawRange(0, seg * 2);
     (linesObj.geometry.attributes.position as BufferAttribute).needsUpdate = true;
   });
+  /* eslint-enable react-hooks/immutability */
 
   return (
     <>

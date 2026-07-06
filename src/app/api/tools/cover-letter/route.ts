@@ -51,10 +51,11 @@ Generate the cover letter paragraphs now.
     // 5. Return Output
     return NextResponse.json(aiResponse);
 
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('[API Error - Cover Letter]:', error);
+    const errorMessage = error instanceof Error ? error.message : 'An unexpected error occurred during generation.';
     return NextResponse.json(
-      { error: error.message || 'An unexpected error occurred during generation.' },
+      { error: errorMessage },
       { status: 500 }
     );
   }

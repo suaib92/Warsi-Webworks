@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Phone, Mail, MapPin, Send, CheckCircle2, AlertCircle } from "lucide-react";
+import { Phone, MapPin, Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -79,7 +79,7 @@ export default function Contact() {
             </p>
             <h2               className="text-5xl md:text-7xl font-bold text-text-primary tracking-tighter mb-12"
             >
-              Let's engineer <br /> your next unfair advantage.
+              Let&apos;s engineer <br /> your next unfair advantage.
             </h2>
 
             <div className="space-y-8">

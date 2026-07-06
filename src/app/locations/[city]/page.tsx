@@ -11,7 +11,7 @@ function formatCityName(slug: string) {
 }
 
 export async function generateStaticParams() {
-  return cities.filter(c => c !== "moradabad").map((city) => ({
+  return cities.map((city) => ({
     city: city,
   }));
 }
@@ -25,6 +25,28 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
     description: `Looking for a premium web design agency in ${cityName}? Warsi WebWorks delivers blazing-fast React and ecommerce solutions for ${cityName} businesses.`,
     alternates: {
       canonical: `https://warsiwebworks.com/locations/${city}`,
+    },
+    openGraph: {
+      title: `Website Development Company in ${cityName} | Warsi WebWorks`,
+      description: `Looking for a premium web design agency in ${cityName}? Warsi WebWorks delivers blazing-fast React and ecommerce solutions for ${cityName} businesses.`,
+      url: `https://warsiwebworks.com/locations/${city}`,
+      siteName: 'Warsi WebWorks',
+      locale: 'en_US',
+      type: 'website',
+      images: [
+        {
+          url: 'https://warsiwebworks.com/og-image.png',
+          width: 1200,
+          height: 630,
+          alt: `Website Development Company in ${cityName}`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `Website Development Company in ${cityName} | Warsi WebWorks`,
+      description: `Looking for a premium web design agency in ${cityName}? Warsi WebWorks delivers blazing-fast React and ecommerce solutions for ${cityName} businesses.`,
+      images: ['https://warsiwebworks.com/og-image.png'],
     },
   };
 }
@@ -113,7 +135,7 @@ export default async function LocationPage({ params }: { params: Promise<{ city:
       <section className="container mx-auto px-6 md:px-12 max-w-6xl mb-24">
         <Breadcrumbs items={[
           { name: "Home", url: "/" },
-          { name: "Locations", url: "/" },
+          { name: "Services", url: "/services" },
           { name: cityName, url: `/locations/${city}` }
         ]} />
         <div className="flex items-center gap-2 text-accent mb-6">
@@ -178,7 +200,7 @@ export default async function LocationPage({ params }: { params: Promise<{ city:
               <Smartphone className="w-10 h-10 text-accent mb-6" />
               <h3 className="text-2xl font-bold text-text-primary mb-4">Mobile App Development</h3>
               <p className="text-text-body leading-relaxed mb-6">
-                Native-feeling cross-platform iOS and Android applications. We bring {cityName} businesses directly into their customers' pockets with modern, fluid mobile experiences.
+                Native-feeling cross-platform iOS and Android applications. We bring {cityName} businesses directly into their customers&apos; pockets with modern, fluid mobile experiences.
               </p>
               <Link href={`/services/mobile-app-development-${city}`} className="text-accent font-semibold hover:underline">Learn more &rarr;</Link>
             </div>
@@ -219,7 +241,7 @@ export default async function LocationPage({ params }: { params: Promise<{ city:
           Why {cityName} Businesses Choose Us
         </h2>
         <p className="text-lg text-text-body leading-relaxed mb-12">
-          Based just down the road in Moradabad, Warsi WebWorks provides the premium technical capabilities of a major city agency with the dedicated support of a local partner. We don't just build websites; we engineer revenue-generating digital assets.
+          Based just down the road in Moradabad, Warsi WebWorks provides the premium technical capabilities of a major city agency with the dedicated support of a local partner. We don&apos;t just build websites; we engineer revenue-generating digital assets.
         </p>
         <Link href="/about" className="inline-block text-accent font-semibold hover:underline text-lg">
           Meet our engineering team &rarr;

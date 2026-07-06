@@ -1,4 +1,5 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
+import Link from 'next/link';
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import InternalLinks from "@/components/seo/InternalLinks";
 import ToolLayout from '@/components/tools/ToolLayout';
@@ -10,7 +11,18 @@ export const metadata: Metadata = {
   description: 'Create, customize, and download professional PDF invoices for free. Add taxes, line items, and your branding in seconds.',
   alternates: {
     canonical: 'https://warsiwebworks.com/tools/invoice-generator',
-  }
+  },
+  openGraph: {
+    title: 'Free Invoice Generator | Create Professional PDF Invoices',
+    description: 'Create, customize, and download professional PDF invoices for free. Add taxes, line items, and your branding in seconds.',
+    url: 'https://warsiwebworks.com/tools/invoice-generator',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Free Invoice Generator | Create Professional PDF Invoices',
+    description: 'Create, customize, and download professional PDF invoices for free. Add taxes, line items, and your branding in seconds.',
+  },
 };
 
 export default function InvoiceGeneratorPage() {
@@ -84,25 +96,25 @@ export default function InvoiceGeneratorPage() {
         <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Tools", url: "/tools" }, { name: "invoice generator", url: "/tools/invoice-generator" }]} />
       </div>
       <div className="container mx-auto px-4 md:px-6 max-w-5xl print:hidden">
-        <RelatedTools currentTool="invoice" relatedToolIds={['salary', 'business-name', 'website-cost']} />
+        <RelatedTools relatedToolIds={['salary', 'business-name', 'website-cost']} />
       </div>
 
       <section className="bg-surface py-20 border-t border-border-section print:hidden">
         <div className="container mx-auto px-4 md:px-6 max-w-4xl prose prose-neutral dark:prose-invert prose-headings:text-text-primary prose-a:text-accent">
           <h2>How to Create Professional Invoices</h2>
           <p>
-            Whether you are a freelancer, contractor, or a small business owner, getting paid on time starts with sending a professional, clear, and legally compliant invoice. An invoice is more than just a request for payment; it's an official record of the transaction.
+            Whether you are a freelancer, contractor, or a small business owner, getting paid on time starts with sending a professional, clear, and legally compliant invoice. An invoice is more than just a request for payment; it&apos;s an official record of the transaction.
           </p>
           <p>
             Our Free Invoice Generator is designed to eliminate the headache of formatting Excel spreadsheets or Microsoft Word templates. With a clean, modern interface, you can generate a PDF invoice that commands respect and ensures prompt payment.
           </p>
 
           <h3>Essential Components of a Valid Invoice</h3>
-          <p>To avoid payment delays from your client's accounting department, ensure your invoice includes the following critical details:</p>
+          <p>To avoid payment delays from your client&apos;s accounting department, ensure your invoice includes the following critical details:</p>
           <ul>
-            <li><strong>The Word "Invoice":</strong> It must be clearly labeled as an invoice at the top.</li>
+            <li><strong>The Word &quot;Invoice&quot;:</strong> It must be clearly labeled as an invoice at the top.</li>
             <li><strong>Unique Invoice Number:</strong> A sequential identifier (e.g., INV-2026-001) helps both you and your client track payments.</li>
-            <li><strong>Dates:</strong> Both the "Date of Issue" and the "Due Date" must be explicitly stated. "Due upon receipt" is common, but "Net 30" (due in 30 days) is the standard for B2B transactions.</li>
+            <li><strong>Dates:</strong> Both the &quot;Date of Issue&quot; and the &quot;Due Date&quot; must be explicitly stated. &quot;Due upon receipt&quot; is common, but &quot;Net 30&quot; (due in 30 days) is the standard for B2B transactions.</li>
             <li><strong>Your Business Details:</strong> Your registered business name, address, and contact information. If applicable, include your Tax ID (like GSTIN in India or EIN in the US).</li>
             <li><strong>Client Details:</strong> The name and address of the person or company paying you.</li>
             <li><strong>Line Items:</strong> A clear, itemized list of the goods or services provided, including the quantity, rate, and total for each line.</li>
@@ -112,14 +124,14 @@ export default function InvoiceGeneratorPage() {
 
           <h3>Best Invoicing Practices for Freelancers</h3>
           <ol>
-            <li><strong>Invoice Promptly:</strong> Don't wait until the end of the month if you finished a project on the 5th. Send the invoice the moment the deliverable is accepted.</li>
-            <li><strong>Follow Up:</strong> Don't be afraid to send a polite reminder 3 days before the due date, and immediately follow up if a payment is overdue.</li>
-            <li><strong>Keep Descriptions Clear:</strong> Don't just write "Web Development". Write "Frontend Web Development for E-Commerce Checkout Flow (40 Hours)". Clarity prevents disputes.</li>
+            <li><strong>Invoice Promptly:</strong> Don&apos;t wait until the end of the month if you finished a project on the 5th. Send the invoice the moment the deliverable is accepted.</li>
+            <li><strong>Follow Up:</strong> Don&apos;t be afraid to send a polite reminder 3 days before the due date, and immediately follow up if a payment is overdue.</li>
+            <li><strong>Keep Descriptions Clear:</strong> Don&apos;t just write &quot;Web Development&quot;. Write &quot;Frontend Web Development for E-Commerce Checkout Flow (40 Hours)&quot;. Clarity prevents disputes.</li>
           </ol>
 
           <h3>Why Use Our Generator?</h3>
           <p>
-            Unlike other free invoice generators, we do not require you to create an account, nor do we plaster our logo or a "Created by" watermark on your final PDF. All calculations happen instantly in your browser, ensuring maximum privacy for your financial data. If you are looking to automate your invoicing entirely, <a href="/#contact">contact Warsi WebWorks</a> to have a custom dashboard built for your business.
+            Unlike other free invoice generators, we do not require you to create an account, nor do we plaster our logo or a &quot;Created by&quot; watermark on your final PDF. All calculations happen instantly in your browser, ensuring maximum privacy for your financial data. If you are looking to automate your invoicing entirely, <Link href="/contact" className="text-accent hover:underline">contact Warsi WebWorks</Link> to have a custom dashboard built for your business.
           </p>
 
           <h3>Frequently Asked Questions</h3>

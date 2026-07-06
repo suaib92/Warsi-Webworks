@@ -19,7 +19,7 @@ export const blogPosts: BlogPost[] = [
   "title": "What Is Local SEO and How Does It Work?",
   "excerpt": "A comprehensive introduction to Local Search Engine Optimization. Learn the algorithms that dictate the Google Maps 'Local Pack' and how proximity affects your rankings.",
   "category": "Marketing",
-  "date": "July 28, 2026",
+  "date": "June 28, 2026",
   "author": {
     "name": "Mohd Suaib Warsi",
     "role": "Lead Engineer"
@@ -70,7 +70,7 @@ export const blogPosts: BlogPost[] = [
   "title": "Technical SEO Explained: A Guide for Beginners",
   "excerpt": "What is Technical SEO? A beginner-friendly breakdown of crawlability, indexing, Core Web Vitals, and server architecture.",
   "category": "Marketing",
-  "date": "July 26, 2026",
+  "date": "June 26, 2026",
   "author": {
     "name": "Mohd Suaib Warsi",
     "role": "Lead Engineer"
@@ -111,7 +111,7 @@ export const blogPosts: BlogPost[] = [
   "title": "The Ultimate Technical SEO Checklist for New Websites (2026)",
   "excerpt": "Do not launch your website without checking these 15 technical SEO items. Ensure your new Next.js or React application is instantly indexed and favored by Google.",
   "category": "Engineering",
-  "date": "July 24, 2026",
+  "date": "June 24, 2026",
   "author": {
     "name": "Mohd Suaib Warsi",
     "role": "Lead Engineer"
@@ -147,7 +147,7 @@ export const blogPosts: BlogPost[] = [
   "title": "10 Common Website Development Mistakes to Avoid in 2026",
   "excerpt": "Avoid these catastrophic technical and strategic errors that cost businesses millions in lost revenue, from bloated WordPress plugins to ignoring mobile Core Web Vitals.",
   "category": "Business",
-  "date": "July 22, 2026",
+  "date": "June 22, 2026",
   "author": {
     "name": "Mohd Suaib Warsi",
     "role": "Lead Engineer"
@@ -193,7 +193,7 @@ export const blogPosts: BlogPost[] = [
   "title": "How Long Does It Take to Build a Website in 2026?",
   "excerpt": "A realistic timeline breakdown for building a custom business website, from UI/UX wireframing to Next.js engineering and final QA testing.",
   "category": "Engineering",
-  "date": "July 20, 2026",
+  "date": "June 20, 2026",
   "author": {
     "name": "Mohd Suaib Warsi",
     "role": "Lead Engineer"
@@ -249,7 +249,7 @@ export const blogPosts: BlogPost[] = [
   "title": "The Best CMS for Small Businesses in India (2026)",
   "excerpt": "WordPress, Webflow, or Custom Next.js? An engineering breakdown of the best Content Management Systems available for Indian businesses today.",
   "category": "Engineering",
-  "date": "July 18, 2026",
+  "date": "July 1, 2026",
   "author": {
     "name": "Mohd Suaib Warsi",
     "role": "Lead Engineer"
@@ -285,7 +285,7 @@ export const blogPosts: BlogPost[] = [
   "title": "Shopify vs WooCommerce: The 2026 Guide for Indian Brands",
   "excerpt": "An unvarnished engineering comparison between Shopify and WooCommerce. Learn which platform handles Indian payment gateways and scale the best.",
   "category": "Business",
-  "date": "July 16, 2026",
+  "date": "July 2, 2026",
   "author": {
     "name": "Mohd Suaib Warsi",
     "role": "Lead Engineer"
@@ -321,7 +321,7 @@ export const blogPosts: BlogPost[] = [
   "title": "Website vs Mobile App: Which Should You Build First?",
   "excerpt": "Many startups waste massive budgets building mobile apps nobody downloads. Learn the technical and strategic reasons why a Progressive Web App (PWA) should always be your first step.",
   "category": "Engineering",
-  "date": "July 14, 2026",
+  "date": "July 3, 2026",
   "author": {
     "name": "Mohd Suaib Warsi",
     "role": "Lead Engineer"
@@ -362,7 +362,7 @@ export const blogPosts: BlogPost[] = [
   "title": "Why Every Business Needs a Custom Website in 2026",
   "excerpt": "Relying purely on Instagram or Facebook is a massive liability. Discover why owning a high-performance custom website is the only way to secure your digital future.",
   "category": "Business",
-  "date": "July 12, 2026",
+  "date": "July 4, 2026",
   "author": {
     "name": "Mohd Suaib Warsi",
     "role": "Lead Engineer"
@@ -403,7 +403,7 @@ export const blogPosts: BlogPost[] = [
   "title": "How Small Businesses Can Rank on Google in 2026",
   "excerpt": "The landscape of Google search has changed drastically. Learn the exact technical SEO and content strategies small businesses must use to outrank enterprise competitors in 2026.",
   "category": "Marketing",
-  "date": "July 10, 2026",
+  "date": "July 5, 2026",
   "author": {
     "name": "Mohd Suaib Warsi",
     "role": "Lead Engineer"

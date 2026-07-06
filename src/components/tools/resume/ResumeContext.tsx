@@ -3,6 +3,13 @@
 import { createContext, useContext, useState, ReactNode } from 'react';
 import { ResumeData, initialResumeData, Experience, Education, Project, Certification, ResumeTemplate } from '@/lib/types/resume';
 
+type SectionItem = {
+  experience: Experience;
+  education: Education;
+  projects: Project;
+  certifications: Certification;
+};
+
 interface ResumeContextType {
   data: ResumeData;
   setData: (data: ResumeData) => void;
@@ -13,8 +20,8 @@ interface ResumeContextType {
   setAtsAnalysis: (analysis: NonNullable<ResumeData['atsAnalysis']>) => void;
   
   // Generic list operations
-  addItem: <K extends 'experience' | 'education' | 'projects' | 'certifications'>(section: K, item: any) => void;
-  updateItem: <K extends 'experience' | 'education' | 'projects' | 'certifications'>(section: K, id: string, fields: any) => void;
+  addItem: <K extends 'experience' | 'education' | 'projects' | 'certifications'>(section: K, item: Partial<SectionItem[K]>) => void;
+  updateItem: <K extends 'experience' | 'education' | 'projects' | 'certifications'>(section: K, id: string, fields: Partial<SectionItem[K]>) => void;
   removeItem: <K extends 'experience' | 'education' | 'projects' | 'certifications'>(section: K, id: string) => void;
   moveItem: <K extends 'experience' | 'education' | 'projects' | 'certifications'>(section: K, id: string, direction: 'up' | 'down') => void;
 }
@@ -83,30 +90,30 @@ export function ResumeProvider({ children }: { children: ReactNode }) {
     setData(prev => ({ ...prev, atsAnalysis: analysis }));
   };
 
-  const addItem = <K extends 'experience' | 'education' | 'projects' | 'certifications'>(section: K, item: any) => {
+  const addItem = <K extends 'experience' | 'education' | 'projects' | 'certifications'>(section: K, item: Partial<SectionItem[K]>) => {
     setData(prev => ({
       ...prev,
       [section]: [...prev[section], { ...item, id: crypto.randomUUID() }]
     }));
   };
 
-  const updateItem = <K extends 'experience' | 'education' | 'projects' | 'certifications'>(section: K, id: string, fields: any) => {
+  const updateItem = <K extends 'experience' | 'education' | 'projects' | 'certifications'>(section: K, id: string, fields: Partial<SectionItem[K]>) => {
     setData(prev => ({
       ...prev,
-      [section]: prev[section].map((item: any) => item.id === id ? { ...item, ...fields } : item)
+      [section]: prev[section].map((item) => item.id === id ? { ...item, ...fields } : item)
     }));
   };
 
   const removeItem = <K extends 'experience' | 'education' | 'projects' | 'certifications'>(section: K, id: string) => {
     setData(prev => ({
       ...prev,
-      [section]: prev[section].filter((item: any) => item.id !== id)
+      [section]: prev[section].filter((item) => item.id !== id)
     }));
   };
 
   const moveItem = <K extends 'experience' | 'education' | 'projects' | 'certifications'>(section: K, id: string, direction: 'up' | 'down') => {
     setData(prev => {
-      const items = [...prev[section]] as any[];
+      const items = [...prev[section]];
       const index = items.findIndex(item => item.id === id);
       if (index === -1) return prev;
       if (direction === 'up' && index === 0) return prev;

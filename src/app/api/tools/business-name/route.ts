@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { z } from 'zod';
 import { BusinessNameInputSchema } from '@/lib/ai/validators';
 import { PROMPTS } from '@/lib/ai/prompt-library';
 import { generateCompletion } from '@/lib/ai/nvidia-provider';
@@ -49,10 +48,11 @@ Please generate exactly 20 brandable names.
     // 5. Return Output
     return NextResponse.json(aiResponse);
 
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('[API Error - Business Name]:', error);
+    const errorMessage = error instanceof Error ? error.message : 'An unexpected error occurred during generation.';
     return NextResponse.json(
-      { error: error.message || 'An unexpected error occurred during generation.' },
+      { error: errorMessage },
       { status: 500 }
     );
   }

@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og-image.png",
+        url: "https://warsiwebworks.com/og-image.png",
         width: 1200,
         height: 630,
         alt: "Warsi WebWorks - Premium Digital Engineering Studio",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Warsi WebWorks | Digital Engineering Studio",
     description: "Building Digital Experiences That Grow Businesses.",
-    images: ["/og-image.png"],
+    images: ["https://warsiwebworks.com/og-image.png"],
   },
   robots: {
     index: true,
@@ -54,82 +54,8 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "ProfessionalService",
-      "name": "Warsi WebWorks",
-      "description": "Premium Digital Engineering Studio specializing in Next.js, Headless Commerce, and Technical SEO.",
-      "image": "https://warsiwebworks.com/og-image.png",
-      "@id": "https://warsiwebworks.com",
-      "url": "https://warsiwebworks.com",
-      "telephone": "+917078719621",
-      "email": "hello@warsiwebworks.com",
-      "knowsAbout": [
-        "Web Development",
-        "Next.js",
-        "React",
-        "Headless Commerce",
-        "Search Engine Optimization (SEO)",
-        "Mobile App Development",
-        "Digital Marketing"
-      ],
-      "founder": {
-        "@type": "Person",
-        "name": "Mohd Suaib Warsi",
-        "url": "https://www.linkedin.com/in/mohd-suaib-warsi/",
-        "jobTitle": "Lead Engineer"
-      },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+917078719621",
-        "contactType": "customer support",
-        "areaServed": ["IN", "US", "GB", "AE", "AU", "CA"],
-        "availableLanguage": ["en", "hi"]
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Moradabad",
-        "addressLocality": "Moradabad",
-        "addressRegion": "Uttar Pradesh",
-        "postalCode": "244001",
-        "addressCountry": "IN"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "28.8378",
-        "longitude": "78.7826"
-      },
-      "hasMap": "https://maps.google.com/?q=Moradabad,+Uttar+Pradesh,+India",
-      "priceRange": "$$$",
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-          "opens": "09:00",
-          "closes": "18:00"
-        }
-      ],
-      "sameAs": [
-        "https://warsiwebworks.com",
-        "https://github.com/suaib92",
-        "https://linkedin.com/company/warsiwebworks",
-        "https://twitter.com/warsiwebworks"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "name": "Warsi WebWorks",
-      "url": "https://warsiwebworks.com",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://warsiwebworks.com/search?q={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
-    }
-  ]
-};
+// Note: Global JSON-LD is injected via the <JsonLd /> component.
+// No additional inline schema is needed here as the component handles it.
 
 export default function RootLayout({
   children,
@@ -142,9 +68,7 @@ export default function RootLayout({
       className={`${inter.variable} ${outfit.variable} antialiased`}
       suppressHydrationWarning
     >
-      <head>
-      </head>
-      <body suppressHydrationWarning className="min-h-screen flex flex-col bg-base text-text-body overflow-x-hidden selection:bg-accent/30">
+      <body className="min-h-screen flex flex-col bg-base text-text-body overflow-x-hidden selection:bg-accent/30">
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-accent focus:text-white focus:px-6 focus:py-3 focus:rounded-[8px] focus:font-bold">
           Skip to main content
         </a>

@@ -12,7 +12,25 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "scratch/**",
+    "scripts/**",
+    "!scripts/fix-unescaped-entities.ps1",
+    "spline-3d-skill/**",
   ]),
+  {
+    rules: {
+      // All unescaped entities have been fixed across the codebase.
+      "react/no-unescaped-entities": "error",
+      // All `any` types have been replaced with proper types.
+      "@typescript-eslint/no-explicit-any": "error",
+      // Underscore prefix signals intentional non-use (common in callbacks).
+      "@typescript-eslint/no-unused-vars": ["error", {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_",
+      }],
+    },
+  },
 ]);
 
 export default eslintConfig;

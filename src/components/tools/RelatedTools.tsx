@@ -4,7 +4,6 @@ import { Calculator, Briefcase, FileText, Type, Palette, UserCircle, CreditCard,
 type ToolID = 'website-cost' | 'salary' | 'qr-code' | 'invoice' | 'business-name' | 'json' | 'word-counter' | 'css-gradient' | 'resume' | 'cover-letter';
 
 interface RelatedToolsProps {
-  currentTool: ToolID;
   relatedToolIds: ToolID[];
 }
 
@@ -21,7 +20,7 @@ const TOOLS_DATA: Record<ToolID, { name: string; href: string; icon: React.React
   'cover-letter': { name: 'Cover Letters', href: '/tools/cover-letter-generator', icon: <Briefcase size={20} />, desc: 'AI drafted letters' },
 };
 
-export default function RelatedTools({ currentTool, relatedToolIds }: RelatedToolsProps) {
+export default function RelatedTools({ relatedToolIds }: RelatedToolsProps) {
   const tools = relatedToolIds.map(id => TOOLS_DATA[id]).filter(Boolean);
 
   if (tools.length === 0) return null;

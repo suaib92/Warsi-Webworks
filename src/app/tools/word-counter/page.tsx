@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import InternalLinks from "@/components/seo/InternalLinks";
 import ToolLayout from '@/components/tools/ToolLayout';
@@ -10,7 +10,18 @@ export const metadata: Metadata = {
   description: 'Count words, characters, sentences, and calculate reading time instantly. Analyze keyword density for better SEO content optimization.',
   alternates: {
     canonical: 'https://warsiwebworks.com/tools/word-counter',
-  }
+  },
+  openGraph: {
+    title: 'Free Word Counter & Keyword Density Analyzer',
+    description: 'Count words, characters, sentences, and calculate reading time instantly. Analyze keyword density for better SEO content optimization.',
+    url: 'https://warsiwebworks.com/tools/word-counter',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Free Word Counter & Keyword Density Analyzer',
+    description: 'Count words, characters, sentences, and calculate reading time instantly. Analyze keyword density for better SEO content optimization.',
+  },
 };
 
 export default function WordCounterPage() {
@@ -71,7 +82,7 @@ export default function WordCounterPage() {
         <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Tools", url: "/tools" }, { name: "word counter", url: "/tools/word-counter" }]} />
       </div>
       <div className="container mx-auto px-4 md:px-6 max-w-5xl">
-        <RelatedTools currentTool="word-counter" relatedToolIds={['json', 'salary', 'resume', 'business-name']} />
+        <RelatedTools relatedToolIds={['json', 'salary', 'resume', 'business-name']} />
       </div>
 
       <section className="bg-surface py-20 border-t border-border-section">
@@ -88,7 +99,7 @@ export default function WordCounterPage() {
           <ul>
             <li><strong>Word Count:</strong> The total number of words. Useful for SEO articles which typically target 800-2000 words to rank highly on Google.</li>
             <li><strong>Character Count:</strong> Important for platforms with strict limits, like Twitter (280 chars), SMS messages (160 chars), or Google Meta Descriptions (155-160 chars).</li>
-            <li><strong>Reading Time:</strong> An estimation based on the average adult reading speed of 200 words per minute. Adding a "5 min read" tag to the top of your blog post has been proven to increase engagement and lower bounce rates.</li>
+            <li><strong>Reading Time:</strong> An estimation based on the average adult reading speed of 200 words per minute. Adding a &quot;5 min read&quot; tag to the top of your blog post has been proven to increase engagement and lower bounce rates.</li>
             <li><strong>Keyword Density:</strong> Shows the most frequently used words in your text (excluding common &quot;stop words&quot; like &apos;and&apos;, &apos;the&apos;). This is crucial for SEO to ensure you aren&apos;t &quot;keyword stuffing&quot; or missing your primary target keyword.</li>
           </ul>
 
@@ -96,7 +107,7 @@ export default function WordCounterPage() {
           <p>Before you hit publish, ensure your content fits the constraints of the platform:</p>
           <ul>
             <li><strong>X (Twitter):</strong> 280 characters (up to 10,000 for Premium subscribers).</li>
-            <li><strong>Instagram Captions:</strong> 2,200 characters (but truncates after 125 characters, requiring a "Read More" click).</li>
+            <li><strong>Instagram Captions:</strong> 2,200 characters (but truncates after 125 characters, requiring a &quot;Read More&quot; click).</li>
             <li><strong>LinkedIn Posts:</strong> 3,000 characters.</li>
             <li><strong>Facebook Posts:</strong> 63,206 characters.</li>
             <li><strong>YouTube Titles:</strong> 100 characters (aim for 60 to avoid truncation on mobile).</li>
@@ -104,10 +115,10 @@ export default function WordCounterPage() {
 
           <h3>SEO and Keyword Density</h3>
           <p>
-            In the early days of SEO, webmasters would "stuff" a target keyword into an article 50 times to force it to rank. Today, Google's algorithms (like RankBrain and BERT) are vastly more sophisticated. They penalize keyword stuffing. 
+            In the early days of SEO, webmasters would &quot;stuff&quot; a target keyword into an article 50 times to force it to rank. Today, Google&apos;s algorithms (like RankBrain and BERT) are vastly more sophisticated. They penalize keyword stuffing. 
           </p>
           <p>
-            The ideal keyword density is usually between <strong>1% and 2%</strong>. This means if you write a 1,000-word article, your primary keyword should appear naturally about 10 to 20 times. Use our Keyword Analyzer tool built into the counter above to verify that your top phrase isn't being overused, and to ensure that semantic LSI keywords are present in your top 5 list.
+            The ideal keyword density is usually between <strong>1% and 2%</strong>. This means if you write a 1,000-word article, your primary keyword should appear naturally about 10 to 20 times. Use our Keyword Analyzer tool built into the counter above to verify that your top phrase isn&apos;t being overused, and to ensure that semantic LSI keywords are present in your top 5 list.
           </p>
 
           <h3>Frequently Asked Questions</h3>

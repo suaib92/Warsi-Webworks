@@ -104,7 +104,7 @@ Education: ${data.education.map(e => `${e.degree} at ${e.school}`).join(' | ')}
              // Try to parse the nested result string if wrapped
              analysisObj = JSON.parse(analysisObj.result || analysisObj);
            }
-        } catch (e) {
+         } catch (_e) {
            console.error("Failed to parse AI output:", result);
            alert("The AI returned an invalid format. Please try again.");
            return;
@@ -118,7 +118,7 @@ Education: ${data.education.map(e => `${e.degree} at ${e.school}`).join(' | ')}
       } else {
         alert(result.error || 'Failed to analyze match');
       }
-    } catch (err) {
+    } catch (_err) {
       alert('An error occurred. Please try again.');
     } finally {
       setLoading(false);

@@ -1,16 +1,19 @@
 "use client";
 
 import { useResume } from './ResumeContext';
+import { ResumeData } from '@/lib/types/resume';
 import { Mail, Phone, MapPin, Globe, Briefcase, GraduationCap, Code } from 'lucide-react';
 
-export function ResumePreview() {
-  const { data } = useResume();
+interface TemplateProps {
+  data: ResumeData;
+}
 
-  const formatSkills = (skills: string) => {
-    return skills.split(',').map(s => s.trim()).filter(Boolean).join(' | ');
-  };
+function formatSkills(skills: string) {
+  return skills.split(',').map(s => s.trim()).filter(Boolean).join(' | ');
+}
 
-  const TemplateClassic = () => (
+function TemplateClassic({ data }: TemplateProps) {
+  return (
     <div className="bg-white text-black p-8 max-w-[816px] mx-auto min-h-[1056px] shadow-sm border font-serif leading-snug">
       {/* Header */}
       <div className="text-center mb-6">
@@ -109,8 +112,10 @@ export function ResumePreview() {
       )}
     </div>
   );
+}
 
-  const TemplateProfessional = () => (
+function TemplateProfessional({ data }: TemplateProps) {
+  return (
     <div className="bg-white text-gray-900 p-8 max-w-[816px] mx-auto min-h-[1056px] shadow-sm border font-sans leading-relaxed">
       {/* Header */}
       <div className="flex justify-between items-end border-b-2 border-blue-900 pb-4 mb-6">
@@ -216,8 +221,10 @@ export function ResumePreview() {
       </div>
     </div>
   );
+}
 
-  const TemplateDeveloper = () => (
+function TemplateDeveloper({ data }: TemplateProps) {
+  return (
     <div className="bg-white text-[#1a1a1a] p-8 max-w-[816px] mx-auto min-h-[1056px] shadow-sm border font-mono text-sm leading-relaxed">
       {/* Header */}
       <div className="mb-6 pb-6 border-b-2 border-[#1a1a1a]">
@@ -283,7 +290,7 @@ export function ResumePreview() {
             </div>
           )}
         </div>
-        
+
         <div className="md:col-span-4">
           {/* Education */}
           {data.education.length > 0 && (
@@ -316,12 +323,16 @@ export function ResumePreview() {
       </div>
     </div>
   );
+}
+
+export function ResumePreview() {
+  const { data } = useResume();
 
   return (
     <div className="space-y-4">
-      {data.template === 'classic' && <TemplateClassic />}
-      {data.template === 'professional' && <TemplateProfessional />}
-      {data.template === 'developer' && <TemplateDeveloper />}
+      {data.template === 'classic' && <TemplateClassic data={data} />}
+      {data.template === 'professional' && <TemplateProfessional data={data} />}
+      {data.template === 'developer' && <TemplateDeveloper data={data} />}
     </div>
   );
 }

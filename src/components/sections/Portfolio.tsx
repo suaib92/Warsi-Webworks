@@ -156,7 +156,7 @@ export default function Portfolio() {
         </article>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
-          {supporting.map((project, index) => (
+          {supporting.map((project, _index) => (
             <article
               key={project.id}
               className="overflow-hidden rounded-[8px] border border-border-subtle bg-card transition-colors duration-300 hover:border-accent/60 hover:bg-card-hover"

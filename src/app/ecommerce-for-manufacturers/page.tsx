@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import InternalLinks from "@/components/seo/InternalLinks";
 
 export const metadata: Metadata = {
   title: "B2B eCommerce for Manufacturers | Wholesale Portals",
-  description: "Enterprise-grade B2B eCommerce development for manufacturers and distributors. We engineer scalable wholesale portals, complex pricing engines, and RFQ systems.",
+  description: "Enterprise B2B eCommerce development for manufacturers and distributors. We build scalable wholesale portals, pricing engines, and RFQ systems.",
   alternates: {
     canonical: "https://warsiwebworks.com/ecommerce-for-manufacturers"
   },
@@ -15,7 +15,12 @@ export const metadata: Metadata = {
     url: "https://warsiwebworks.com/ecommerce-for-manufacturers",
     siteName: "Warsi WebWorks",
     type: "website",
-  }
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "B2B eCommerce for Manufacturers | Wholesale Portals",
+    description: "Enterprise B2B eCommerce development for manufacturers and distributors. We build scalable wholesale portals, pricing engines, and RFQ systems.",
+  },
 };
 
 export default function EcommerceForManufacturers() {
@@ -77,6 +82,14 @@ export default function EcommerceForManufacturers() {
             "@type": "Answer",
             "text": "Absolutely. We do not use fragile plugins; we engineer custom API middleware that securely connects your Next.js eCommerce front-end directly to your backend Enterprise Resource Planning (ERP) systems, fully automating order processing and live inventory synchronization."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if a buyer wants a custom manufactured product?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We implement advanced Custom Product Configurators and RFQ workflows. A buyer can select base materials, input custom dimensions, and attach CAD files directly within the portal. This submits a highly structured lead to your engineering team, drastically reducing the back-and-forth emails typically required for custom OEM orders."
+          }
         }
       ]
     }
@@ -121,7 +134,7 @@ export default function EcommerceForManufacturers() {
             <div>
               <h3 className="text-2xl font-bold text-text-primary mb-4">1. Dynamic Pricing Engines</h3>
               <p className="text-text-body text-lg leading-relaxed mb-4">
-                In a consumer-facing (B2C) store, a customer buys one item at a fixed price. In manufacturing B2B commerce, the rules change entirely. Client A might have a 20% discount on aluminum products but pay full price for brass. Client B might be required to order a minimum of a full shipping container (FCL). Client C might require a custom manufacturing run and needs to submit a detailed Request for Quote (RFQ). Our custom eCommerce architectures solve these complexities natively. We build robust user authentication systems connected to dynamic pricing engines. When a user logs in, the Next.js front-end queries your database in milliseconds, updating the entire catalog's pricing, shipping options, and tax configurations specifically for that individual user profile.
+                In a consumer-facing (B2C) store, a customer buys one item at a fixed price. In manufacturing B2B commerce, the rules change entirely. Client A might have a 20% discount on aluminum products but pay full price for brass. Client B might be required to order a minimum of a full shipping container (FCL). Client C might require a custom manufacturing run and needs to submit a detailed Request for Quote (RFQ). Our custom eCommerce architectures solve these complexities natively. We build robust user authentication systems connected to dynamic pricing engines. When a user logs in, the Next.js front-end queries your database in milliseconds, updating the entire catalog&apos;s pricing, shipping options, and tax configurations specifically for that individual user profile.
               </p>
             </div>
             
@@ -181,7 +194,7 @@ export default function EcommerceForManufacturers() {
         <section className="mb-24">
           <div className="bg-surface/50 border-l-4 border-accent rounded-r-2xl p-8 md:p-12 shadow-lg">
             <p className="italic text-text-body text-xl leading-relaxed">
-              "Before Warsi WebWorks, our sales team spent 60% of their day manually re-typing emailed purchase orders and PDFs into our ERP system. We launched our new custom B2B portal, and now 80% of our distributors order directly online without speaking to us. The API integration with our inventory system is flawless. The portal paid for itself in reduced administrative overhead within the first three months."
+              &quot;Before Warsi WebWorks, our sales team spent 60% of their day manually re-typing emailed purchase orders and PDFs into our ERP system. We launched our new custom B2B portal, and now 80% of our distributors order directly online without speaking to us. The API integration with our inventory system is flawless. The portal paid for itself in reduced administrative overhead within the first three months.&quot;
             </p>
             <span className="block mt-6 font-bold text-text-primary text-lg">— VP of Operations, Industrial Valve Manufacturing</span>
           </div>
@@ -193,7 +206,7 @@ export default function EcommerceForManufacturers() {
           <div className="space-y-6">
             <div className="bg-card border border-border-subtle p-6 rounded-lg">
               <h3 className="text-xl font-bold text-text-primary mb-3">How is B2B eCommerce different from regular retail (B2C)?</h3>
-              <p className="text-text-body leading-relaxed">B2B eCommerce involves vastly more complex purchasing workflows. Unlike B2C where pricing is static and immediate, B2B portals require custom pricing tiers based on client volume, complex Request for Quote (RFQ) systems, bulk ordering grids, negotiated payment terms (like Net-30), and deep integration with the manufacturer's ERP system for real-time inventory tracking.</p>
+              <p className="text-text-body leading-relaxed">B2B eCommerce involves vastly more complex purchasing workflows. Unlike B2C where pricing is static and immediate, B2B portals require custom pricing tiers based on client volume, complex Request for Quote (RFQ) systems, bulk ordering grids, negotiated payment terms (like Net-30), and deep integration with the manufacturer&apos;s ERP system for real-time inventory tracking.</p>
             </div>
             <div className="bg-card border border-border-subtle p-6 rounded-lg">
               <h3 className="text-xl font-bold text-text-primary mb-3">Can you hide our pricing from competitors?</h3>

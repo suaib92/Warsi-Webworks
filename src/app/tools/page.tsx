@@ -19,10 +19,30 @@ import {
 export const metadata: Metadata = {
   title: 'Free Web & Business Tools | Warsi WebWorks',
   description: 'A collection of free, high-performance tools for business owners, developers, and designers. Calculators, generators, and formatters built by Warsi WebWorks.',
+  alternates: {
+    canonical: 'https://warsiwebworks.com/tools',
+  },
   openGraph: {
     title: 'Free Web & Business Tools | Warsi WebWorks',
     description: 'A collection of free tools including Website Cost Calculator, QR Code Generator, Salary Calculator, and more.',
-  }
+    url: 'https://warsiwebworks.com/tools',
+    siteName: 'Warsi WebWorks',
+    locale: 'en_US',
+    type: 'website',
+    images: [
+      {
+        url: 'https://warsiwebworks.com/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Free Web & Business Tools | Warsi WebWorks',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Free Web & Business Tools | Warsi WebWorks',
+    description: 'A collection of free tools including Website Cost Calculator, QR Code Generator, Salary Calculator, and more.',
+  },
 };
 
 const TOOLS = [
@@ -98,9 +118,29 @@ const TOOLS = [
   }
 ];
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Free Web & Business Tools",
+  "description": "A collection of free, high-performance tools for business owners, developers, and designers.",
+  "url": "https://warsiwebworks.com/tools",
+  "numberOfItems": TOOLS.length,
+  "itemListElement": TOOLS.map((tool, i) => ({
+    "@type": "ListItem",
+    "position": i + 1,
+    "name": tool.name,
+    "url": `https://warsiwebworks.com/tools/${tool.id}`,
+    "description": tool.description,
+  })),
+};
+
 export default function ToolsHubPage() {
   return (
     <main className="min-h-screen pt-32 pb-20 bg-base">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="container mx-auto px-4 md:px-6">
         <Breadcrumbs items={[
           { name: "Home", url: "/" },
@@ -150,7 +190,7 @@ export default function ToolsHubPage() {
         <div className="mt-24 max-w-4xl mx-auto bg-gradient-to-br from-surface to-surface-hover border border-border-section rounded-3xl p-8 md:p-12 text-center">
           <h2 className="text-3xl font-bold text-text-primary mb-4">Looking for a custom solution?</h2>
           <p className="text-text-body text-lg mb-8 max-w-2xl mx-auto">
-            These tools are just a glimpse of what we can build. If you need a fully custom web application, ecommerce platform, or SaaS product, let's talk.
+            These tools are just a glimpse of what we can build. If you need a fully custom web application, ecommerce platform, or SaaS product, let&apos;s talk.
           </p>
           <Link 
             href="/#contact"

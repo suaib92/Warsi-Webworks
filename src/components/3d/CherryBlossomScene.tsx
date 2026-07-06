@@ -43,7 +43,7 @@ function Petals() {
     return data;
   }, [viewport.width, viewport.height]);
 
-  useFrame((state, delta) => {
+  useFrame((state, _delta) => {
     const mesh = meshRef.current;
     if (!mesh) return;
 

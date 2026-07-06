@@ -1,9 +1,10 @@
 "use client";
 
+// @react-pdf/renderer <Image> is not HTML <img>; jsx-a11y/alt-text does not apply.
+/* eslint-disable jsx-a11y/alt-text */
 import { Document, Page, Text, View, StyleSheet, Image, PDFDownloadLink, Link } from '@react-pdf/renderer';
 import { useInvoice } from './InvoiceContext';
 import { InvoiceData } from '@/lib/types/invoice';
-import { Button } from '@/components/ui/button';
 import { Download, Loader2 } from 'lucide-react';
 
 const formatMoney = (amount: number) => {

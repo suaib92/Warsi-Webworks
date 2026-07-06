@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import InternalLinks from "@/components/seo/InternalLinks";
 
 export const metadata: Metadata = {
   title: "Website Development for Doctors & Hospitals | Premium Healthcare Web Design",
-  description: "Enterprise-grade website development for doctors, clinics, and hospitals. Secure, highly scalable, Next.js engineered web platforms optimized for patient acquisition.",
+  description: "Enterprise website development for doctors, clinics, and hospitals. Secure, scalable Next.js platforms optimized for patient acquisition.",
   alternates: {
     canonical: "https://warsiwebworks.com/website-development-for-doctors"
   },
@@ -15,7 +15,12 @@ export const metadata: Metadata = {
     url: "https://warsiwebworks.com/website-development-for-doctors",
     siteName: "Warsi WebWorks",
     type: "website",
-  }
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "Website Development for Doctors & Hospitals | Premium Healthcare Web Design",
+    description: "Enterprise website development for doctors, clinics, and hospitals. Secure, scalable Next.js platforms optimized for patient acquisition.",
+  },
 };
 
 export default function DoctorsWebsiteDevelopment() {
@@ -56,26 +61,26 @@ export default function DoctorsWebsiteDevelopment() {
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Why do doctors need a custom-engineered website instead of a template?",
+          "name": "Why do you refuse to build medical websites on WordPress?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Templates like WordPress are incredibly insecure and bloated. In healthcare, patient trust and data security are paramount. Custom Next.js architectures provide impenetrable security, instantaneous load times for anxious patients, and custom integrations for telemedicine that generic templates simply cannot support securely."
+            "text": "WordPress was built for blogging, not healthcare. It requires dozens of third-party plugins to function as a clinic portal, creating a bloated, incredibly slow codebase. More dangerously, these plugins are notorious vectors for security breaches. We build custom Next.js applications because they offer impenetrable security, sub-second load times, and true enterprise scalability."
           }
         },
         {
           "@type": "Question",
-          "name": "How do you handle patient data security and privacy?",
+          "name": "How do you manage the migration from our old website?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We utilize Headless Architecture. By decoupling the frontend interface from the backend database, we eliminate traditional hacking vectors like SQL injection. We enforce strict HTTPS encryption, integrate secure API middleware for third-party EHRs, and never store raw patient data on the public-facing edge network."
+            "text": "Site migrations are surgically precise operations. We map every single URL from your old website and implement strict 301 redirects to the new architecture. This ensures you do not lose any of your hard-earned SEO rankings or incoming patient traffic during the transition. In fact, due to the upgraded performance, rankings typically increase post-launch."
           }
         },
         {
           "@type": "Question",
-          "name": "How does Technical SEO drive patient acquisition?",
+          "name": "Can our administrative staff update the content?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Patients search for specialists with high urgency. If your site isn't technically optimized for Core Web Vitals and structured with MedicalClinic Schema, Google will rank a competitor above you. We engineer your site to dominate these local, high-intent medical queries."
+            "text": "Absolutely. We decouple the highly complex frontend code from the content management system using Headless CMS architecture (like Sanity.io). Your staff gets an incredibly simple, intuitive dashboard where they can add new doctors, update clinic hours, or post health advisories without ever touching a line of code."
           }
         }
       ]
@@ -121,7 +126,7 @@ export default function DoctorsWebsiteDevelopment() {
             <div>
               <h3 className="text-2xl font-bold text-text-primary mb-4">1. Security & Data Sovereignty</h3>
               <p className="text-text-body text-lg leading-relaxed mb-4">
-                The primary distinction between generic web design and enterprise healthcare engineering is security. We utilize <strong>Headless Architecture</strong>. By entirely separating the frontend Next.js interface from the backend databases or EHR (Electronic Health Record) APIs, we eliminate traditional attack vectors. Hackers cannot inject malicious SQL code into a static, server-side rendered frontend. We ensure that patient intake forms and telemedicine portals utilize high-grade encryption and tokenized sessions, drastically mitigating your practice's legal liability regarding data breaches.
+                The primary distinction between generic web design and enterprise healthcare engineering is security. We utilize <strong>Headless Architecture</strong>. By entirely separating the frontend Next.js interface from the backend databases or EHR (Electronic Health Record) APIs, we eliminate traditional attack vectors. Hackers cannot inject malicious SQL code into a static, server-side rendered frontend. We ensure that patient intake forms and telemedicine portals utilize high-grade encryption and tokenized sessions, drastically mitigating your practice&apos;s legal liability regarding data breaches.
               </p>
             </div>
             
@@ -135,7 +140,7 @@ export default function DoctorsWebsiteDevelopment() {
             <div>
               <h3 className="text-2xl font-bold text-text-primary mb-4">3. Seamless API Integrations</h3>
               <p className="text-text-body text-lg leading-relaxed mb-4">
-                A modern clinic relies on a complex stack of software: appointment scheduling (like Practo, Zocdoc, or custom EHRs), telemedicine video APIs, and automated billing systems. We do not use fragile plugins to connect these. Our backend engineers write custom, secure API middleware using Node.js to ensure real-time, bi-directional data synchronization. When a patient books an appointment online, it instantly locks that slot in your receptionist's master calendar without any manual data entry.
+                A modern clinic relies on a complex stack of software: appointment scheduling (like Practo, Zocdoc, or custom EHRs), telemedicine video APIs, and automated billing systems. We do not use fragile plugins to connect these. Our backend engineers write custom, secure API middleware using Node.js to ensure real-time, bi-directional data synchronization. When a patient books an appointment online, it instantly locks that slot in your receptionist&apos;s master calendar without any manual data entry.
               </p>
             </div>
           </div>
@@ -157,7 +162,7 @@ export default function DoctorsWebsiteDevelopment() {
             <div className="bg-card border border-border-subtle rounded-xl p-8">
               <h3 className="text-2xl font-bold text-text-primary mb-4">Medical Schema Engineering</h3>
               <p className="text-text-body leading-relaxed">
-                We write custom JSON-LD structured data and inject it directly into the `&lt;head&gt;` of your application. Using the `Physician`, `MedicalClinic`, and `MedicalSpecialty` schemas, we explicitly define your credentials, your exact GPS coordinates, and your specific treatments to Google's crawlers. This is how you win "Rich Snippets" and dominate the Google Local Pack.
+                We write custom JSON-LD structured data and inject it directly into the `&lt;head&gt;` of your application. Using the `Physician`, `MedicalClinic`, and `MedicalSpecialty` schemas, we explicitly define your credentials, your exact GPS coordinates, and your specific treatments to Google&apos;s crawlers. This is how you win &quot;Rich Snippets&quot; and dominate the Google Local Pack.
               </p>
             </div>
             
@@ -217,7 +222,7 @@ export default function DoctorsWebsiteDevelopment() {
         <div className="mt-16 text-center bg-card border border-border-subtle rounded-[24px] p-12 shadow-2xl">
           <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-6">Upgrade Your Clinical Infrastructure</h2>
           <p className="text-xl text-text-body mb-8 max-w-2xl mx-auto">
-            A premium practice requires a premium digital presence. Schedule a technical consultation with our engineering team to discuss your clinic's specific architectural requirements.
+            A premium practice requires a premium digital presence. Schedule a technical consultation with our engineering team to discuss your clinic&apos;s specific architectural requirements.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/contact" className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white font-bold px-8 py-4 rounded-[8px] transition-all duration-300">

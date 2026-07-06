@@ -27,7 +27,7 @@ function ResumeBuilderApp() {
   useEffect(() => {
     if (!containerRef.current) return;
     const observer = new ResizeObserver((entries) => {
-      for (let entry of entries) {
+      for (const entry of entries) {
         const containerWidth = entry.contentRect.width;
         const containerHeight = entry.contentRect.height;
         

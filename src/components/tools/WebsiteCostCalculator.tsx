@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { Calculator, Mail, ArrowRight, CheckCircle2, Download, Loader2 } from 'lucide-react';
+import { Calculator, ArrowRight, CheckCircle2, Download, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { exportToPDF } from '@/lib/export-utils';
@@ -24,7 +24,6 @@ const TYPE_BASE_TIMELINES = {
 
 export default function WebsiteCostCalculator() {
   const [websiteType, setWebsiteType] = useState<WebsiteType>('business');
-  const [features, setFeatures] = useState<string[]>([]);
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [pages, setPages] = useState<number>(5);

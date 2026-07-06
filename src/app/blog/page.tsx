@@ -1,12 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Blog & Insights | Warsi WebWorks",
   description: "Read the latest insights on website development, ecommerce, React, Next.js, and SEO strategies for businesses in Moradabad and worldwide.",
   alternates: {
     canonical: "https://warsiwebworks.com/blog",
+  },
+  openGraph: {
+    title: "Blog & Insights | Warsi WebWorks",
+    description: "Read the latest insights on website development, ecommerce, React, Next.js, and SEO strategies.",
+    url: "https://warsiwebworks.com/blog",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blog & Insights | Warsi WebWorks",
+    description: "Read the latest insights on website development, ecommerce, React, Next.js, and SEO strategies.",
   },
 };
 
@@ -41,6 +53,10 @@ export default async function BlogHub(
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="container mx-auto px-6 md:px-12 max-w-6xl">
+        <Breadcrumbs items={[
+          { name: "Home", url: "/" },
+          { name: "Blog", url: "/blog" }
+        ]} />
         
         {/* Header */}
         <div className="max-w-3xl mb-12">

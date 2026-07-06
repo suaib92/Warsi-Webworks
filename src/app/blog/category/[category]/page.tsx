@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { blogPosts } from "@/data/blog";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
 export async function generateStaticParams() {
   const categories = Array.from(new Set(blogPosts.map(post => post.category.toLowerCase())));
@@ -23,6 +24,28 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
     description: `Read our latest expert articles on ${categoryName} strategies, techniques, and industry news for growing your business.`,
     alternates: {
       canonical: `https://warsiwebworks.com/blog/category/${decodedCategory}`,
+    },
+    openGraph: {
+      title: `${categoryName} Insights & Strategy | Warsi WebWorks`,
+      description: `Read our latest expert articles on ${categoryName} strategies, techniques, and industry news for growing your business.`,
+      url: `https://warsiwebworks.com/blog/category/${decodedCategory}`,
+      siteName: 'Warsi WebWorks',
+      locale: 'en_US',
+      type: 'website',
+      images: [
+        {
+          url: 'https://warsiwebworks.com/og-image.png',
+          width: 1200,
+          height: 630,
+          alt: `${categoryName} Insights - Warsi WebWorks Blog`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${categoryName} Insights & Strategy | Warsi WebWorks`,
+      description: `Read our latest expert articles on ${categoryName} strategies, techniques, and industry news for growing your business.`,
+      images: ['https://warsiwebworks.com/og-image.png'],
     },
   };
 }
@@ -59,6 +82,11 @@ export default async function BlogCategoryPage({ params }: { params: Promise<{ c
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="container mx-auto px-6 md:px-12 max-w-6xl">
+        <Breadcrumbs items={[
+          { name: "Home", url: "/" },
+          { name: "Blog", url: "/blog" },
+          { name: categoryName, url: `/blog/category/${decodedCategory}` }
+        ]} />
         
         {/* Header */}
         <div className="max-w-3xl mb-12">

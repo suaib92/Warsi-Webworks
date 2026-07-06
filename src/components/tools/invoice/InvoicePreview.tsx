@@ -3,44 +3,52 @@
 import { useInvoice } from './InvoiceContext';
 import { InvoiceData } from '@/lib/types/invoice';
 
-export function InvoicePreview() {
-  const { data, subtotal, discountAmount, taxAmount, total } = useInvoice();
+/* eslint-disable @next/next/no-img-element */
 
-  const formatMoney = (amount: number) => {
-    return amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  };
+interface TemplateProps {
+  data: InvoiceData;
+  subtotal: number;
+  discountAmount: number;
+  taxAmount: number;
+  total: number;
+}
 
-  const renderPaymentInfo = () => {
-    if (!data.bankDetails && !data.upiId && !data.paypalEmail && !data.stripeLink && !data.notes) return null;
-    return (
-      <div className="pt-6 border-t border-gray-200 mt-8">
-        {data.notes && (
-          <div className="mb-4">
-            <h3 className="text-xs font-bold uppercase text-gray-500 mb-1">Notes</h3>
-            <p className="text-sm text-gray-700 whitespace-pre-wrap">{data.notes}</p>
+function formatMoney(amount: number) {
+  return amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function renderPaymentInfo(data: InvoiceData) {
+  if (!data.bankDetails && !data.upiId && !data.paypalEmail && !data.stripeLink && !data.notes) return null;
+  return (
+    <div className="pt-6 border-t border-gray-200 mt-8">
+      {data.notes && (
+        <div className="mb-4">
+          <h3 className="text-xs font-bold uppercase text-gray-500 mb-1">Notes</h3>
+          <p className="text-sm text-gray-700 whitespace-pre-wrap">{data.notes}</p>
+        </div>
+      )}
+      <div className="grid grid-cols-2 gap-4">
+        {data.bankDetails && (
+          <div>
+            <h3 className="text-xs font-bold uppercase text-gray-500 mb-1">Bank Details</h3>
+            <p className="text-sm text-gray-700 whitespace-pre-wrap">{data.bankDetails}</p>
           </div>
         )}
-        <div className="grid grid-cols-2 gap-4">
-          {data.bankDetails && (
-            <div>
-              <h3 className="text-xs font-bold uppercase text-gray-500 mb-1">Bank Details</h3>
-              <p className="text-sm text-gray-700 whitespace-pre-wrap">{data.bankDetails}</p>
-            </div>
+        <div>
+          {(data.upiId || data.paypalEmail || data.stripeLink) && (
+            <h3 className="text-xs font-bold uppercase text-gray-500 mb-1">Payment Links</h3>
           )}
-          <div>
-            {(data.upiId || data.paypalEmail || data.stripeLink) && (
-              <h3 className="text-xs font-bold uppercase text-gray-500 mb-1">Payment Links</h3>
-            )}
-            {data.upiId && <p className="text-sm text-gray-700">UPI: <span className="font-medium">{data.upiId}</span></p>}
-            {data.paypalEmail && <p className="text-sm text-gray-700">PayPal: <span className="font-medium">{data.paypalEmail}</span></p>}
-            {data.stripeLink && <p className="text-sm text-gray-700">Pay Online: <a href={data.stripeLink} className="text-blue-600 underline truncate block max-w-xs">{data.stripeLink}</a></p>}
-          </div>
+          {data.upiId && <p className="text-sm text-gray-700">UPI: <span className="font-medium">{data.upiId}</span></p>}
+          {data.paypalEmail && <p className="text-sm text-gray-700">PayPal: <span className="font-medium">{data.paypalEmail}</span></p>}
+          {data.stripeLink && <p className="text-sm text-gray-700">Pay Online: <a href={data.stripeLink} className="text-blue-600 underline truncate block max-w-xs">{data.stripeLink}</a></p>}
         </div>
       </div>
-    );
-  };
+    </div>
+  );
+}
 
-  const renderTable = (headerColor: string, headerTextColor: string = '#000', borderStyle: string = 'border-b-2') => (
+function renderTable(data: InvoiceData, headerColor: string, headerTextColor: string = '#000', borderStyle: string = 'border-b-2') {
+  return (
     <table className="w-full mb-8 border-collapse">
       <thead>
         <tr className={borderStyle} style={{ borderBottomColor: headerColor, backgroundColor: headerTextColor === '#fff' ? headerColor : 'transparent' }}>
@@ -62,8 +70,10 @@ export function InvoicePreview() {
       </tbody>
     </table>
   );
+}
 
-  const renderTotals = (accentColor: string) => (
+function renderTotals(data: InvoiceData, subtotal: number, discountAmount: number, taxAmount: number, total: number, accentColor: string) {
+  return (
     <div className="flex justify-end">
       <div className="w-1/2 md:w-5/12">
         <div className="flex justify-between py-1 text-sm text-gray-600">
@@ -89,8 +99,10 @@ export function InvoicePreview() {
       </div>
     </div>
   );
+}
 
-  const TemplateModern = () => (
+function TemplateModern({ data, subtotal, discountAmount, taxAmount, total }: TemplateProps) {
+  return (
     <div className="bg-white text-black p-10 h-full w-full mx-auto relative font-sans">
       <div className="absolute top-0 left-0 right-0 h-4" style={{ backgroundColor: data.themeColor }} />
       <div className="flex flex-wrap justify-between items-start pt-4 border-b border-gray-200 pb-8 mb-8">
@@ -114,13 +126,15 @@ export function InvoicePreview() {
         <div className="font-bold text-lg text-gray-900">{data.clientName}</div>
         <div className="text-sm text-gray-600 whitespace-pre-wrap leading-relaxed">{data.clientDetails}</div>
       </div>
-      {renderTable(data.themeColor, data.themeColor)}
-      {renderTotals(data.themeColor)}
-      {renderPaymentInfo()}
+      {renderTable(data, data.themeColor, data.themeColor)}
+      {renderTotals(data, subtotal, discountAmount, taxAmount, total, data.themeColor)}
+      {renderPaymentInfo(data)}
     </div>
   );
+}
 
-  const TemplateMinimal = () => (
+function TemplateMinimal({ data, subtotal, discountAmount, taxAmount, total }: TemplateProps) {
+  return (
     <div className="bg-white text-black p-10 h-full w-full mx-auto font-serif">
       <div className="flex flex-wrap justify-between items-center mb-12">
         <div className="w-[50%]">
@@ -145,13 +159,15 @@ export function InvoicePreview() {
           <div className="text-sm text-gray-500 whitespace-pre-wrap">{data.clientDetails}</div>
         </div>
       </div>
-      {renderTable('#000', '#000', 'border-b')}
-      {renderTotals('#000')}
-      {renderPaymentInfo()}
+      {renderTable(data, '#000', '#000', 'border-b')}
+      {renderTotals(data, subtotal, discountAmount, taxAmount, total, '#000')}
+      {renderPaymentInfo(data)}
     </div>
   );
+}
 
-  const TemplateCorporate = () => (
+function TemplateCorporate({ data, subtotal, discountAmount, taxAmount, total }: TemplateProps) {
+  return (
     <div className="bg-white text-gray-900 p-10 h-full w-full mx-auto font-sans">
       <div className="flex flex-wrap justify-between items-start mb-8 pb-8 border-b-4" style={{ borderBottomColor: data.themeColor }}>
         <div className="w-[60%] pr-4">
@@ -184,13 +200,15 @@ export function InvoicePreview() {
         <div className="font-bold text-lg">{data.clientName}</div>
         <div className="text-sm text-gray-600 whitespace-pre-wrap">{data.clientDetails}</div>
       </div>
-      {renderTable(data.themeColor, '#fff')}
-      {renderTotals(data.themeColor)}
-      {renderPaymentInfo()}
+      {renderTable(data, data.themeColor, '#fff')}
+      {renderTotals(data, subtotal, discountAmount, taxAmount, total, data.themeColor)}
+      {renderPaymentInfo(data)}
     </div>
   );
+}
 
-  const TemplateAgency = () => (
+function TemplateAgency({ data, subtotal, discountAmount, taxAmount, total }: TemplateProps) {
+  return (
     <div className="bg-white text-gray-800 p-0 h-full w-full mx-auto font-sans">
       <div className="p-10 flex flex-wrap justify-between items-center text-white" style={{ backgroundColor: data.themeColor }}>
         <div className="w-[50%]">
@@ -225,16 +243,18 @@ export function InvoicePreview() {
         </div>
       </div>
       <div className="px-10">
-        {renderTable(data.themeColor, data.themeColor)}
+        {renderTable(data, data.themeColor, data.themeColor)}
         <div className="p-6 rounded-xl mb-8" style={{ backgroundColor: `${data.themeColor}10` }}>
-          {renderTotals(data.themeColor)}
+          {renderTotals(data, subtotal, discountAmount, taxAmount, total, data.themeColor)}
         </div>
-        {renderPaymentInfo()}
+        {renderPaymentInfo(data)}
       </div>
     </div>
   );
+}
 
-  const TemplateFreelancer = () => (
+function TemplateFreelancer({ data, subtotal, discountAmount, taxAmount, total }: TemplateProps) {
+  return (
     <div className="bg-white text-gray-900 p-10 h-full w-full mx-auto font-mono text-sm">
       <div className="flex flex-wrap justify-between border-b-2 border-black pb-6 mb-8">
         <div className="w-[50%]">
@@ -255,18 +275,22 @@ export function InvoicePreview() {
         <div className="font-bold text-lg">{data.clientName}</div>
         <div className="whitespace-pre-wrap text-gray-600">{data.clientDetails}</div>
       </div>
-      {renderTable('#000', '#000', 'border-b-2')}
-      {renderTotals('#000')}
-      {renderPaymentInfo()}
+      {renderTable(data, '#000', '#000', 'border-b-2')}
+      {renderTotals(data, subtotal, discountAmount, taxAmount, total, '#000')}
+      {renderPaymentInfo(data)}
     </div>
   );
+}
+
+export function InvoicePreview() {
+  const { data, subtotal, discountAmount, taxAmount, total } = useInvoice();
 
   switch (data.template) {
-    case 'minimal': return <TemplateMinimal />;
-    case 'corporate': return <TemplateCorporate />;
-    case 'agency': return <TemplateAgency />;
-    case 'freelancer': return <TemplateFreelancer />;
+    case 'minimal': return <TemplateMinimal data={data} subtotal={subtotal} discountAmount={discountAmount} taxAmount={taxAmount} total={total} />;
+    case 'corporate': return <TemplateCorporate data={data} subtotal={subtotal} discountAmount={discountAmount} taxAmount={taxAmount} total={total} />;
+    case 'agency': return <TemplateAgency data={data} subtotal={subtotal} discountAmount={discountAmount} taxAmount={taxAmount} total={total} />;
+    case 'freelancer': return <TemplateFreelancer data={data} subtotal={subtotal} discountAmount={discountAmount} taxAmount={taxAmount} total={total} />;
     case 'modern':
-    default: return <TemplateModern />;
+    default: return <TemplateModern data={data} subtotal={subtotal} discountAmount={discountAmount} taxAmount={taxAmount} total={total} />;
   }
 }

@@ -1,9 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Services | Warsi WebWorks",
   description: "Premium website development, ecommerce, mobile app, SEO, MERN stack, and UI/UX design services in Moradabad.",
+  alternates: {
+    canonical: "https://warsiwebworks.com/services",
+  },
+  openGraph: {
+    title: "Services | Warsi WebWorks",
+    description: "Premium website development, ecommerce, mobile app, SEO, MERN stack, and UI/UX design services in Moradabad.",
+    url: "https://warsiwebworks.com/services",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Services | Warsi WebWorks",
+    description: "Premium website development, ecommerce, mobile app, SEO, MERN stack, and UI/UX design services in Moradabad.",
+  },
 };
 
 const services = [
@@ -66,10 +81,34 @@ const services = [
 ];
 
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Warsi WebWorks Services",
+  "description": "Premium website development, ecommerce, mobile app, SEO, and UI/UX design services.",
+  "url": "https://warsiwebworks.com/services",
+  "numberOfItems": services.length,
+  "itemListElement": services.map((s, i) => ({
+    "@type": "ListItem",
+    "position": i + 1,
+    "name": s.title,
+    "url": `https://warsiwebworks.com/services/${s.slug}`,
+    "description": s.desc,
+  })),
+};
+
 export default function ServicesPage() {
   return (
     <main className="pt-32 pb-20 bg-base min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="container mx-auto px-6 md:px-12 max-w-6xl">
+        <Breadcrumbs items={[
+          { name: "Home", url: "/" },
+          { name: "Services", url: "/services" }
+        ]} />
         <div className="max-w-3xl mb-20">
           <p className="text-text-muted font-semibold tracking-[0.08em] uppercase text-[11px] mb-4">Our Services</p>
           <h1 className="text-5xl md:text-7xl font-bold text-text-primary tracking-tighter mb-8">

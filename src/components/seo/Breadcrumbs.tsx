@@ -20,7 +20,7 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
       "@type": "ListItem",
       "position": index + 1,
       "name": item.name,
-      "item": `https://warsiwebworks.com${item.url === '/' ? '' : item.url}`
+      ...(index < items.length - 1 ? { "item": `https://warsiwebworks.com${item.url === '/' ? '' : item.url}` } : {})
     }))
   };
 

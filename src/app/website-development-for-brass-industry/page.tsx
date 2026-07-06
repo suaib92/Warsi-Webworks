@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import InternalLinks from "@/components/seo/InternalLinks";
 
 export const metadata: Metadata = {
   title: "Website Development for Brass Industry | Moradabad Exporters",
-  description: "Enterprise-grade B2B website development for the brass and metal handicraft industry in Moradabad. We build export-focused digital catalogs and global RFQ portals.",
+  description: "Enterprise B2B website development for the brass and metal handicraft industry in Moradabad. We build export-focused digital catalogs and RFQ portals.",
   alternates: {
     canonical: "https://warsiwebworks.com/website-development-for-brass-industry"
   },
@@ -15,7 +15,12 @@ export const metadata: Metadata = {
     url: "https://warsiwebworks.com/website-development-for-brass-industry",
     siteName: "Warsi WebWorks",
     type: "website",
-  }
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "Website Development for Brass Industry | Moradabad Exporters",
+    description: "Enterprise B2B website development for the brass and metal handicraft industry in Moradabad. We build export-focused digital catalogs and RFQ portals.",
+  },
 };
 
 export default function BrassIndustryWebsiteDevelopment() {
@@ -79,7 +84,15 @@ export default function BrassIndustryWebsiteDevelopment() {
           "name": "Can we hide our new proprietary designs from local competitors?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. A major concern for Moradabad exporters is design theft. We engineer secure, password-protected 'Private Buyer Portals.' Your general catalog remains public for SEO purposes, but your newest, exclusive collections are hidden behind a strict login wall, accessible only to verified international clients."
+            "text": "Yes. A major concern for Moradabad exporters is design theft. We engineer secure, password-protected 'Private Buyer Portals.' Your general catalog remains public for SEO purposes, but your newest, exclusive collections are hidden behind a strict login wall, accessible only to verified international clients that you manually approve."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you build trust with buyers who haven't visited our factory?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The biggest hurdle in export is trust. We design dedicated 'Factory Infrastructure' pages that act as virtual audits. We extensively document your Quality Control (QC) procedures, packaging standards, and compliance certifications (like Sedex or ISO). This transparency bypasses the skepticism associated with overseas sourcing."
           }
         }
       ]
@@ -110,10 +123,10 @@ export default function BrassIndustryWebsiteDevelopment() {
 
         <section className="prose prose-invert max-w-none mb-24 text-text-body text-lg leading-relaxed">
           <p>
-            Moradabad, globally renowned as the "Brass City" (Pital Nagri), is an absolute powerhouse of metal handicrafts, aluminum casting, and premium brass manufacturing. However, despite producing world-class export-quality products, many local manufacturers still rely heavily on an antiquated sales pipeline: third-party buying houses in Delhi, incredibly expensive international trade fairs (like Ambiente or IHGF), and cumbersome physical catalogs.
+            Moradabad, globally renowned as the &quot;Brass City&quot; (Pital Nagri), is an absolute powerhouse of metal handicrafts, aluminum casting, and premium brass manufacturing. However, despite producing world-class export-quality products, many local manufacturers still rely heavily on an antiquated sales pipeline: third-party buying houses in Delhi, incredibly expensive international trade fairs (like Ambiente or IHGF), and cumbersome physical catalogs.
           </p>
           <p>
-            <strong>Website development for the brass industry</strong> is about aggressively digitizing this supply chain. It is about taking the unparalleled craftsmanship of your Moradabad factory and placing it directly onto the high-resolution screens of procurement officers in New York, London, and Dubai. At Warsi WebWorks, being headquartered in this region gives us an unparalleled tactical advantage. We intimately understand the operational realities of local exporters. We know that a brass manufacturer doesn't need a simple, fragile retail website; they require a robust, enterprise-grade B2B platform capable of processing massive product databases, handling complex Request for Quotes (RFQs), and protecting proprietary designs from local IP theft.
+            <strong>Website development for the brass industry</strong> is about aggressively digitizing this supply chain. It is about taking the unparalleled craftsmanship of your Moradabad factory and placing it directly onto the high-resolution screens of procurement officers in New York, London, and Dubai. At Warsi WebWorks, being headquartered in this region gives us an unparalleled tactical advantage. We intimately understand the operational realities of local exporters. We know that a brass manufacturer doesn&apos;t need a simple, fragile retail website; they require a robust, enterprise-grade B2B platform capable of processing massive product databases, handling complex Request for Quotes (RFQs), and protecting proprietary designs from local IP theft.
           </p>
         </section>
 
@@ -132,7 +145,7 @@ export default function BrassIndustryWebsiteDevelopment() {
             <div>
               <h3 className="text-2xl font-bold text-text-primary mb-4">2. B2B RFQ (Request for Quote) Architecture</h3>
               <p className="text-text-body text-lg leading-relaxed mb-4">
-                In export, you rarely sell single items at a fixed price. Buyers negotiate based on Minimum Order Quantities (MOQs), shipping terms (FOB/CIF), and custom finish requirements. Standard eCommerce carts like Shopify fail completely here. We engineer highly customized RFQ architectures. A buyer can click "Add to Quote" on multiple items, specify their required bulk quantities, attach custom CAD files for OEM work, and submit a single, highly structured inquiry directly into your CRM. This drastically reduces the back-and-forth negotiation friction.
+                In export, you rarely sell single items at a fixed price. Buyers negotiate based on Minimum Order Quantities (MOQs), shipping terms (FOB/CIF), and custom finish requirements. Standard eCommerce carts like Shopify fail completely here. We engineer highly customized RFQ architectures. A buyer can click &quot;Add to Quote&quot; on multiple items, specify their required bulk quantities, attach custom CAD files for OEM work, and submit a single, highly structured inquiry directly into your CRM. This drastically reduces the back-and-forth negotiation friction.
               </p>
             </div>
 
@@ -176,7 +189,7 @@ export default function BrassIndustryWebsiteDevelopment() {
               We execute comprehensive technical SEO strategies specifically targeting the US, UK, and European markets. This involves implementing highly technical <strong>Hreflang tags</strong> to ensure Google serves the correct regional version of your site, and utilizing <strong>Organization Schema Markup</strong> to explicitly highlight your ISO certifications, Sedex compliance, and export licenses directly to search engine algorithms.
             </p>
             <p>
-              By structuring your site architecture to target high-intent, long-tail commercial queries—such as "wholesale aluminum planters manufacturer India" or "B2B brass home decor supplier"—we ensure your Moradabad factory captures the exact organic traffic that results in massive container orders.
+              By structuring your site architecture to target high-intent, long-tail commercial queries—such as &quot;wholesale aluminum planters manufacturer India&quot; or &quot;B2B brass home decor supplier&quot;—we ensure your Moradabad factory captures the exact organic traffic that results in massive container orders.
             </p>
           </div>
         </section>
@@ -185,7 +198,7 @@ export default function BrassIndustryWebsiteDevelopment() {
         <section className="mb-24">
           <div className="bg-surface/50 border-l-4 border-accent rounded-r-2xl p-8 md:p-12 shadow-lg">
             <p className="italic text-text-body text-xl leading-relaxed">
-              "For decades, we relied entirely on buying agencies in Delhi to secure orders for our Moradabad factory. Warsi WebWorks built us a stunning Next.js B2B portal that digitized our entire 4,000-item catalog. Within four months, our SEO rankings exploded internationally. We now deal directly with major home decor retail chains in the US and Europe, entirely cutting out the middlemen. The platform paid for itself with the first direct export container."
+              &quot;For decades, we relied entirely on buying agencies in Delhi to secure orders for our Moradabad factory. Warsi WebWorks built us a stunning Next.js B2B portal that digitized our entire 4,000-item catalog. Within four months, our SEO rankings exploded internationally. We now deal directly with major home decor retail chains in the US and Europe, entirely cutting out the middlemen. The platform paid for itself with the first direct export container.&quot;
             </p>
             <span className="block mt-6 font-bold text-text-primary text-lg">— Managing Director, Premium Metal Handicrafts Exports</span>
           </div>
@@ -205,11 +218,11 @@ export default function BrassIndustryWebsiteDevelopment() {
             </div>
             <div className="bg-card border border-border-subtle p-6 rounded-lg">
               <h3 className="text-xl font-bold text-text-primary mb-3">Can we hide our new proprietary designs from local competitors?</h3>
-              <p className="text-text-body leading-relaxed">Yes. A major concern for Moradabad exporters is design theft. We engineer secure, password-protected 'Private Buyer Portals.' Your general catalog remains public for SEO purposes, but your newest, exclusive collections are hidden behind a strict login wall, accessible only to verified international clients that you manually approve.</p>
+              <p className="text-text-body leading-relaxed">Yes. A major concern for Moradabad exporters is design theft. We engineer secure, password-protected &apos;Private Buyer Portals.&apos; Your general catalog remains public for SEO purposes, but your newest, exclusive collections are hidden behind a strict login wall, accessible only to verified international clients that you manually approve.</p>
             </div>
             <div className="bg-card border border-border-subtle p-6 rounded-lg">
-              <h3 className="text-xl font-bold text-text-primary mb-3">How do you build trust with buyers who haven't visited our factory?</h3>
-              <p className="text-text-body leading-relaxed">The biggest hurdle in export is trust. We design dedicated "Factory Infrastructure" pages that act as virtual audits. We extensively document your Quality Control (QC) procedures, packaging standards, and compliance certifications (like Sedex or ISO). This transparency bypasses the skepticism associated with overseas sourcing.</p>
+              <h3 className="text-xl font-bold text-text-primary mb-3">How do you build trust with buyers who haven&apos;t visited our factory?</h3>
+              <p className="text-text-body leading-relaxed">The biggest hurdle in export is trust. We design dedicated &quot;Factory Infrastructure&quot; pages that act as virtual audits. We extensively document your Quality Control (QC) procedures, packaging standards, and compliance certifications (like Sedex or ISO). This transparency bypasses the skepticism associated with overseas sourcing.</p>
             </div>
           </div>
         </section>

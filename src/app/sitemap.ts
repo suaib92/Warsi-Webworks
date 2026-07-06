@@ -24,21 +24,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "moradabad", ...cities
   ];
 
-  const locationUrls: MetadataRoute.Sitemap = cities.map(city => ({
-    url: `${base}/locations/${city}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly',
-    priority: 0.6,
-  }));
+  const locationUrls: MetadataRoute.Sitemap = [
+    {
+      url: `${base}/locations/moradabad`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    },
+    ...cities.map(city => ({
+      url: `${base}/locations/${city}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
+  ];
 
+  // Include ALL service+city combinations to ensure every legitimate
+  // programmatic page is discoverable by Google. Higher-priority cities
+  // and services get the standard 0.7; the rest get a slightly lower 0.6
+  // to maintain crawl-budget signal hierarchy.
+  const highPriorityCities = ["moradabad", "bareilly", "rampur", "sambhal", "amroha"];
+  const highPriorityServices = ["website-development", "ecommerce-development", "seo-services", "react-development", "nextjs-development"];
+  
   const serviceUrls: MetadataRoute.Sitemap = [];
   baseServices.forEach(service => {
     allCities.forEach(city => {
+      const isHighPriority = highPriorityCities.includes(city) && highPriorityServices.includes(service);
       serviceUrls.push({
         url: `${base}/services/${service}-${city}`,
         lastModified: new Date(),
-        changeFrequency: 'monthly',
-        priority: 0.7,
+        changeFrequency: 'monthly' as const,
+        priority: isHighPriority ? 0.7 : 0.6,
       });
     });
   });
