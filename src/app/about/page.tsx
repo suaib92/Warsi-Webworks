@@ -2,68 +2,51 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "About Warsi WebWorks | Enterprise Digital Engineering & Consulting",
-  description: "Warsi WebWorks is a premium digital engineering studio. We build enterprise React applications, Next.js architectures, and programmatic SEO solutions for ambitious businesses.",
+  title: "About Warsi WebWorks and Founder Mohd Suaib Warsi",
+  description: "Meet Mohd Suaib Warsi, founder of Warsi WebWorks, a Moradabad studio building React and Next.js websites, web apps and online stores.",
   alternates: {
-    canonical: "https://warsiwebworks.com/about",
+    canonical: `${SITE.url}/about`,
   },
   openGraph: {
-    title: "About Warsi WebWorks | Enterprise Digital Engineering & Consulting",
-    description: "Learn about Warsi WebWorks — a premium digital engineering studio building enterprise React applications, Next.js architectures, and programmatic SEO solutions.",
-    url: "https://warsiwebworks.com/about",
-    siteName: "Warsi WebWorks",
+    title: "About Warsi WebWorks and Founder Mohd Suaib Warsi",
+    description: "Meet Mohd Suaib Warsi, founder of Warsi WebWorks, a Moradabad studio building React and Next.js websites, web apps and online stores.",
+    url: `${SITE.url}/about`,
+    siteName: SITE.name,
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "https://warsiwebworks.com/og-image.png",
+        url: `${SITE.url}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: "About Warsi WebWorks - Premium Digital Engineering Studio",
+        alt: "About Warsi WebWorks and Founder Mohd Suaib Warsi",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Warsi WebWorks | Enterprise Digital Engineering & Consulting",
-    description: "Learn about Warsi WebWorks — a premium digital engineering studio building enterprise React applications, Next.js architectures, and programmatic SEO solutions.",
-    images: ["https://warsiwebworks.com/og-image.png"],
+    title: "About Warsi WebWorks and Founder Mohd Suaib Warsi",
+    description: "Meet Mohd Suaib Warsi, founder of Warsi WebWorks, a Moradabad studio building React and Next.js websites, web apps and online stores.",
+    images: [`${SITE.url}/og-image.png`],
   },
 };
 
 export default function About() {
-  const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "AboutPage",
-      "name": "About Warsi WebWorks | Enterprise Digital Engineering & Consulting",
-      "description": "Warsi WebWorks is a premium digital engineering studio specializing in high-performance web architecture, React development, and technical SEO.",
-      "url": "https://warsiwebworks.com/about"
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Warsi WebWorks",
-      "url": "https://warsiwebworks.com",
-      "logo": "https://warsiwebworks.com/og-image.png",
-      "description": "A premier digital engineering studio delivering enterprise-grade web development, headless commerce, and data-driven technical SEO strategies.",
-      "sameAs": [
-        "https://github.com/suaib92",
-        "https://linkedin.com/company/warsiwebworks"
-      ],
-      "founder": {
-        "@type": "Person",
-        "name": "Mohd Suaib Warsi",
-        "jobTitle": "Founder & Principal Software Engineer",
-        "description": "Senior Software Engineer specializing in React, Next.js, Node.js, and cloud architecture. Expert in performance optimization and programmatic SEO.",
-        "sameAs": [
-          "https://github.com/suaib92"
-        ]
-      }
-    }
-  ];
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": `${SITE.url}/about#webpage`,
+    "name": "About Warsi WebWorks and Founder Mohd Suaib Warsi",
+    "description": "Meet Mohd Suaib Warsi, founder of Warsi WebWorks, a Moradabad studio building React and Next.js websites, web apps and online stores.",
+    "url": `${SITE.url}/about`,
+    "isPartOf": { "@id": SITE.websiteId },
+    "about": { "@id": SITE.orgId },
+    "mainEntity": { "@id": SITE.founderId },
+    "breadcrumb": { "@id": `${SITE.url}/about#breadcrumb` },
+  };
 
   return (
     <main className="pt-32 pb-20 bg-base min-h-screen">
@@ -90,7 +73,7 @@ export default function About() {
             Warsi WebWorks was founded on a singular premise: the majority of businesses are severely constrained by their digital infrastructure. They operate on slow, fragile templates built by generalist agencies that prioritize aesthetics over architecture. In a marketplace where milliseconds of load time dictate conversion rates and search algorithms penalize technical debt, a beautiful but poorly engineered website is a catastrophic business liability.
           </p>
           <p>
-            We build platforms that eliminate that liability. Headquartered in Moradabad and serving ambitious B2B and B2C enterprises globally, we engineer high-performance web applications, headless commerce systems, and programmatic SEO structures that systematically outperform the competition.
+            We build platforms that eliminate that liability. Based in {SITE.address.display} ({SITE.address.note}) and serving B2B and B2C businesses across India and globally, we bring {SITE.experienceYears} years of hands-on engineering experience and {SITE.projectsCount} projects delivered across React, Next.js, headless commerce, and technical SEO.
           </p>
         </div>
       </div>
@@ -143,8 +126,8 @@ export default function About() {
           
           <div className="flex-1">
             <div className="mb-6">
-              <h3 className="text-3xl font-bold text-text-primary mb-2">Mohd Suaib Warsi</h3>
-              <p className="text-accent text-xl font-semibold">Founder & Principal Software Engineer</p>
+              <h3 className="text-3xl font-bold text-text-primary mb-2">{SITE.founderName}</h3>
+              <p className="text-accent text-xl font-semibold">{SITE.founderTitle}</p>
             </div>
             
             <div className="prose prose-invert text-text-body text-lg max-w-none">
@@ -157,9 +140,12 @@ export default function About() {
               <p>
                 Beyond writing code, Suaib acts as a strategic technical consultant for founders and executive teams. He has a proven track record of diagnosing deep technical debt in legacy systems and orchestrating complex migrations to modern Headless architectures with zero downtime. His overarching goal is to transform your digital presence from an operational bottleneck into your most reliable revenue-generating asset.
               </p>
-              <div className="mt-8 flex gap-4">
-                <a href="https://github.com/suaib92" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-bold text-text-primary hover:text-accent transition-colors bg-surface px-4 py-2 rounded-lg border border-border-subtle">
+              <div className="mt-8 flex flex-wrap gap-4">
+                <a href={SITE.socials.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-bold text-text-primary hover:text-accent transition-colors bg-surface px-4 py-2 rounded-lg border border-border-subtle">
                   View GitHub Profile
+                </a>
+                <a href={SITE.socials.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-bold text-text-primary hover:text-accent transition-colors bg-surface px-4 py-2 rounded-lg border border-border-subtle">
+                  LinkedIn Profile
                 </a>
               </div>
             </div>

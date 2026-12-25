@@ -3,21 +3,32 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: "Services | Warsi WebWorks",
-  description: "Premium website development, ecommerce, mobile app, SEO, MERN stack, and UI/UX design services in Moradabad.",
+  title: "Web Development, Ecommerce and SEO Services | Warsi WebWorks",
+  description: "Website, ecommerce, React, Next.js, mobile app, SEO, Shopify and WordPress development services from Warsi WebWorks in Moradabad.",
   alternates: {
     canonical: "https://warsiwebworks.com/services",
   },
   openGraph: {
-    title: "Services | Warsi WebWorks",
-    description: "Premium website development, ecommerce, mobile app, SEO, MERN stack, and UI/UX design services in Moradabad.",
+    title: "Web Development, Ecommerce and SEO Services | Warsi WebWorks",
+    description: "Website, ecommerce, React, Next.js, mobile app, SEO, Shopify and WordPress development services from Warsi WebWorks in Moradabad.",
     url: "https://warsiwebworks.com/services",
+    siteName: "Warsi WebWorks",
+    locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "https://warsiwebworks.com/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Web Development, Ecommerce and SEO Services | Warsi WebWorks",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Services | Warsi WebWorks",
-    description: "Premium website development, ecommerce, mobile app, SEO, MERN stack, and UI/UX design services in Moradabad.",
+    title: "Web Development, Ecommerce and SEO Services | Warsi WebWorks",
+    description: "Website, ecommerce, React, Next.js, mobile app, SEO, Shopify and WordPress development services from Warsi WebWorks in Moradabad.",
+    images: ["https://warsiwebworks.com/og-image.png"],
   },
 };
 

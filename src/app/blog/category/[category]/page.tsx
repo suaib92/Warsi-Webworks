@@ -69,10 +69,7 @@ export default async function BlogCategoryPage({ params }: { params: Promise<{ c
     "name": `${categoryName} Blog Archive - Warsi WebWorks`,
     "description": `Expert insights and strategies related to ${categoryName}.`,
     "url": `https://warsiwebworks.com/blog/category/${decodedCategory}`,
-    "publisher": {
-      "@type": "Organization",
-      "name": "Warsi WebWorks"
-    }
+    "publisher": { "@id": "https://warsiwebworks.com/#organization" }
   };
 
   return (

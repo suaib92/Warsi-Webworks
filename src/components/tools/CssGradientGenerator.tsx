@@ -68,12 +68,16 @@ export default function CssGradientGenerator() {
             <label className="text-sm font-medium text-text-muted uppercase tracking-wider">Style</label>
             <div className="flex gap-2 p-1 bg-base border border-border-section rounded-lg">
               <button 
+                type="button"
+                aria-pressed={type === 'linear'}
                 onClick={() => setType('linear')}
                 className={`flex-1 py-2 text-sm font-bold rounded-md transition-all ${type === 'linear' ? 'bg-surface shadow-sm text-text-primary' : 'text-text-muted hover:text-text-primary'}`}
               >
                 Linear
               </button>
               <button 
+                type="button"
+                aria-pressed={type === 'radial'}
                 onClick={() => setType('radial')}
                 className={`flex-1 py-2 text-sm font-bold rounded-md transition-all ${type === 'radial' ? 'bg-surface shadow-sm text-text-primary' : 'text-text-muted hover:text-text-primary'}`}
               >
@@ -92,7 +96,8 @@ export default function CssGradientGenerator() {
                   style={{ backgroundColor: color1 }}
                 >
                   <input 
-                    type="color" 
+                    type="color"
+                    aria-label="Gradient start color"
                     value={color1} 
                     onChange={e => setColor1(e.target.value)}
                     className="absolute inset-[-10px] w-[calc(100%+20px)] h-[calc(100%+20px)] opacity-0 cursor-pointer"
@@ -107,7 +112,8 @@ export default function CssGradientGenerator() {
                   style={{ backgroundColor: color2 }}
                 >
                   <input 
-                    type="color" 
+                    type="color"
+                    aria-label="Gradient end color"
                     value={color2} 
                     onChange={e => setColor2(e.target.value)}
                     className="absolute inset-[-10px] w-[calc(100%+20px)] h-[calc(100%+20px)] opacity-0 cursor-pointer"
@@ -122,10 +128,11 @@ export default function CssGradientGenerator() {
           {type === 'linear' && (
             <div className="space-y-3">
               <div className="flex justify-between items-center text-sm">
-                <label className="font-medium text-text-muted uppercase tracking-wider">Angle</label>
+                <label htmlFor="gradient-angle" className="font-medium text-text-muted uppercase tracking-wider">Angle</label>
                 <span className="font-mono bg-base px-2 py-1 rounded">{angle}°</span>
               </div>
               <input 
+                id="gradient-angle"
                 type="range" 
                 min="0" max="360" 
                 value={angle}

@@ -16,11 +16,20 @@ export const metadata: Metadata = {
     description: 'Instantly format, validate, and beautify your JSON data. Catch syntax errors easily with our fast, client-side JSON parsing tool.',
     url: 'https://warsiwebworks.com/tools/json-formatter',
     type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Free JSON Formatter & Validator | Warsi WebWorks',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Free JSON Formatter & Validator | Beautify JSON Online',
     description: 'Instantly format, validate, and beautify your JSON data. Catch syntax errors easily with our fast, client-side JSON parsing tool.',
+    images: ['/og-image.png'],
   },
 };
 
@@ -39,27 +48,6 @@ export default function JsonFormatterPage() {
           "priceCurrency": "USD"
         },
         "description": "Beautify, format, and validate JSON payloads instantly within your browser."
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is my JSON data sent to a server?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. All formatting and validation is performed securely inside your web browser using JavaScript. Your sensitive API payloads are never transmitted to our servers."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I fix an 'Invalid JSON' error?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Common JSON errors include missing trailing commas, using single quotes instead of double quotes, or missing quotation marks around keys. Review the exact line mentioned in the error message to correct the syntax."
-            }
-          }
-        ]
       }
     ]
   };

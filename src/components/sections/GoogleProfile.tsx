@@ -1,45 +1,20 @@
 
 import Link from "next/link";
-import { ArrowRight, ExternalLink, MapPin, MessageSquareText, SearchCheck, Star } from "lucide-react";
+import { ArrowRight, Clock, ExternalLink, MapPin, MessageSquareText, SearchCheck } from "lucide-react";
+import { SITE } from "@/data/site";
 
-const googleProfileUrl = "https://share.google/6P3GYqa1EtX0ml1Sf";
-
-const reviews = [
+const profileStats = [
   {
-    author: "Rahul S.",
-    role: "Founder, TechCorp",
-    content:
-      "Warsi WebWorks delivered our SaaS platform 3 weeks ahead of schedule. The code quality and attention to detail is unmatched in Moradabad.",
-    tone: "bg-[#ffd2af]",
+    value: SITE.projectsCount,
+    label: "projects delivered",
   },
   {
-    author: "Amit K.",
-    role: "Director, RetailPlus",
-    content:
-      "Our ecommerce conversions doubled within a month of launching the new site they built. Absolute professionals.",
-    tone: "bg-[#dff3ff]",
+    value: SITE.experienceYears,
+    label: "years experience",
   },
   {
-    author: "Priya M.",
-    role: "Marketing Head",
-    content:
-      "The SEO architecture they implemented put us on the first page of Google in just 60 days. Highly recommended.",
-    tone: "bg-[#e7f6ef]",
-  },
-];
-
-const trustStats = [
-  {
-    value: "5.0",
-    label: "Google rating",
-  },
-  {
-    value: "50+",
-    label: "projects shipped",
-  },
-  {
-    value: "<1h",
-    label: "avg response",
+    value: SITE.pricing.business.from,
+    label: "starting budget",
   },
 ];
 
@@ -104,7 +79,7 @@ export default function GoogleProfile() {
                     <GoogleLogo />
                   </span>
                   <div>
-                    <h3 className="text-2xl font-black text-text-primary">Warsi WebWorks</h3>
+                    <h3 className="text-2xl font-black text-text-primary">{SITE.name}</h3>
                     <p className="mt-1 text-sm font-semibold text-text-body">
                       Website development company in Moradabad
                     </p>
@@ -112,10 +87,10 @@ export default function GoogleProfile() {
                 </div>
 
                 <Link
-                  href={googleProfileUrl}
+                  href={SITE.gbpUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="View Warsi WebWorks on Google"
+                  aria-label={`View ${SITE.name} on Google`}
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] border border-border-subtle bg-base text-text-body transition-colors hover:border-accent hover:text-accent"
                 >
                   <ExternalLink className="h-4 w-4" />
@@ -123,19 +98,28 @@ export default function GoogleProfile() {
               </div>
 
               <div className="grid grid-cols-3 gap-px overflow-hidden rounded-[8px] border border-border-subtle bg-border-subtle">
-                {trustStats.map((stat) => (
+                {profileStats.map((stat) => (
                   <div key={stat.label} className="bg-base p-4">
-                    <p className="text-2xl font-black leading-none text-text-primary">{stat.value}</p>
+                    <p className="text-xl md:text-2xl font-black leading-none text-text-primary">{stat.value}</p>
                     <p className="mt-2 text-xs font-bold uppercase text-text-muted">{stat.label}</p>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-6 flex items-center gap-2">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <Star key={star} className="h-5 w-5 fill-accent text-accent" />
-                ))}
-                <span className="ml-2 text-sm font-bold text-text-primary">Rated 5.0 on Google</span>
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2 text-sm font-semibold text-text-body">
+                  <Clock className="h-4 w-4 text-accent" aria-hidden="true" />
+                  <span>{SITE.hours.display}</span>
+                </div>
+                <Link
+                  href={SITE.gbpUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-accent hover:underline"
+                >
+                  View Profile &amp; Leave a Review
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
               </div>
             </div>
 
@@ -148,14 +132,13 @@ export default function GoogleProfile() {
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Warsi WebWorks location in Moradabad"
+                title="Warsi WebWorks service area in Moradabad"
               />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-card to-transparent p-5 pt-16">
                 <div className="flex items-start gap-3 rounded-[8px] border border-border-subtle bg-card/95 p-4">
-                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
                   <p className="text-sm font-semibold leading-[1.6] text-text-body">
-                    Premium digital engineering studio serving Moradabad,
-                    Bareilly, Rampur, Amroha, Sambhal, and clients worldwide.
+                    {SITE.address.display} — {SITE.address.note}. Serving businesses across Uttar Pradesh and Uttarakhand.
                   </p>
                 </div>
               </div>
@@ -163,63 +146,58 @@ export default function GoogleProfile() {
           </div>
 
           <div className="grid gap-6">
-            <div               className="grid gap-px overflow-hidden rounded-[8px] border border-border-subtle bg-border-subtle md:grid-cols-2"
-            >
+            <div className="grid gap-px overflow-hidden rounded-[8px] border border-border-subtle bg-border-subtle md:grid-cols-2">
               <div className="bg-card p-6 md:p-7">
-                <SearchCheck className="mb-8 h-6 w-6 text-accent" />
+                <SearchCheck className="mb-8 h-6 w-6 text-accent" aria-hidden="true" />
                 <p className="text-xs font-bold uppercase text-text-muted">Why it matters</p>
                 <h3 className="mt-3 text-2xl font-black leading-tight text-text-primary">
                   Local credibility compounds with technical SEO.
                 </h3>
               </div>
               <div className="bg-card p-6 md:p-7">
-                <MessageSquareText className="mb-8 h-6 w-6 text-accent" />
+                <MessageSquareText className="mb-8 h-6 w-6 text-accent" aria-hidden="true" />
                 <p className="text-base leading-[1.7] text-text-body">
-                  A fast website gets attention. A strong Google profile turns
-                  that attention into calls, map visits, reviews, and booked projects.
+                  A fast website gets attention. A clear Google Business Profile turns
+                  that attention into calls, enquiries, and booked projects.
                 </p>
                 <Link
                   href="/#contact"
                   className="mt-7 inline-flex items-center text-sm font-bold text-text-primary transition-colors hover:text-accent"
                 >
                   Start your local growth plan
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
             </div>
 
-            <div className="flex gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:overflow-visible lg:pb-0">
-              {reviews.map((review, _index) => (
-                <article
-                  key={review.author}
-                  className="grid min-w-[82vw] overflow-hidden rounded-[8px] border border-border-subtle bg-card transition-colors duration-300 hover:border-accent/60 hover:bg-card-hover sm:min-w-[560px] md:grid-cols-[180px_1fr] lg:min-w-0"
+            <div className="rounded-[8px] border border-border-subtle bg-card p-6 md:p-8 flex flex-col justify-between gap-6">
+              <div>
+                <p className="text-xs font-bold uppercase text-accent mb-2">Verified Google Profile</p>
+                <h3 className="text-2xl font-black text-text-primary mb-3">
+                  Read or leave reviews directly on Google.
+                </h3>
+                <p className="text-base leading-[1.7] text-text-body max-w-xl">
+                  We link directly to our public Google Business Profile rather than displaying unverified quotes. Worked with us recently? Your honest feedback helps other Moradabad businesses evaluate our work.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-4">
+                <Link
+                  href={SITE.gbpUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-12 items-center justify-center rounded-[8px] bg-accent hover:bg-accent-hover px-6 text-sm font-bold text-white transition-colors"
                 >
-                  <div className={`relative min-h-[190px] overflow-hidden ${review.tone}`}>
-                    <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.45)_0%,rgba(255,255,255,0)_100%)]" />
-                    <div className="absolute left-5 top-5 flex h-11 w-11 items-center justify-center rounded-[8px] border border-black/10 bg-white/80">
-                      <GoogleLogo />
-                    </div>
-                    <div className="absolute bottom-5 left-5 flex h-20 w-20 items-center justify-center rounded-[8px] bg-[#0f0f0f] text-3xl font-black text-white">
-                      {review.author.charAt(0)}
-                    </div>
-                    <div className="absolute bottom-5 right-5 flex gap-1">
-                      {[1, 2, 3, 4, 5].map((star) => (
-                        <Star key={star} className="h-4 w-4 fill-[#0f0f0f] text-[#0f0f0f]" />
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex min-h-[190px] flex-col justify-between p-5 md:p-6">
-                    <blockquote className="text-lg font-black leading-[1.35] text-text-primary md:text-xl">
-                      &quot;{review.content}&quot;
-                    </blockquote>
-                    <cite className="mt-6 not-italic">
-                      <span className="block text-sm font-black text-text-primary">{review.author}</span>
-                      <span className="mt-1 block text-sm font-semibold text-text-muted">{review.role} · Google</span>
-                    </cite>
-                  </div>
-                </article>
-              ))}
+                  View Profile &amp; Leave a Review
+                  <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/locations"
+                  className="inline-flex h-12 items-center justify-center rounded-[8px] border border-border-subtle bg-base hover:border-accent hover:text-accent px-6 text-sm font-bold text-text-primary transition-colors"
+                >
+                  Areas we serve
+                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>

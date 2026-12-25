@@ -2,24 +2,34 @@
 import Link from "next/link";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import InternalLinks from "@/components/seo/InternalLinks";
+import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Website Development for Schools & Universities | Educational Web Design",
-  description: "Enterprise-grade website development for schools, colleges, and universities. We engineer secure, WCAG-compliant digital campuses with advanced student portals.",
+  title: "School and College Website Development | Warsi WebWorks",
+  description: "Websites for schools, colleges and universities with admissions flows, student portals and reliability during result days.",
   alternates: {
     canonical: "https://warsiwebworks.com/website-development-for-schools"
   },
   openGraph: {
-    title: "Website Development for Schools | Warsi WebWorks",
-    description: "Transform your educational institution's digital presence with secure school websites, seamless student portals, and automated enrollment systems engineered in Next.js.",
+    title: "School and College Website Development | Warsi WebWorks",
+    description: "Websites for schools, colleges and universities with admissions flows, student portals and reliability during result days.",
     url: "https://warsiwebworks.com/website-development-for-schools",
     siteName: "Warsi WebWorks",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "School and College Website Development | Warsi WebWorks",
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Website Development for Schools & Universities | Educational Web Design",
-    description: "Enterprise-grade website development for schools, colleges, and universities. We engineer secure, WCAG-compliant digital campuses with advanced student portals.",
+    title: "School and College Website Development | Warsi WebWorks",
+    description: "Websites for schools, colleges and universities with admissions flows, student portals and reliability during result days.",
+    images: ["/og-image.png"],
   },
 };
 
@@ -27,31 +37,11 @@ export default function SchoolsWebsiteDevelopment() {
   const jsonLd = [
     {
       "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://warsiwebworks.com"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Website Development for Schools",
-          "item": "https://warsiwebworks.com/website-development-for-schools"
-        }
-      ]
-    },
-    {
-      "@context": "https://schema.org",
       "@type": "Service",
       "name": "Educational Technology Web Development",
       "serviceType": "Educational Web Development",
       "provider": {
-        "@type": "ProfessionalService",
-        "name": "Warsi WebWorks",
-        "url": "https://warsiwebworks.com"
+        "@id": SITE.orgId
       },
       "description": "High-performance website development for schools and educational institutions. We deliver secure, highly accessible platforms featuring student portals, robust LMS integrations, and enrollment automation."
     },
@@ -187,16 +177,6 @@ export default function SchoolsWebsiteDevelopment() {
             <p>
               Crucially, we integrate deep <strong>`EducationalOrganization` Schema Markup</strong> into your Next.js application&apos;s codebase. This structured data explicitly communicates your institution&apos;s accreditations, exact GPS location, alumni metrics, and tuition ranges directly to Google&apos;s Knowledge Graph. This is the precise engineering required to win the coveted &quot;Local Pack&quot; map rankings and drastically increase campus tour bookings.
             </p>
-          </div>
-        </section>
-
-        {/* Testimonial */}
-        <section className="mb-24">
-          <div className="bg-surface/50 border-l-4 border-accent rounded-r-2xl p-8 md:p-12 shadow-lg">
-            <p className="italic text-text-body text-xl leading-relaxed">
-              &quot;Our previous website crashed every single time we posted the final exam results, leading to hundreds of angry calls from parents. Warsi WebWorks rebuilt our entire digital infrastructure on Next.js. Not only has the site remained 100% stable during massive traffic spikes, but the new digital admissions portal they engineered increased our application completion rate by 45%. It is a completely different standard of technology.&quot;
-            </p>
-            <span className="block mt-6 font-bold text-text-primary text-lg">— Principal, Heritage International Academy</span>
           </div>
         </section>
 

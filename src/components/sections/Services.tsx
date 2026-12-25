@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Code2, ShoppingCart, Smartphone, Search, Database, PenTool } from "lucide-react";
+import { SITE } from "@/data/site";
 
 const capabilities = [
   {
@@ -91,8 +92,7 @@ export default function Services() {
       "name": cap.title,
       "description": cap.description,
       "provider": {
-        "@type": "LocalBusiness",
-        "name": "Warsi WebWorks"
+        "@id": SITE.orgId
       }
     }))
   };

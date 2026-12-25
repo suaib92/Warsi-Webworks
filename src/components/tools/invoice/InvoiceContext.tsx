@@ -49,6 +49,21 @@ const defaultData: InvoiceData = {
 
 const InvoiceContext = createContext<InvoiceContextType | undefined>(undefined);
 
+export function calculateInvoiceTotals(data: InvoiceData) {
+  const subtotal = data.items.reduce((sum, item) => sum + ((Number(item.quantity) || 0) * (Number(item.rate) || 0)), 0);
+  const safeDiscountValue = Number(data.discountValue) || 0;
+  const safeTaxRate = Number(data.taxRate) || 0;
+
+  const discountAmount = data.discountType === 'percentage'
+    ? (subtotal * safeDiscountValue) / 100
+    : safeDiscountValue;
+  const discountedSubtotal = Math.max(0, subtotal - discountAmount);
+  const taxAmount = (discountedSubtotal * safeTaxRate) / 100;
+  const total = discountedSubtotal + taxAmount;
+
+  return { subtotal, discountAmount, taxAmount, total };
+}
+
 export function InvoiceProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<InvoiceData>(defaultData);
 
@@ -95,16 +110,7 @@ export function InvoiceProvider({ children }: { children: ReactNode }) {
   };
 
   // Compute totals dynamically
-  const subtotal = data.items.reduce((sum, item) => sum + ((Number(item.quantity) || 0) * (Number(item.rate) || 0)), 0);
-  const safeDiscountValue = Number(data.discountValue) || 0;
-  const safeTaxRate = Number(data.taxRate) || 0;
-
-  const discountAmount = data.discountType === 'percentage' 
-    ? (subtotal * safeDiscountValue) / 100 
-    : safeDiscountValue;
-  const discountedSubtotal = Math.max(0, subtotal - discountAmount);
-  const taxAmount = (discountedSubtotal * safeTaxRate) / 100;
-  const total = discountedSubtotal + taxAmount;
+  const { subtotal, discountAmount, taxAmount, total } = calculateInvoiceTotals(data);
 
   return (
     <InvoiceContext.Provider value={{

@@ -1,6 +1,7 @@
 "use client";
 
-import { useInvoice } from './InvoiceContext';
+import { useDeferredValue } from 'react';
+import { calculateInvoiceTotals, useInvoice } from './InvoiceContext';
 import { InvoiceData } from '@/lib/types/invoice';
 
 /* eslint-disable @next/next/no-img-element */
@@ -103,7 +104,7 @@ function renderTotals(data: InvoiceData, subtotal: number, discountAmount: numbe
 
 function TemplateModern({ data, subtotal, discountAmount, taxAmount, total }: TemplateProps) {
   return (
-    <div className="bg-white text-black p-10 h-full w-full mx-auto relative font-sans">
+    <div className="bg-white text-black p-10 h-full print:h-auto print:min-h-0 w-full mx-auto relative font-sans">
       <div className="absolute top-0 left-0 right-0 h-4" style={{ backgroundColor: data.themeColor }} />
       <div className="flex flex-wrap justify-between items-start pt-4 border-b border-gray-200 pb-8 mb-8">
         <div className="w-[50%] pr-4">
@@ -112,7 +113,7 @@ function TemplateModern({ data, subtotal, discountAmount, taxAmount, total }: Te
           <div className="text-sm text-gray-500 whitespace-pre-wrap mt-1 leading-relaxed">{data.companyDetails}</div>
         </div>
         <div className="w-[50%] text-right pl-4">
-          <h1 className="text-4xl font-black mb-2 tracking-tight uppercase" style={{ color: data.themeColor }}>INVOICE</h1>
+          <div className="font-heading text-4xl font-black mb-2 tracking-tight uppercase" style={{ color: data.themeColor }}>INVOICE</div>
           <div className="text-sm text-gray-600 space-y-1">
             <p>Invoice #: <span className="font-bold text-black">{data.invoiceNumber}</span></p>
             <p>Date: <span className="font-medium text-black">{data.invoiceDate}</span></p>
@@ -135,13 +136,13 @@ function TemplateModern({ data, subtotal, discountAmount, taxAmount, total }: Te
 
 function TemplateMinimal({ data, subtotal, discountAmount, taxAmount, total }: TemplateProps) {
   return (
-    <div className="bg-white text-black p-10 h-full w-full mx-auto font-serif">
+    <div className="bg-white text-black p-10 h-full print:h-auto print:min-h-0 w-full mx-auto font-serif">
       <div className="flex flex-wrap justify-between items-center mb-12">
         <div className="w-[50%]">
-          {data.logoUrl ? <img src={data.logoUrl} alt="Logo" className="max-h-16 max-w-[150px] object-contain grayscale" /> : <h1 className="text-3xl font-normal tracking-widest uppercase">INVOICE</h1>}
+          {data.logoUrl ? <img src={data.logoUrl} alt="Logo" className="max-h-16 max-w-[150px] object-contain grayscale" /> : <div className="font-heading text-3xl font-normal tracking-widest uppercase">INVOICE</div>}
         </div>
         <div className="w-[50%] text-right">
-          {data.logoUrl && <h1 className="text-3xl font-normal tracking-widest uppercase mb-2">INVOICE</h1>}
+          {data.logoUrl && <div className="font-heading text-3xl font-normal tracking-widest uppercase mb-2">INVOICE</div>}
           <div className="text-sm text-gray-500">
             {data.invoiceNumber} | {data.invoiceDate}
           </div>
@@ -168,10 +169,10 @@ function TemplateMinimal({ data, subtotal, discountAmount, taxAmount, total }: T
 
 function TemplateCorporate({ data, subtotal, discountAmount, taxAmount, total }: TemplateProps) {
   return (
-    <div className="bg-white text-gray-900 p-10 h-full w-full mx-auto font-sans">
+    <div className="bg-white text-gray-900 p-10 h-full print:h-auto print:min-h-0 w-full mx-auto font-sans">
       <div className="flex flex-wrap justify-between items-start mb-8 pb-8 border-b-4" style={{ borderBottomColor: data.themeColor }}>
         <div className="w-[60%] pr-4">
-          <h1 className="text-4xl font-black mb-1 uppercase tracking-tight text-gray-800">INVOICE</h1>
+          <div className="font-heading text-4xl font-black mb-1 uppercase tracking-tight text-gray-800">INVOICE</div>
           <div className="grid grid-cols-2 gap-4 mt-4 text-sm">
             <div>
               <span className="text-gray-500 block text-xs uppercase font-bold">Invoice #</span>
@@ -209,13 +210,13 @@ function TemplateCorporate({ data, subtotal, discountAmount, taxAmount, total }:
 
 function TemplateAgency({ data, subtotal, discountAmount, taxAmount, total }: TemplateProps) {
   return (
-    <div className="bg-white text-gray-800 p-0 h-full w-full mx-auto font-sans">
+    <div className="bg-white text-gray-800 p-0 h-full print:h-auto print:min-h-0 w-full mx-auto font-sans">
       <div className="p-10 flex flex-wrap justify-between items-center text-white" style={{ backgroundColor: data.themeColor }}>
         <div className="w-[50%]">
           {data.logoUrl ? <img src={data.logoUrl} alt="Logo" className="max-h-16 max-w-[150px] object-contain brightness-0 invert" /> : <h2 className="text-3xl font-bold">{data.companyName}</h2>}
         </div>
         <div className="w-[50%] text-right">
-          <h1 className="text-4xl font-black tracking-widest opacity-90">INVOICE</h1>
+          <div className="font-heading text-4xl font-black tracking-widest opacity-90">INVOICE</div>
         </div>
       </div>
       <div className="px-10 py-8 flex flex-wrap justify-between">
@@ -255,7 +256,7 @@ function TemplateAgency({ data, subtotal, discountAmount, taxAmount, total }: Te
 
 function TemplateFreelancer({ data, subtotal, discountAmount, taxAmount, total }: TemplateProps) {
   return (
-    <div className="bg-white text-gray-900 p-10 h-full w-full mx-auto font-mono text-sm">
+    <div className="bg-white text-gray-900 p-10 h-full print:h-auto print:min-h-0 w-full mx-auto font-mono text-sm">
       <div className="flex flex-wrap justify-between border-b-2 border-black pb-6 mb-8">
         <div className="w-[50%]">
           <div className="text-2xl font-black uppercase tracking-tighter mb-2">{data.companyName}</div>
@@ -283,14 +284,16 @@ function TemplateFreelancer({ data, subtotal, discountAmount, taxAmount, total }
 }
 
 export function InvoicePreview() {
-  const { data, subtotal, discountAmount, taxAmount, total } = useInvoice();
+  const { data } = useInvoice();
+  const deferredData = useDeferredValue(data);
+  const { subtotal, discountAmount, taxAmount, total } = calculateInvoiceTotals(deferredData);
 
-  switch (data.template) {
-    case 'minimal': return <TemplateMinimal data={data} subtotal={subtotal} discountAmount={discountAmount} taxAmount={taxAmount} total={total} />;
-    case 'corporate': return <TemplateCorporate data={data} subtotal={subtotal} discountAmount={discountAmount} taxAmount={taxAmount} total={total} />;
-    case 'agency': return <TemplateAgency data={data} subtotal={subtotal} discountAmount={discountAmount} taxAmount={taxAmount} total={total} />;
-    case 'freelancer': return <TemplateFreelancer data={data} subtotal={subtotal} discountAmount={discountAmount} taxAmount={taxAmount} total={total} />;
+  switch (deferredData.template) {
+    case 'minimal': return <TemplateMinimal data={deferredData} subtotal={subtotal} discountAmount={discountAmount} taxAmount={taxAmount} total={total} />;
+    case 'corporate': return <TemplateCorporate data={deferredData} subtotal={subtotal} discountAmount={discountAmount} taxAmount={taxAmount} total={total} />;
+    case 'agency': return <TemplateAgency data={deferredData} subtotal={subtotal} discountAmount={discountAmount} taxAmount={taxAmount} total={total} />;
+    case 'freelancer': return <TemplateFreelancer data={deferredData} subtotal={subtotal} discountAmount={discountAmount} taxAmount={taxAmount} total={total} />;
     case 'modern':
-    default: return <TemplateModern data={data} subtotal={subtotal} discountAmount={discountAmount} taxAmount={taxAmount} total={total} />;
+    default: return <TemplateModern data={deferredData} subtotal={subtotal} discountAmount={discountAmount} taxAmount={taxAmount} total={total} />;
   }
 }

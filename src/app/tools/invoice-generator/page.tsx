@@ -17,11 +17,20 @@ export const metadata: Metadata = {
     description: 'Create, customize, and download professional PDF invoices for free. Add taxes, line items, and your branding in seconds.',
     url: 'https://warsiwebworks.com/tools/invoice-generator',
     type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Warsi WebWorks Free Invoice Generator',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Free Invoice Generator | Create Professional PDF Invoices',
     description: 'Create, customize, and download professional PDF invoices for free. Add taxes, line items, and your branding in seconds.',
+    images: ['/og-image.png'],
   },
 };
 
@@ -79,21 +88,58 @@ export default function InvoiceGeneratorPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="print:hidden">
-        <ToolLayout 
-          title="Free Invoice Generator" 
-          description="Create professional, print-ready PDF invoices in seconds. No watermarks, no sign-up required."
-        >
-          <InvoiceGenerator />
-        </ToolLayout>
-      </div>
-      
-      <div className="hidden print:block w-full">
+      <style>{`
+        @media print {
+          @page { size: A4; margin: 0; }
+          html, body {
+            background: #fff !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+          }
+          body *:not(:has(#invoice-print-root)):not(#invoice-print-root):not(#invoice-print-root *) {
+            display: none !important;
+          }
+          body *:has(#invoice-print-root) {
+            display: block !important;
+            position: static !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            background: transparent !important;
+            min-height: 0 !important;
+            max-width: none !important;
+            width: 100% !important;
+            height: auto !important;
+            overflow: visible !important;
+            transform: none !important;
+          }
+          #invoice-print-root {
+            display: block !important;
+            position: static !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            box-shadow: none !important;
+            transform: none !important;
+          }
+        }
+      `}</style>
+      <ToolLayout 
+        title="Free Invoice Generator" 
+        description="Create professional, print-ready PDF invoices in seconds. No watermarks, no sign-up required."
+      >
         <InvoiceGenerator />
-      </div>
+      </ToolLayout>
 
-      <div className="container mx-auto px-4 md:px-6 mb-8">
-        <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Tools", url: "/tools" }, { name: "invoice generator", url: "/tools/invoice-generator" }]} />
+      <div className="container mx-auto px-4 md:px-6 mb-8 print:hidden">
+        <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Tools", url: "/tools" }, { name: "Invoice Generator", url: "/tools/invoice-generator" }]} />
       </div>
       <div className="container mx-auto px-4 md:px-6 max-w-5xl print:hidden">
         <RelatedTools relatedToolIds={['salary', 'business-name', 'website-cost']} />
@@ -153,7 +199,7 @@ export default function InvoiceGeneratorPage() {
           </div>
         </div>
       </section>
-      <div className="container mx-auto px-4 md:px-6 pb-20">
+      <div className="container mx-auto px-4 md:px-6 pb-20 print:hidden">
         <InternalLinks category="tool" currentSlug="invoice-generator" />
       </div>
     </>

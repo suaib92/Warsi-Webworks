@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: 'https://warsiwebworks.com/og-image.png',
+        url: '/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Free Web & Business Tools | Warsi WebWorks',
@@ -42,6 +42,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Free Web & Business Tools | Warsi WebWorks',
     description: 'A collection of free tools including Website Cost Calculator, QR Code Generator, Salary Calculator, and more.',
+    images: ['/og-image.png'],
   },
 };
 

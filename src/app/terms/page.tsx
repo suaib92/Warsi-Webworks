@@ -11,12 +11,23 @@ export const metadata: Metadata = {
     title: "Terms of Service | Warsi WebWorks",
     description: "Read the terms of service for Warsi WebWorks.",
     url: "https://warsiwebworks.com/terms",
+    siteName: "Warsi WebWorks",
+    locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "https://warsiwebworks.com/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Terms of Service | Warsi WebWorks",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Terms of Service | Warsi WebWorks",
     description: "Read the terms of service for Warsi WebWorks.",
+    images: ["https://warsiwebworks.com/og-image.png"],
   },
 };
 

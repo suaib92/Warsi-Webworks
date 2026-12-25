@@ -4,6 +4,7 @@ import InternalLinks from "@/components/seo/InternalLinks";
 import ToolLayout from '@/components/tools/ToolLayout';
 import WebsiteCostCalculator from '@/components/tools/WebsiteCostCalculator';
 import RelatedTools from '@/components/tools/RelatedTools';
+import { SITE } from '@/data/site';
 
 export const metadata: Metadata = {
   title: 'Website Cost Calculator | Estimate Web Development Pricing',
@@ -16,11 +17,20 @@ export const metadata: Metadata = {
     description: 'Use our free website cost calculator to estimate the pricing of your next web development project. Get instant quotes for ecommerce, business, and custom apps.',
     url: 'https://warsiwebworks.com/tools/website-cost-calculator',
     type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Website Cost Calculator | Warsi WebWorks',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Website Cost Calculator | Estimate Web Development Pricing',
     description: 'Use our free website cost calculator to estimate the pricing of your next web development project. Get instant quotes for ecommerce, business, and custom apps.',
+    images: ['/og-image.png'],
   },
 };
 
@@ -36,38 +46,9 @@ export default function WebsiteCostCalculatorPage() {
         "offers": {
           "@type": "Offer",
           "price": "0",
-          "priceCurrency": "USD"
+          "priceCurrency": "INR"
         },
         "description": "An interactive tool to estimate website development costs based on features, pages, and integrations."
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How much does a website cost in 2026?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The cost of a website varies greatly. A simple landing page can cost between $500 to $1,500, while a robust ecommerce platform can range from $5,000 to $25,000+ depending on features and integrations."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does the calculator include domain and hosting costs?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "This calculator estimates the development and design cost. Domain registration (usually $10-$20/year) and web hosting ($10-$100/month) are typically recurring costs billed separately."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How accurate is this website cost calculator?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Our calculator provides a highly accurate baseline estimate based on current industry standards and premium agency rates. However, custom animations, complex database migrations, or bespoke backend logic may require a customized quote."
-            }
-          }
-        ]
       }
     ]
   };
@@ -121,9 +102,9 @@ export default function WebsiteCostCalculatorPage() {
 
           <h3>Common Use Cases</h3>
           <ul>
-            <li><strong>The Local Business:</strong> Typically requires a 5-10 page &quot;Business Website&quot; with a contact form and SEO optimization. Estimated cost: $1,500 - $3,500.</li>
-            <li><strong>The SaaS Startup:</strong> Requires a &quot;Custom Web App&quot; with user authentication, database integration, and a sleek dark-mode UI. Estimated cost: $10,000 - $25,000+.</li>
-            <li><strong>The Boutique Store:</strong> Needs an &quot;E-commerce&quot; setup with inventory, product pages, and payment processing. Estimated cost: $5,000 - $12,000.</li>
+            <li><strong>The Local Business:</strong> Typically requires a 5-10 page &quot;Business Website&quot; with a contact form and SEO optimization. Estimated cost: {SITE.pricing.business.range}.</li>
+            <li><strong>The Boutique Store:</strong> Needs an &quot;E-commerce&quot; setup with inventory, product pages, and payment processing. Estimated cost: {SITE.pricing.ecommerce.range}.</li>
+            <li><strong>The SaaS Startup / Custom Web App:</strong> Requires user authentication, database integration, and a custom dashboard. Estimated cost: {SITE.pricing.custom.range}.</li>
           </ul>
 
           <h3>Frequently Asked Questions</h3>
@@ -131,17 +112,17 @@ export default function WebsiteCostCalculatorPage() {
           <div className="space-y-6 mt-8">
             <div>
               <h4 className="font-bold text-lg">How much does a website cost in 2026?</h4>
-              <p className="text-text-body mt-2">The cost of a website varies greatly. A simple landing page can cost between $500 to $1,500, while a robust ecommerce platform can range from $5,000 to $25,000+ depending on features and integrations.</p>
+              <p className="text-text-body mt-2">The cost depends on scope and features. Single landing pages start around ₹15,000, business websites typically run {SITE.pricing.business.range}, ecommerce stores {SITE.pricing.ecommerce.range}, and custom web apps or SaaS builds {SITE.pricing.custom.range}.</p>
             </div>
             
             <div>
               <h4 className="font-bold text-lg">Does the calculator include domain and hosting costs?</h4>
-              <p className="text-text-body mt-2">This calculator estimates the one-time development and design cost. Domain registration (usually $10-$20/year) and premium web hosting (like Vercel or AWS, which can range from $20-$100/month) are typically recurring costs billed separately.</p>
+              <p className="text-text-body mt-2">This calculator estimates the one-time development and design cost. Domain registration ({SITE.pricing.domainYearly}) and web hosting ({SITE.pricing.hostingYearly}) are recurring costs billed separately.</p>
             </div>
             
             <div>
               <h4 className="font-bold text-lg">How accurate is this website cost calculator?</h4>
-              <p className="text-text-body mt-2">Our calculator provides a highly accurate baseline estimate based on current industry standards and premium agency rates. However, custom animations (like Three.js or WebGL), complex database migrations from legacy systems, or bespoke backend logic may require a customized, binding quote.</p>
+              <p className="text-text-body mt-2">Our calculator provides a practical baseline estimate based on typical feature sets. Custom animations, complex database migrations from legacy systems, or bespoke backend logic may require a customized, written quote.</p>
             </div>
             
             <div>
@@ -151,7 +132,7 @@ export default function WebsiteCostCalculatorPage() {
             
             <div>
               <h4 className="font-bold text-lg">Are maintenance costs included in the estimate?</h4>
-              <p className="text-text-body mt-2">No, the estimate covers the initial build. Ongoing maintenance, retainer agreements for updates, and long-term SEO services are usually negotiated as a separate monthly contract.</p>
+              <p className="text-text-body mt-2">No, the estimate covers the initial build. Ongoing maintenance and updates are billed separately, typically ranging {SITE.pricing.maintenanceMonthly} depending on support scope.</p>
             </div>
           </div>
         </div>

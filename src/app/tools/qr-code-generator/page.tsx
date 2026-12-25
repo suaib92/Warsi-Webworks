@@ -16,11 +16,20 @@ export const metadata: Metadata = {
     description: 'Generate high-quality, non-expiring QR codes for URLs, emails, phone numbers, and WhatsApp. Download in PNG or SVG formats instantly for free.',
     url: 'https://warsiwebworks.com/tools/qr-code-generator',
     type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Free QR Code Generator | Warsi WebWorks',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Free QR Code Generator | Create Custom QR Codes',
     description: 'Generate high-quality, non-expiring QR codes for URLs, emails, phone numbers, and WhatsApp. Download in PNG or SVG formats instantly for free.',
+    images: ['/og-image.png'],
   },
 };
 
@@ -39,57 +48,6 @@ export default function QrCodeGeneratorPage() {
           "priceCurrency": "USD"
         },
         "description": "Generate dynamic and static QR codes for links, text, and contact info, and download them in vector formats."
-      },
-      {
-        "@type": "HowTo",
-        "name": "How to generate a QR Code",
-        "description": "Create a scannable QR code for your business or personal use in just three steps.",
-        "step": [
-          {
-            "@type": "HowToStep",
-            "name": "Select Content Type",
-            "text": "Choose whether you want to encode a URL, plain text, email address, phone number, or WhatsApp link."
-          },
-          {
-            "@type": "HowToStep",
-            "name": "Enter Details",
-            "text": "Type in the specific URL or phone number you wish to encode."
-          },
-          {
-            "@type": "HowToStep",
-            "name": "Download",
-            "text": "Click the download button to save your QR code as a high-resolution PNG or infinitely scalable SVG file."
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Do these QR codes ever expire?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The QR codes generated on this platform are static, meaning the data is hard-coded directly into the image. They will work forever and never expire."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use these QR codes for commercial purposes?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, you can generate and download as many QR codes as you need for both personal and commercial use without any fees or watermarks."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why isn't my QR code scanning?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Ensure there is enough contrast between the black squares and the background. Also, make sure you don't scale a PNG file too large where it becomes blurry; use SVG for large prints."
-            }
-          }
-        ]
       }
     ]
   };

@@ -1,10 +1,19 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
-import { Globe, MessageCircle, MapPin, Phone, Mail } from "lucide-react";
+import { Globe, MessageCircle, MapPin, Phone, Mail, Clock } from "lucide-react";
+import { SITE } from "@/data/site";
+
+function trackEvent(eventName: string, params: Record<string, string>) {
+  if (typeof window === "undefined") return;
+  const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+  gtag?.("event", eventName, params);
+}
 
 export default function Footer() {
   return (
-    <footer className="bg-surface border-t border-border-section pt-16 pb-8 text-text-primary">
+    <footer className="bg-surface border-t border-border-section pt-16 pb-24 text-text-primary">
       <div className="w-full px-4 md:px-6" suppressHydrationWarning>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12" suppressHydrationWarning>
           {/* Brand */}
@@ -15,18 +24,23 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-text-body mb-6">
-              Premium agency building websites, apps, and digital experiences that grow businesses and establish trust.
+              Web development studio in Moradabad building fast websites, ecommerce stores, and web apps for growing businesses.
             </p>
             <div className="flex items-center gap-4" suppressHydrationWarning>
-              <Link href="https://warsiwebworks.com" aria-label="Visit Warsi WebWorks Official Website" className="w-10 h-10 rounded-full bg-card border border-border-subtle flex items-center justify-center text-text-body hover:text-accent-light hover:border-accent-light transition-colors">
+              <Link href={SITE.url} aria-label="Visit Warsi WebWorks Official Website" className="w-10 h-10 rounded-full bg-card border border-border-subtle flex items-center justify-center text-text-body hover:text-accent-light hover:border-accent-light transition-colors">
                 <Globe size={18} aria-hidden="true" />
               </Link>
-              <Link href="https://share.google/6P3GYqa1EtX0ml1Sf" target="_blank" rel="noopener noreferrer" aria-label="View our Google Business Profile" className="w-10 h-10 rounded-full bg-card border border-border-subtle flex items-center justify-center text-text-body hover:text-accent-light hover:border-accent-light transition-colors">
+              <Link href={SITE.gbpUrl} target="_blank" rel="noopener noreferrer" aria-label="View our Google Business Profile" className="w-10 h-10 rounded-full bg-card border border-border-subtle flex items-center justify-center text-text-body hover:text-accent-light hover:border-accent-light transition-colors">
                 <svg className="w-[16px] h-[16px]" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z" />
                 </svg>
               </Link>
-              <Link href="https://wa.me/917078719621" aria-label="Chat with Warsi WebWorks on WhatsApp" className="w-10 h-10 rounded-full bg-card border border-border-subtle flex items-center justify-center text-text-body hover:text-accent-light hover:border-accent-light transition-colors">
+              <Link
+                href={SITE.whatsappUrl}
+                onClick={() => trackEvent("whatsapp_click", { link_location: "footer" })}
+                aria-label="Chat with Warsi WebWorks on WhatsApp"
+                className="w-10 h-10 rounded-full bg-card border border-border-subtle flex items-center justify-center text-text-body hover:text-accent-light hover:border-accent-light transition-colors"
+              >
                 <MessageCircle size={18} aria-hidden="true" />
               </Link>
             </div>
@@ -107,15 +121,29 @@ export default function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-text-body">
                 <MapPin className="w-5 h-5 text-accent-light shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Moradabad, Uttar Pradesh, India</span>
+                <span>
+                  {SITE.address.display}
+                  <span className="block text-xs text-text-muted mt-0.5">{SITE.address.note}</span>
+                </span>
+              </li>
+              <li className="flex items-center gap-3 text-text-body">
+                <Clock className="w-5 h-5 text-accent-light shrink-0" aria-hidden="true" />
+                <span>{SITE.hours.display}</span>
               </li>
               <li className="flex items-center gap-3 text-text-body">
                 <Phone className="w-5 h-5 text-accent-light shrink-0" aria-hidden="true" />
-                <a href="tel:+917078719621" className="hover:text-accent-light transition-colors" aria-label="Call Warsi WebWorks at +91 70787 19621">+91 70787 19621</a>
+                <a
+                  href={SITE.phoneHref}
+                  onClick={() => trackEvent("phone_click", { link_location: "footer" })}
+                  className="hover:text-accent-light transition-colors"
+                  aria-label={`Call ${SITE.name} at ${SITE.phoneDisplay}`}
+                >
+                  {SITE.phoneDisplay}
+                </a>
               </li>
               <li className="flex items-center gap-3 text-text-body">
                 <Mail className="w-5 h-5 text-accent-light shrink-0" aria-hidden="true" />
-                <a href="mailto:hello@warsiwebworks.com" className="hover:text-accent-light transition-colors" aria-label="Email Warsi WebWorks at hello@warsiwebworks.com">hello@warsiwebworks.com</a>
+                <a href={`mailto:${SITE.email}`} className="hover:text-accent-light transition-colors" aria-label={`Email ${SITE.name} at ${SITE.email}`}>{SITE.email}</a>
               </li>
             </ul>
           </div>
@@ -124,9 +152,10 @@ export default function Footer() {
         {/* Local SEO Targets */}
         <div className="border-t border-border-section pt-8 mb-8" suppressHydrationWarning>
           <div className="text-xs text-text-body leading-relaxed max-w-4xl">
-            <p className="font-bold text-sm text-text-primary mb-2">Premium Website Development & Digital Services in UP</p>
+            <p className="font-bold text-sm text-text-primary mb-2">Website Development &amp; Digital Services in Uttar Pradesh &amp; Uttarakhand</p>
             <p>
-              Partner with the leading <strong>Website Developer</strong> and <strong>Web Design Company</strong>. Specializing in high-performance <strong>Ecommerce Website Development</strong>, <strong>React</strong>, <strong>Next.js</strong>, and custom <strong>Mobile App Development</strong>. We proudly serve businesses in <Link href="/" className="font-bold hover:text-accent transition-colors">Moradabad</Link>, <Link href="/locations/rampur" className="font-bold hover:text-accent transition-colors">Rampur</Link>, <Link href="/locations/sambhal" className="font-bold hover:text-accent transition-colors">Sambhal</Link>, <Link href="/locations/amroha" className="font-bold hover:text-accent transition-colors">Amroha</Link>, <Link href="/locations/bijnor" className="font-bold hover:text-accent transition-colors">Bijnor</Link>, <Link href="/locations/kashipur" className="font-bold hover:text-accent transition-colors">Kashipur</Link>, <Link href="/locations/rudrapur" className="font-bold hover:text-accent transition-colors">Rudrapur</Link>, <Link href="/locations/bareilly" className="font-bold hover:text-accent transition-colors">Bareilly</Link>, <Link href="/locations/haldwani" className="font-bold hover:text-accent transition-colors">Haldwani</Link>, <Link href="/locations/gajraula" className="font-bold hover:text-accent transition-colors">Gajraula</Link>, <Link href="/locations/chandausi" className="font-bold hover:text-accent transition-colors">Chandausi</Link>, <Link href="/locations/bilari" className="font-bold hover:text-accent transition-colors">Bilari</Link>, <Link href="/locations/thakurdwara" className="font-bold hover:text-accent transition-colors">Thakurdwara</Link>, <Link href="/locations/joya" className="font-bold hover:text-accent transition-colors">Joya</Link>, and <Link href="/locations/hasanpur" className="font-bold hover:text-accent transition-colors">Hasanpur</Link>.
+              Work with a <strong>Website Developer</strong> and <strong>Web Design Company</strong> specializing in <strong>Ecommerce Website Development</strong>, <strong>React</strong>, <strong>Next.js</strong>, and <strong>Mobile App Development</strong>. Serving Moradabad, Rampur, Sambhal, Amroha, Bijnor, Bareilly, Gajraula, Chandausi, Bilari, Thakurdwara, Joya, Hasanpur (Uttar Pradesh) and Kashipur, Rudrapur, Haldwani (Uttarakhand).{" "}
+              <Link href="/locations" className="font-bold underline hover:text-accent transition-colors">View all areas we serve</Link>.
             </p>
           </div>
         </div>
@@ -143,7 +172,7 @@ export default function Footer() {
 
         <div className="border-t border-border-section pt-8 flex flex-col md:flex-row items-center justify-between gap-4" suppressHydrationWarning>
           <p className="text-sm text-text-muted">
-            © {new Date().getFullYear()} Warsi WebWorks. All rights reserved.
+            © {new Date().getFullYear()} {SITE.name}. All rights reserved.
           </p>
           <div className="flex items-center gap-4 text-sm text-text-muted" suppressHydrationWarning>
             <Link href="/privacy-policy" className="hover:text-accent-light transition-colors">Privacy Policy</Link>

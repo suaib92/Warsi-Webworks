@@ -62,27 +62,13 @@ const nextConfig: NextConfig = {
               "default-src 'self'",
               "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com",
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-              "img-src 'self' https://images.unsplash.com https://www.google-analytics.com data: blob:",
+              "img-src 'self' https://images.unsplash.com https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com data: blob:",
               "font-src 'self' https://fonts.gstatic.com data:",
-              "connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com",
+              "connect-src 'self' https://getform.io https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com data:",
+              "frame-src https://www.google.com https://maps.google.com",
               "frame-ancestors 'none'",
               "base-uri 'self'",
               "form-action 'self'",
-            ].join('; '),
-          },
-          {
-            key: 'Content-Security-Policy-Report-Only',
-            value: [
-              "default-src 'self'",
-              "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com",
-              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-              "img-src 'self' https://images.unsplash.com https://www.google-analytics.com data: blob:",
-              "font-src 'self' https://fonts.gstatic.com data:",
-              "connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com",
-              "frame-ancestors 'none'",
-              "base-uri 'self'",
-              "form-action 'self'",
-              "report-uri /api/csp-violation",
             ].join('; '),
           },
         ],
@@ -90,14 +76,63 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return [
-      // Add specific 404 redirects here once identified in GSC
-      // {
-      //   source: '/old-url',
-      //   destination: '/new-url',
-      //   permanent: true,
-      // },
+    const allCities = [
+      'moradabad',
+      'rampur',
+      'sambhal',
+      'amroha',
+      'bijnor',
+      'kashipur',
+      'rudrapur',
+      'bareilly',
+      'haldwani',
+      'gajraula',
+      'chandausi',
+      'bilari',
+      'thakurdwara',
+      'joya',
+      'hasanpur',
     ];
+    const nonMoradabadCities = allCities.filter((city) => city !== 'moradabad');
+    const services = [
+      'website-development',
+      'ecommerce-development',
+      'react-development',
+      'nextjs-development',
+      'mobile-app-development',
+      'seo-services',
+      'shopify-development',
+      'wordpress-development',
+    ];
+
+    const serviceRedirects = services.flatMap((service) =>
+      nonMoradabadCities.map((city) => ({
+        source: `/services/${service}-${city}`,
+        destination: `/services/${service}-moradabad`,
+        permanent: true,
+      }))
+    );
+
+    const locationRedirects = allCities.map((city) => ({
+      source: `/locations/${city}`,
+      destination: '/locations',
+      permanent: true,
+    }));
+
+    const blogRedirects = [
+      {
+        source: '/blog/website-cost-in-india-2026',
+        destination: '/blog/website-development-cost-india-2026',
+        permanent: true,
+      },
+      {
+        source: '/blog/web-development-pricing-guide-2026',
+        destination: '/blog/website-development-cost-india-2026',
+        permanent: true,
+      },
+    ];
+
+    return [...serviceRedirects, ...locationRedirects, ...blogRedirects];
   },
 };
 

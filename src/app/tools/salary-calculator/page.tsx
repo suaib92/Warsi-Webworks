@@ -16,11 +16,20 @@ export const metadata: Metadata = {
     description: 'Calculate your exact net take-home salary in India. Instantly deduct PF, professional tax, and income tax from your gross CTC to see your in-hand pay.',
     url: 'https://warsiwebworks.com/tools/salary-calculator',
     type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'India Salary Calculator 2026 | Warsi WebWorks',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'India Salary Calculator 2026 | Gross to Net Take Home Pay',
     description: 'Calculate your exact net take-home salary in India. Instantly deduct PF, professional tax, and income tax from your gross CTC to see your in-hand pay.',
+    images: ['/og-image.png'],
   },
 };
 
@@ -39,35 +48,6 @@ export default function SalaryCalculatorPage() {
           "priceCurrency": "INR"
         },
         "description": "Calculate your net take-home salary in India by deducting PF, professional tax, and standard income tax from your gross CTC."
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is the difference between Gross Salary and Net Salary?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Gross Salary is your total compensation before any deductions like taxes, Provident Fund (PF), or Professional Tax are taken out. Net Salary (Take-Home Pay) is the actual amount that gets credited to your bank account."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How is Employee Provident Fund (EPF) calculated?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "By default, the EPF is calculated as 12% of your Basic Salary. However, for calculation simplicity when exact Basic Salary is unknown, a standard approximation (like 12% of a portion of gross) is often used to give a rough estimate of the monthly deduction."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is Professional Tax applicable in all Indian states?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Professional Tax is levied by individual state governments. States like Maharashtra, Karnataka, and Tamil Nadu charge it (usually capped at ₹2,500/year or ₹200/month), while states like Delhi and Haryana do not."
-            }
-          }
-        ]
       }
     ]
   };

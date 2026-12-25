@@ -1,19 +1,21 @@
-export const cityData: Record<string, { name: string, region: string, population: string, industry: string }> = {
-  "moradabad": { name: "Moradabad", region: "Western UP", population: "900,000+", industry: "brass export and large-scale manufacturing" },
-  "rampur": { name: "Rampur", region: "Rohilkhand", population: "300,000+", industry: "textile manufacturing and agriculture" },
-  "sambhal": { name: "Sambhal", region: "Western UP", population: "220,000+", industry: "handicrafts and specialized local enterprise" },
-  "amroha": { name: "Amroha", region: "Western UP", population: "200,000+", industry: "woodwork, manufacturing, and agriculture" },
-  "bijnor": { name: "Bijnor", region: "Western UP", population: "100,000+", industry: "sugar processing and heavy agriculture" },
-  "kashipur": { name: "Kashipur", region: "Uttarakhand foothills", population: "120,000+", industry: "paper, chemical, and industrial manufacturing" },
-  "rudrapur": { name: "Rudrapur", region: "Uttarakhand SIDCUL", population: "150,000+", industry: "automotive and corporate industrial manufacturing" },
-  "bareilly": { name: "Bareilly", region: "Rohilkhand", population: "900,000+", industry: "furniture, commercial trade, and retail" },
-  "haldwani": { name: "Haldwani", region: "Kumaon gateway", population: "250,000+", industry: "commercial logistics and regional trading" },
-  "gajraula": { name: "Gajraula", region: "NH24 corridor", population: "50,000+", industry: "chemical and heavy industrial manufacturing" },
-  "chandausi": { name: "Chandausi", region: "Western UP", population: "110,000+", industry: "agricultural export and wholesale trading" },
-  "bilari": { name: "Bilari", region: "Moradabad district", population: "40,000+", industry: "agricultural implements and local retail" },
-  "thakurdwara": { name: "Thakurdwara", region: "Moradabad district", population: "45,000+", industry: "agriculture and localized retail" },
-  "joya": { name: "Joya", region: "Amroha district", population: "20,000+", industry: "local business and corridor trade" },
-  "hasanpur": { name: "Hasanpur", region: "Amroha district", population: "60,000+", industry: "retail distribution and agriculture" }
+import { SITE } from "./site";
+
+export const cityData: Record<string, { name: string, region: string, state: string, population: string, industry: string }> = {
+  "moradabad": { name: "Moradabad", region: "Western UP", state: "Uttar Pradesh", population: "900,000+", industry: "brass export and large-scale manufacturing" },
+  "rampur": { name: "Rampur", region: "Rohilkhand", state: "Uttar Pradesh", population: "300,000+", industry: "textile manufacturing and agriculture" },
+  "sambhal": { name: "Sambhal", region: "Western UP", state: "Uttar Pradesh", population: "220,000+", industry: "handicrafts and specialized local enterprise" },
+  "amroha": { name: "Amroha", region: "Western UP", state: "Uttar Pradesh", population: "200,000+", industry: "woodwork, manufacturing, and agriculture" },
+  "bijnor": { name: "Bijnor", region: "Western UP", state: "Uttar Pradesh", population: "100,000+", industry: "sugar processing and heavy agriculture" },
+  "kashipur": { name: "Kashipur", region: "Uttarakhand foothills", state: "Uttarakhand", population: "120,000+", industry: "paper, chemical, and industrial manufacturing" },
+  "rudrapur": { name: "Rudrapur", region: "Uttarakhand SIDCUL", state: "Uttarakhand", population: "150,000+", industry: "automotive and corporate industrial manufacturing" },
+  "bareilly": { name: "Bareilly", region: "Rohilkhand", state: "Uttar Pradesh", population: "900,000+", industry: "furniture, commercial trade, and retail" },
+  "haldwani": { name: "Haldwani", region: "Kumaon gateway, Uttarakhand", state: "Uttarakhand", population: "250,000+", industry: "commercial logistics and regional trading" },
+  "gajraula": { name: "Gajraula", region: "NH24 corridor", state: "Uttar Pradesh", population: "50,000+", industry: "chemical and heavy industrial manufacturing" },
+  "chandausi": { name: "Chandausi", region: "Western UP", state: "Uttar Pradesh", population: "110,000+", industry: "agricultural export and wholesale trading" },
+  "bilari": { name: "Bilari", region: "Moradabad district", state: "Uttar Pradesh", population: "40,000+", industry: "agricultural implements and local retail" },
+  "thakurdwara": { name: "Thakurdwara", region: "Moradabad district", state: "Uttar Pradesh", population: "45,000+", industry: "agriculture and localized retail" },
+  "joya": { name: "Joya", region: "Amroha district", state: "Uttar Pradesh", population: "20,000+", industry: "local business and corridor trade" },
+  "hasanpur": { name: "Hasanpur", region: "Amroha district", state: "Uttar Pradesh", population: "60,000+", industry: "retail distribution and agriculture" }
 };
 
 export const cities = Object.keys(cityData);
@@ -29,44 +31,44 @@ export function getSpintax(seed: string, options: string[]) {
 
 export const descriptions = {
   "website-development": [
-    "Partner with elite website developers in {city}. We engineer extremely fast, strictly SEO-optimized custom web architectures for industrial and commercial businesses ready to scale.",
-    "Looking for uncompromising website development in {city}? We abandon generic templates to engineer high-performance, conversion-focused websites tailored precisely to your B2B or B2C market demands.",
-    "As the definitive technical web agency serving {city}, we deliver blazing-fast React and Next.js architectures that systematically outrank and outperform your local and global competitors."
+    "Work with website developers serving {city}. We build fast, SEO-ready custom websites for industrial and commercial businesses.",
+    "Need custom website development in {city}? We build maintainable, conversion-focused websites tailored to your B2B or B2C goals.",
+    "A technical web agency serving {city}, delivering React and Next.js websites built for speed, accessibility, and search visibility."
   ],
   "ecommerce-development": [
-    "From bespoke B2B wholesale portals to complex D2C inventory systems, we engineer ecommerce solutions in {city} that integrate seamlessly with your ERP and maximize conversion rates.",
-    "Launch your global digital storefront with {city}'s leading ecommerce engineers. We specialize in headless Shopify and custom React architectures that drive sustained, scalable revenue.",
-    "Take control of your digital retail presence in {city}. We architect high-converting, mobile-first ecommerce platforms engineered specifically for massive catalog scalability and growth."
+    "From B2B wholesale portals to D2C storefronts, we build ecommerce platforms in {city} designed to integrate cleanly with your operations.",
+    "Launch your online storefront with ecommerce developers serving {city}, using headless Shopify or custom React architectures.",
+    "Build a mobile-first ecommerce store in {city} structured for growing product catalogs and clear checkout flows."
   ],
   "react-development": [
-    "Looking for senior React developers in {city}? We engineer highly complex user interfaces utilizing state-of-the-art React, Redux, and Context state management for enterprise applications.",
-    "Accelerate your web application's time-to-market with {city}'s top React engineering team. We build scalable, deeply dynamic single-page applications for ambitious startups and enterprises.",
-    "We provide premium React development services in {city}, crafting interactive, fluid, and highly optimized frontend architectures that operate flawlessly under immense data loads."
+    "Looking for React developers serving {city}? We build interactive user interfaces with structured state management and TypeScript.",
+    "Move your web application forward with React engineering in {city}, focused on maintainable single-page apps and dashboards.",
+    "We provide React development services in {city}, creating responsive, component-based frontends designed for steady performance."
   ],
   "nextjs-development": [
-    "Our Next.js developers in {city} build hyper-fast, natively SEO-friendly web applications that dominate organic search results and provide perfect 100/100 Core Web Vitals.",
-    "Upgrade to the absolute cutting edge of the modern web. We offer expert Next.js engineering in {city} for SSR and SSG architectures that guarantee sub-second, instantaneous load times.",
-    "Systematically dominate your local market in {city} with a custom Next.js application. Experience unmatched performance, perfect technical SEO, and seamless Edge network deployment."
+    "Our Next.js developers serving {city} build fast, SEO-friendly web applications engineered around Core Web Vitals best practices.",
+    "Build modern web platforms with Next.js engineering in {city}, using SSR and SSG rendering for fast initial page loads.",
+    "Reach customers in {city} with a custom Next.js application featuring clean technical SEO and global CDN deployment."
   ],
   "mobile-app-development": [
-    "We engineer React Native applications in {city} that feel truly native on both iOS and Android. Performance-optimized, offline-first architectures built for rigorous real-world enterprise use.",
-    "Transform your complex software requirements into a sleek mobile product in {city}. Our mobile engineers craft fluid, cross-platform applications that drive daily user engagement and retention.",
-    "Expand your digital footprint into the mobile ecosystem with {city}'s leading app developers. We deliver highly scalable iOS and Android applications utilizing a single, maintainable modern codebase."
+    "We build React Native applications serving {city} for both iOS and Android, with offline-friendly data handling where needed.",
+    "Turn your software requirements into a cross-platform mobile app in {city} built for usability and long-term maintenance.",
+    "Expand onto mobile with React Native developers serving {city}, shipping iOS and Android apps from one shared codebase."
   ],
   "seo-services": [
-    "Dominate Google's search algorithms. Our technical SEO services in {city} combine forensic audits, semantic schema engineering, and programmatic content strategy to drive high-value organic procurement traffic.",
-    "Systematically outrank your competitors in {city}. We implement data-driven local SEO, rigorous Core Web Vitals optimization, and advanced JSON-LD markup for sustained, compounding growth.",
-    "Stop losing lucrative contracts to page two of Google. Our technical SEO engineers in {city} deploy high-performance search strategies that capture high-intent, bottom-of-the-funnel B2B traffic."
+    "Improve search visibility with technical SEO services in {city}, covering technical audits, structured data, and content architecture.",
+    "Grow organic reach in {city} with practical local SEO, Core Web Vitals improvements, and clean JSON-LD schema markup.",
+    "Our technical SEO services in {city} focus on crawlability, indexation, and search-intent content for B2B and local queries."
   ],
   "shopify-development": [
-    "Scale your online retail business with expert Shopify developers in {city}. We build custom, high-converting Shopify Plus stores tailored for massive growth.",
-    "Looking for headless Shopify experts in {city}? We engineer ultra-fast e-commerce experiences that dominate Core Web Vitals and drastically reduce cart abandonment.",
-    "Seamlessly migrate to Shopify or build from scratch with {city}'s premier e-commerce agency. We handle complex inventory integrations and custom theme development."
+    "Build or extend your online store with Shopify developers serving {city}, including custom themes and tailored integrations.",
+    "Looking for headless Shopify development in {city}? We build fast storefront experiences paired with Shopify's checkout.",
+    "Migrate to Shopify or launch from scratch with developers serving {city}, covering catalog setup, theme work, and integrations."
   ],
   "wordpress-development": [
-    "Upgrade your digital presence with custom WordPress development in {city}. We abandon slow, bloated templates to engineer fast, highly secure, and deeply optimized WordPress architectures.",
-    "Need expert WooCommerce developers in {city}? We build scalable, conversion-focused online stores that provide full ownership of your data and zero vendor lock-in.",
-    "Dominate local search in {city} with a blazing-fast Headless WordPress build. Combine the familiar WordPress backend with a cutting-edge React frontend for ultimate performance."
+    "Upgrade your site with custom WordPress development in {city}, using lightweight code instead of bloated pre-built themes.",
+    "Need WooCommerce developers serving {city}? We build maintainable online stores where you retain full control of your data.",
+    "Combine the familiar WordPress editor with a fast React or Next.js frontend through headless WordPress development in {city}."
   ]
 };
 
@@ -74,6 +76,10 @@ interface ServiceDetail {
   title: string;
   h1: string;
   tagline: string;
+  priceRange: string;
+  deliverables: string[];
+  process: { step: string; detail: string }[];
+  specificFaqs: { q: string; a: string }[];
   features: string[];
   benefits: string[];
   extendedOverview: string;
@@ -86,28 +92,47 @@ export const baseServices: Record<string, ServiceDetail> = {
   "website-development": {
     title: "Website Development",
     h1: "Enterprise-Grade Website Development in",
-    tagline: "High-performance digital platforms engineered strictly for business conversion.",
+    tagline: "Custom web platforms built for performance, usability, and lead generation.",
+    priceRange: SITE.pricing.business.range,
+    deliverables: [
+      "Responsive multi-page Next.js business website (Home, About, Services, Contact, and legal pages)",
+      "Mobile-first UI design with accessible labels, clean typography, and clear CTAs",
+      "Inquiry form with spam protection, WhatsApp direct link, and GA4 conversion event hooks",
+      "On-page technical SEO setup: metadata, canonical URLs, sitemap entry, and JSON-LD schema",
+      "Vercel deployment, domain setup, SSL configuration, and full source-code handover",
+    ],
+    process: [
+      { step: "1. Discovery & Page Outline", detail: "Confirm your Moradabad business goals, buyer questions, service list, and required inquiry channels." },
+      { step: "2. Wireframes & Visual Direction", detail: "Draft page structure and mobile-first layouts so decision makers can review copy and CTAs before coding." },
+      { step: "3. Next.js Build & Form Integration", detail: "Develop server-rendered pages in TypeScript and wire contact, WhatsApp, and phone enquiry tracking." },
+      { step: "4. QA, Launch & Handover", detail: "Check mobile layout, metadata, schema, and live form delivery before launching with repository ownership." },
+    ],
+    specificFaqs: [
+      { q: "How much does a custom business website cost in Moradabad?", a: `A custom business website typically starts in the ${SITE.pricing.business.range} range, depending on page count, copy readiness, and custom integrations.` },
+      { q: "Are domain, hosting, and maintenance included?", a: `Domain (${SITE.pricing.domainYearly}) and hosting (${SITE.pricing.hostingYearly}) are billed transparently in your name. Optional monthly maintenance is ${SITE.pricing.maintenanceMonthly}.` },
+      { q: "Can we meet in Moradabad to plan the project?", a: `Yes. ${SITE.address.display} — ${SITE.address.note} during ${SITE.hours.display}, or we can coordinate over call and WhatsApp.` },
+    ],
     features: [
       "Next.js & React-powered SPAs and Server-Side Rendered (SSR) architectures",
-      "Native SEO-friendly structure designed to dominate Core Web Vitals",
-      "Sub-second load times utilizing global Edge Network deployment",
-      "Meticulously responsive UI/UX across all mobile and desktop devices",
+      "SEO-friendly structure designed around Core Web Vitals best practices",
+      "Fast load times utilizing global Edge Network deployment",
+      "Responsive UI/UX across mobile and desktop devices",
       "Custom Headless CMS integration (Sanity, Strapi) for seamless content management",
       "Automated CI/CD deployment pipelines utilizing Vercel or AWS infrastructure",
     ],
     benefits: [
-      "Dramatically higher Google rankings due to mathematically optimized Core Web Vitals",
-      "Lower bounce rates and significantly higher conversion rates via sub-second load speeds",
-      "A completely scalable React architecture that prevents expensive future rebuilds",
-      "Iron-clad security natively avoiding the vulnerabilities of traditional monolithic CMS platforms",
+      "Stronger technical search readiness through Core Web Vitals optimization",
+      "Improved user experience and lower friction via faster page loads",
+      "A scalable React architecture that simplifies future feature updates",
+      "Reduced attack surface compared with heavily plugin-dependent monolithic setups",
     ],
-    extendedOverview: `For businesses aiming for serious growth, a website is no longer a passive digital brochure—it is your most critical salesperson, operating 24/7/365. Many companies fall into the trap of purchasing inexpensive, generic templates built on outdated platforms like WordPress. While these seem cost-effective initially, they inevitably suffer from catastrophic plugin bloat, severe security vulnerabilities, and abysmal load times. When a prospective B2B client or consumer visits a slow, clunky website, the immediate subconscious assumption is that your business operations are equally outdated and inefficient.
+    extendedOverview: `For businesses aiming for serious growth, a website is no longer a passive digital brochure—it is your most critical salesperson, operating 24/7/365. Many companies fall into the trap of purchasing inexpensive, generic templates built on outdated platforms like WordPress. While these seem cost-effective initially, they often suffer from plugin bloat, security maintenance overhead, and slow load times. When a prospective B2B client or consumer visits a slow, clunky website, it creates doubt about your business operations.
 
-We reject that approach entirely. We engineer bespoke, high-performance web platforms tailored specifically for businesses that cannot afford to look second-best. Our engineering team utilizes the exact same modern technology stack—Next.js, React, Node.js, and TypeScript—trusted by Silicon Valley tech giants and Fortune 500 companies. This isn't overkill; it's the new baseline for digital competence. 
+We take a custom engineering approach using modern web technologies—Next.js, React, Node.js, and TypeScript—suited for fast, maintainable business platforms.
 
-By decoupling the frontend interface from the backend database (a methodology known as Headless Architecture), we achieve sub-second load times that are simply impossible on legacy systems. This speed is not just a vanity metric; Google has explicitly stated that Core Web Vitals (speed, interactivity, and visual stability) are critical ranking factors. A website that loads in 0.8 seconds will systematically outrank a competitor's website that takes 4 seconds to load, capturing the lion's share of high-intent organic traffic.
+By decoupling the frontend interface from the backend database (Headless Architecture), we can build faster loading experiences than plugin-heavy templates. Google uses Core Web Vitals (loading speed, interactivity, and visual stability) as part of its page experience signals, making performance an important part of technical SEO and user retention.
 
-Furthermore, we focus relentlessly on conversion architecture. We don't just design pretty pages; we map out complex user journeys. We analyze exactly what information a procurement officer or retail customer needs to see to build trust, and we structure the UI/UX to guide them effortlessly toward the primary Call to Action (CTA)—whether that is submitting an RFQ, booking a consultation, or making a direct purchase. Your website becomes a measurable, scalable engine for lead generation and revenue capture.`,
+Furthermore, we focus on conversion architecture. We map out clear user journeys around what a procurement officer or retail customer needs to see to build trust, and structure the UI/UX to guide them toward the primary Call to Action (CTA)—whether that is submitting an RFQ, booking a consultation, or making a direct purchase.`,
     methodology: [
       { 
         title: "Phase 1: Deep Discovery & Technical Scoping", 
@@ -123,7 +148,7 @@ Furthermore, we focus relentlessly on conversion architecture. We don't just des
       },
       { 
         title: "Phase 4: Core Web Vitals & SEO Optimization", 
-        desc: "A beautiful site is useless if it's slow or invisible. We aggressively optimize every asset—compressing images into next-gen formats (WebP/AVIF), implementing dynamic code splitting, and injecting sophisticated JSON-LD Schema markup to ensure search engines can perfectly index your technical capabilities." 
+        desc: "We optimize key assets—serving next-gen formats (WebP/AVIF), implementing code splitting, and adding accurate JSON-LD schema markup so search engines can reliably crawl and understand your content." 
       },
       { 
         title: "Phase 5: Rigorous QA & Edge Network Deployment", 
@@ -152,12 +177,31 @@ Furthermore, we focus relentlessly on conversion architecture. We don't just des
         a: "A meticulously engineered, custom Next.js web application typically requires 6 to 10 weeks of dedicated development time. This timeframe ensures we do not cut corners on the UX design phase, allows for rigorous API integration testing, and provides ample time for comprehensive Core Web Vitals optimization before the public launch." 
       }
     ],
-    industryApplications: "Our enterprise-grade web architectures solve critical bottlenecks across multiple sectors. For heavy manufacturing and export operations, we engineer secure B2B portals capable of managing 10,000+ SKU catalogs without performance degradation. For the real estate sector, we build programmatic property listing platforms that dominate local SEO. For healthcare providers, we develop WCAG-compliant, highly secure patient acquisition platforms. We do not build generic sites; we engineer industry-specific digital solutions."
+    industryApplications: "Our web architectures support businesses across multiple sectors. For manufacturing and export operations, we build B2B portals designed to manage large SKU catalogs cleanly. For the real estate sector, we build structured property listing platforms oriented around local SEO. For healthcare providers, we develop accessible, appointment-focused patient websites."
   },
   "ecommerce-development": {
     title: "Ecommerce Development",
     h1: "High-Performance Ecommerce Development in",
     tagline: "Scalable digital storefronts engineered to maximize Average Order Value and conversion rates.",
+    priceRange: SITE.pricing.ecommerce.range,
+    deliverables: [
+      "Custom storefront built with Next.js or headless Shopify for desktop and mobile shoppers",
+      "Structured product catalog with category filters, variants, specs, and SKU search",
+      "Checkout and payment integration (Razorpay, Stripe, or UPI-ready gateways) plus shipping rules",
+      "B2B quote/RFQ inquiry flow for wholesale manufacturers and brass exporters alongside D2C checkout",
+      "GST-friendly order details, basic analytics events, and product/page metadata setup",
+    ],
+    process: [
+      { step: "1. Catalog & Order Flow Mapping", detail: "Define SKU structure, pricing rules (retail vs wholesale MOQ), shipping zones, and payment gateway needs." },
+      { step: "2. Storefront UX & Product Pages", detail: "Design category filters, spec tables, inquiry/RFQ forms, and mobile checkout to reduce friction." },
+      { step: "3. Build, Payments & Testing", detail: "Implement storefront, cart, checkout webhooks, and test real payment sandboxes and email/WhatsApp alerts." },
+      { step: "4. Launch & Operations Handover", detail: "Configure live keys, redirects if migrating, analytics tracking, and admin guide for managing products." },
+    ],
+    specificFaqs: [
+      { q: "What is the typical budget for an ecommerce website in Moradabad?", a: `Custom ecommerce storefronts typically fall in the ${SITE.pricing.ecommerce.range} range. Complex B2B portals with custom ERP bridges fall under ${SITE.pricing.custom.range}.` },
+      { q: "Can Moradabad exporters run a wholesale catalog without online prices?", a: "Yes. We build RFQ-first catalogs where international buyers browse collections, specs, and finish options and submit container or sample inquiries directly." },
+      { q: "Which Indian payment gateways do you support?", a: "We integrate Razorpay and Stripe (supporting cards, UPI, and net banking) using hosted checkout flows so raw card data never touches your server." },
+    ],
     features: [
       "Headless Shopify Plus & highly customized React/Next.js storefront architectures",
       "Complex B2B wholesale portal development featuring custom tiered pricing matrices",
@@ -198,13 +242,13 @@ Furthermore, an ecommerce site is only as valuable as the traffic it converts. W
       },
       { 
         title: "Phase 5: Extreme Load Testing & Deployment", 
-        desc: "Before launching, we subject the platform to simulated traffic spikes (e.g., mimicking a major product drop or holiday sale) to ensure the infrastructure scales perfectly without downtime. We then deploy the storefront via global Edge Networks for maximum global performance." 
+        desc: "Before launching, we run simulated traffic and load tests (such as peak sale scenarios) to identify bottlenecks and improve stability before deploying to a global Edge Network." 
       }
     ],
     faqs: [
       { 
         q: "What does 'Headless Ecommerce' actually mean, and why do I need it?", 
-        a: "In traditional ecommerce (like standard Shopify or Magento), the 'head' (the frontend design the user sees) is tightly glued to the 'body' (the backend database and checkout logic). This makes the site rigid and slow as you add more products and plugins. 'Headless' severs this connection. We build a blazing-fast, custom frontend using Next.js and connect it to Shopify's backend via APIs. This gives you the unmatched speed and custom design capabilities of a bespoke app, while retaining Shopify's secure checkout and inventory management." 
+        a: "In traditional ecommerce (like standard Shopify or Magento), the 'head' (the frontend design the user sees) is tightly glued to the 'body' (the backend database and checkout logic). This makes the site rigid and slow as you add more products and plugins. 'Headless' severs this connection. We build a fast, custom frontend using Next.js and connect it to Shopify's backend via APIs, pairing custom frontend flexibility with Shopify's hosted checkout and inventory management." 
       },
       { 
         q: "Can you build a platform that handles both retail (B2C) and wholesale (B2B) simultaneously?", 
@@ -229,6 +273,25 @@ Furthermore, an ecommerce site is only as valuable as the traffic it converts. W
     title: "React Development",
     h1: "Enterprise React Development & Engineering in",
     tagline: "Building highly complex, data-intensive web applications that scale effortlessly.",
+    priceRange: SITE.pricing.custom.range,
+    deliverables: [
+      "Component-based React & TypeScript application frontend with clean folder architecture",
+      "Role-aware dashboards, tables, filtering, and forms for internal ops or customer portals",
+      "API integration layer (REST or GraphQL) with caching, loading, and error states",
+      "Reusable UI component kit aligned to your design tokens and accessibility basics",
+      "Git repository handover with local setup instructions and deployment configuration",
+    ],
+    process: [
+      { step: "1. Functional Spec & Data Contracts", detail: "Document user roles, screens, edge states, and backend API payloads before frontend engineering begins." },
+      { step: "2. Component System & Navigation", detail: "Set up TypeScript types, layout shell, routing, and reusable form/table primitives." },
+      { step: "3. Feature Implementation & APIs", detail: "Build core workflows, client/server validation, state management, and error handling." },
+      { step: "4. Review, Testing & Deployment", detail: "Verify responsive views, keyboard access, and build output before staging and production release." },
+    ],
+    specificFaqs: [
+      { q: "When should a Moradabad business choose React over a standard website?", a: "Choose React when the product sits behind login—such as order trackers, dealer portals, inventory dashboards, or SaaS apps—rather than public SEO pages." },
+      { q: "How much does custom React application development cost?", a: `Custom web apps and portals typically range from ${SITE.pricing.custom.range}, scoped by screens, roles, and backend integrations.` },
+      { q: "Can you upgrade or clean up an existing React codebase?", a: "Yes. We review existing repos for slow re-renders, outdated dependencies, broken builds, and missing TypeScript safety before making targeted refactors." },
+    ],
     features: [
       "Engineering of complex Single-Page Applications (SPAs) and Progressive Web Apps (PWAs)",
       "Advanced state management utilizing Redux Toolkit, Zustand, and React Query",
@@ -261,7 +324,7 @@ Furthermore, we believe in building long-term assets. We develop custom, atomic 
       },
       { 
         title: "Phase 3: Core Component Engineering", 
-        desc: "Our senior React engineers begin constructing the core application logic. We strictly enforce functional programming paradigms, custom Hooks for logic abstraction, and deep TypeScript interfaces to guarantee code predictability and eliminate runtime errors." 
+        desc: "Our React engineers build the core application logic using functional components, custom Hooks for logic abstraction, and TypeScript interfaces to catch type issues early and keep the codebase maintainable." 
       },
       { 
         title: "Phase 4: API Integration & State Management", 
@@ -286,20 +349,39 @@ Furthermore, we believe in building long-term assets. We develop custom, atomic 
         a: "Yes. This is a common enterprise requirement. We employ a 'strangler fig' migration strategy. We can gradually replace specific views or features of your legacy application with new React components, eventually decoupling the frontend entirely from your legacy backend without requiring massive, risky downtime." 
       },
       { 
-        q: "Is React suitable for highly secure enterprise applications like banking or healthcare?", 
-        a: "Absolutely. React itself is just a UI library; security depends entirely on how the architecture is engineered. We implement rigorous security protocols, including strict Content Security Policies (CSP), secure JWT token handling via HttpOnly cookies, and robust data sanitization to prevent Cross-Site Scripting (XSS) attacks, making it highly suitable for HIPAA or PCI-compliant environments." 
+        q: "Is React suitable for regulated environments like banking or healthcare?", 
+        a: "React is a UI library; overall security and compliance depend on how the full system, backend, hosting, and processes are built. We apply standard web security practices—such as Content Security Policies (CSP), HttpOnly session cookies, and data sanitization against Cross-Site Scripting (XSS)—to support applications with stricter security requirements." 
       },
       { 
         q: "Do you use Redux for all React projects?", 
         a: "No. While Redux is incredibly powerful for massive, enterprise-scale state management, it introduces significant boilerplate code. For many modern applications, we prefer using React Query to manage server state (data from APIs) and lighter libraries like Zustand or native React Context to manage UI state, resulting in a cleaner, faster, and more maintainable codebase." 
       }
     ],
-    industryApplications: "Our advanced React engineering is deployed across mission-critical environments. In FinTech, we build high-frequency trading dashboards that process thousands of WebSocket data points per second without freezing the UI. In the Healthcare tech space, we engineer secure, HIPAA-compliant patient management SPAs. For SaaS startups, we build the core product interfaces, focusing on intuitive user experiences that drive high software adoption and retention rates."
+    industryApplications: "Our React engineering supports data-rich web apps across verticals, including financial dashboards using real-time WebSocket updates, patient and clinic management interfaces, and SaaS product frontends focused on clarity and maintainability."
   },
   "nextjs-development": {
     title: "Next.js Development",
     h1: "Advanced Next.js Development & Architecture in",
-    tagline: "The definitive framework for blending enterprise performance with perfect Search Engine Optimization.",
+    tagline: "Server-rendered and statically generated Next.js applications built for speed and technical SEO.",
+    priceRange: SITE.pricing.business.range,
+    deliverables: [
+      "App Router architecture with Server Components, static generation, and clean URL structure",
+      "Dynamic metadata API setup (canonical URLs, Open Graph, robots.txt, and sitemap.ts)",
+      "Image/font optimization via next/image and next/font to reduce layout shift",
+      "Server-rendered JSON-LD structured data matching visible page content",
+      "Production build verification and deployment configuration for Vercel or Node hosting",
+    ],
+    process: [
+      { step: "1. Rendering & Route Plan", detail: "Assign SSR, static generation, or dynamic routes to each page type based on freshness and SEO needs." },
+      { step: "2. Layout, Metadata & Content Model", detail: "Structure shared layout, typography, structured data, and headless CMS or typed data files." },
+      { step: "3. App Router Engineering", detail: "Build pages, route handlers, forms, and security headers (CSP) with strict TypeScript checking." },
+      { step: "4. Core Web Vitals & SEO Check", detail: "Run build checks, inspect served HTML, validate sitemap/redirects, and verify mobile loading." },
+    ],
+    specificFaqs: [
+      { q: "How is Next.js pricing structured?", a: `Marketing and business sites start at ${SITE.pricing.business.range}. Ecommerce builds are ${SITE.pricing.ecommerce.range}, and custom SaaS/portals are ${SITE.pricing.custom.range}.` },
+      { q: "Can Next.js migrate an older WordPress or React SPA without losing URLs?", a: "Yes. We map existing live URLs to permanent 301/308 redirects so visitors and search engines land cleanly on the matching new pages." },
+      { q: "Do you set up Google Analytics and Search Console readiness?", a: "Yes. We wire deferred GA4 loading, XML sitemap output, robots rules, and clean canonical tags ready for Search Console verification." },
+    ],
     features: [
       "Advanced utilization of the modern App Router and React Server Components (RSC)",
       "Hybrid rendering strategies: SSR (Server-Side Rendering) and SSG (Static Site Generation)",
@@ -309,22 +391,20 @@ Furthermore, we believe in building long-term assets. We develop custom, atomic 
       "Enterprise-grade deployment architectures utilizing Vercel and AWS",
     ],
     benefits: [
-      "Unmatched SEO capabilities due to server-rendered HTML being instantly readable by Google",
-      "Perfect 100/100 Core Web Vitals scores, directly increasing organic search visibility",
-      "Infinite scalability capable of serving millions of page views with virtually zero backend load",
-      "Enhanced security by abstracting API keys and database queries securely to the server side",
+      "Strong SEO capabilities due to server-rendered HTML being immediately readable by search crawlers",
+      "Architecture designed around Core Web Vitals optimization and fast page delivery",
+      "High scalability for static and incrementally regenerated content with lower backend load",
+      "Improved security by keeping API keys and database queries on the server side",
     ],
-    extendedOverview: `The web has reached an inflection point. Users demand the fluid, instantaneous interactivity of a Single Page Application (SPA), while businesses absolutely require the organic search visibility (SEO) that traditional server-rendered websites provide. Standard React applications struggle with SEO because they initially serve a blank page and rely on JavaScript to render content—a process search engine crawlers often fail to process properly. Next.js is the definitive engineering solution to this fundamental conflict.
+    extendedOverview: `Modern websites often need both interactive user experiences and strong organic search visibility. Standard client-rendered React applications send a minimal HTML shell first and rely on JavaScript to render content. Next.js addresses this trade-off with Server-Side Rendering (SSR) and Static Site Generation (SSG), delivering structured HTML directly from the server so crawlers and visitors receive readable content right away.
 
-As specialized Next.js engineers, we architect platforms that deliver the absolute best of both paradigms. Next.js fundamentally shifts how rendering occurs. By utilizing advanced Server-Side Rendering (SSR) and Static Site Generation (SSG), we ensure that your website's HTML is fully constructed before it even reaches the user's browser. When Google's bots crawl your site, they instantly see a perfectly structured, content-rich document. This provides a massive, measurable advantage in highly competitive SEO landscapes.
+Through Incremental Static Regeneration (ISR), large product or content catalogs can be served as cached static pages while updating in the background without rebuilding the entire site. Deploying to a global CDN or Edge Network places cached content closer to visitors across regions.
 
-But Next.js is not just about SEO; it is an infrastructure revolution. Through a feature called Incremental Static Regeneration (ISR), we can build an ecommerce store with 100,000 products as ultra-fast static files, yet still update pricing and inventory data in the background in real-time without ever rebuilding the entire site. Furthermore, by deploying Next.js applications to global Edge Networks (like Vercel), your application's logic and cached content are distributed to servers physically located within milliseconds of your users, whether they are in Tokyo, London, or locally.
-
-We utilize the absolute cutting edge of the Next.js ecosystem, including the new App Router and React Server Components. This allows us to keep heavy data-fetching logic entirely on the server, drastically reducing the amount of JavaScript shipped to the client's device. The result is a digital platform that feels impossibly fast, ranks aggressively on search engines, and provides a developer experience that allows your business to iterate and release new features at an unprecedented velocity.`,
+We use the Next.js App Router and React Server Components to keep data-fetching logic on the server and reduce the JavaScript shipped to the browser—supporting faster loads, cleaner technical SEO, and easier ongoing maintenance.`,
     methodology: [
       { 
         title: "Phase 1: Rendering & Routing Strategy", 
-        desc: "We analyze every page type in your application to determine the optimal rendering strategy. Highly dynamic user dashboards may use client-side rendering, while marketing pages and massive product catalogs will be engineered using SSG and ISR to guarantee maximum SEO impact and speed." 
+        desc: "We review each page type to choose the right rendering mode—dynamic client views for authenticated dashboards, and SSG or ISR for marketing pages and product catalogs where crawlability and speed matter most." 
       },
       { 
         title: "Phase 2: App Router & Server Component Architecture", 
@@ -345,8 +425,8 @@ We utilize the absolute cutting edge of the Next.js ecosystem, including the new
     ],
     faqs: [
       { 
-        q: "Why is Next.js considered the best framework for SEO?", 
-        a: "Search engines like Google index HTML text rapidly, but they struggle to index content generated entirely by JavaScript (which standard React uses). Next.js solves this by 'pre-rendering' the HTML on the server. When Google crawls a Next.js site, the entire content of the page is immediately available. This guarantees that all your metadata, keywords, and content are perfectly indexed, resulting in significantly higher organic rankings." 
+        q: "Why is Next.js well-suited for SEO?", 
+        a: "Search engines index HTML directly, whereas client-only JavaScript apps require extra rendering steps. Next.js pre-renders HTML on the server so metadata, headings, and page content are immediately present in the initial response, making indexing more reliable." 
       },
       { 
         q: "What is the difference between Static Site Generation (SSG) and Server-Side Rendering (SSR)?", 
@@ -365,12 +445,31 @@ We utilize the absolute cutting edge of the Next.js ecosystem, including the new
         a: "Vercel is the company that actually created and maintains Next.js. While Next.js can be deployed on AWS or custom servers, deploying it on Vercel's specialized infrastructure unlocks its full potential. It provides zero-configuration deployment to a global Edge Network, meaning your site's code runs on servers physically closest to your users, resulting in unparalleled speed." 
       }
     ],
-    industryApplications: "Next.js is our primary weapon for high-stakes digital environments. Digital Publishers and News Organizations rely on our Next.js architectures to serve millions of readers daily with instant load times. B2B Manufacturers use it to programmatically generate tens of thousands of deeply technical, perfectly indexed product variation pages to capture long-tail SEO traffic. High-end D2C Ecommerce brands utilize Next.js headless storefronts to combine premium, animation-heavy designs with lightning-fast conversion funnels."
+    industryApplications: "Next.js fits content-heavy sites, B2B manufacturer catalogs with structured product pages, and headless ecommerce storefronts that need server-rendered HTML alongside interactive UI components."
   },
   "mobile-app-development": {
     title: "Mobile App Development",
     h1: "Premium React Native Mobile App Development in",
-    tagline: "Engineering powerful, cross-platform mobile applications that drive business scalability.",
+    tagline: "Cross-platform React Native mobile applications for iOS and Android.",
+    priceRange: SITE.pricing.custom.range,
+    deliverables: [
+      "Single React Native + TypeScript codebase targeting both Android and iOS",
+      "Core user flows, authentication, API syncing, and push notification integration",
+      "Offline-friendly local storage and graceful retry states for weak mobile networks",
+      "Responsive screen layouts tested across common Android and iPhone viewport sizes",
+      "Store listing checklist, signed release build guidance, and repository handover",
+    ],
+    process: [
+      { step: "1. Scope & MVP Definition", detail: "Narrow the first release to core workflows so you ship a useful app before adding secondary features." },
+      { step: "2. Mobile UI & Navigation Flow", detail: "Map tab/stack navigation, forms, and empty/error states suited for one-handed phone usage." },
+      { step: "3. React Native Build & APIs", detail: "Implement screens, auth, device permissions, and backend API integration with typed models." },
+      { step: "4. Device QA & Store Submission Support", detail: "Test builds on target devices and assist with Google Play and Apple App Store release steps." },
+    ],
+    specificFaqs: [
+      { q: "How much does a cross-platform mobile app cost?", a: `MVP and custom React Native applications typically fall in the ${SITE.pricing.custom.range} range, depending on backend complexity, auth, and store integrations.` },
+      { q: "Do we need a mobile app or a mobile-friendly website first?", a: "Most Moradabad service businesses benefit from a fast mobile-first website first. Choose a native app when customers return weekly or need push alerts and offline access." },
+      { q: "Can the app connect to our existing website backend?", a: "Yes. If your website or ERP exposes REST or GraphQL APIs, the mobile app can share the same data and user accounts." },
+    ],
     features: [
       "Enterprise-grade React Native architecture for seamless cross-platform (iOS & Android) performance",
       "Deep integration with native device APIs (Geolocation, Biometrics, Camera, Bluetooth)",
@@ -385,7 +484,7 @@ We utilize the absolute cutting edge of the Next.js ecosystem, including the new
       "True native-level performance that avoids the clunky, slow experience of older 'hybrid' web-view apps",
       "Rapid iteration capabilities via Over-The-Air (OTA) updates, bypassing lengthy App Store review processes for minor fixes",
     ],
-    extendedOverview: `In the modern digital economy, a mobile application is rarely just an extension of a brand; it is often the core product, the primary revenue driver, or a critical operational tool. However, the traditional approach to mobile development—hiring two entirely separate engineering teams to write native Swift for iOS and native Kotlin for Android—is incredibly inefficient. It doubles your development costs, guarantees inconsistent UI between platforms, and makes coordinating simultaneous feature releases a logistical nightmare.
+    extendedOverview: `In the modern digital economy, a mobile application is rarely just an extension of a brand; it is often the core product, the primary revenue driver, or a critical operational tool. However, the traditional approach to mobile development—hiring two entirely separate engineering teams to write native Swift for iOS and native Kotlin for Android—is incredibly inefficient. It increases development cost, makes keeping UI consistent between platforms harder, and complicates coordinating simultaneous feature releases.
 
 We bypass this inefficiency entirely by engineering premium applications using React Native. Developed by Meta, React Native is a revolutionary framework that allows our engineers to write a single, highly robust JavaScript/TypeScript codebase that intelligently compiles down to true native UI components for both iOS and Android. This is not a slow, 'web-view' hybrid app wrapper; this is a truly native application that utilizes the device's GPU to deliver fluid, 60 frames-per-second performance and complex gesture interactions. 
 
@@ -441,30 +540,43 @@ From consumer-facing retail applications handling millions of transactions to hi
   "seo-services": {
     title: "Technical SEO Services",
     h1: "Enterprise SEO & AI Search Optimization in",
-    tagline: "Data-driven, highly technical search engine optimization engineered for market dominance.",
+    tagline: "Technical SEO, structured data, and content architecture for organic search visibility.",
+    priceRange: SITE.pricing.maintenanceMonthly,
+    deliverables: [
+      "Technical audit covering crawlability, status codes, redirects, canonicals, and sitemap hygiene",
+      "Core Web Vitals review and prioritized developer fixes for loading, INP, and layout shifts",
+      "Accurate JSON-LD schema cleanup matching visible content (Organization, Service, Breadcrumb, FAQ)",
+      "Metadata review (titles, descriptions, headings) and duplicate/cannibalization mapping",
+      "Local SEO setup guidance for Google Business Profile consistency across NAP and service areas",
+    ],
+    process: [
+      { step: "1. Crawl & Indexing Audit", detail: "Inspect live URLs, Search Console data (when provided), sitemap, robots rules, and redirect chains." },
+      { step: "2. Priority Fix Roadmap", detail: "Separate critical lead/index blockers from lower-impact polish items with clear verification steps." },
+      { step: "3. Code & Content Implementation", detail: "Fix templates, titles, schema, internal links, and thin/overlapping pages directly in the codebase." },
+      { step: "4. Monthly Review & Reporting", detail: "Track Search Console impressions, indexing status, and enquiry events across agreed target queries." },
+    ],
+    specificFaqs: [
+      { q: "How much do ongoing technical SEO services cost?", a: `Ongoing technical SEO and maintenance retainers typically fall in the ${SITE.pricing.maintenanceMonthly} range, scoped by site size and monthly change volume.` },
+      { q: "Can you promise #1 Google rankings in Moradabad?", a: "No honest agency can guarantee specific Google positions. We fix the technical, content, and local consistency issues within your control and track Search Console progress." },
+      { q: "Do you help optimize our Google Business Profile alongside the website?", a: "Yes. We align your site name, phone, service area, hours, and landing pages with your Google Business Profile and guide a steady review request workflow." },
+    ],
     features: [
-      "Deep forensic Technical SEO audits (Crawlability, Indexation, Log File Analysis)",
-      "Core Web Vitals engineering to guarantee maximum algorithmic speed advantages",
-      "Advanced Semantic Web implementation via nested JSON-LD Schema markup",
-      "Programmatic SEO architecture to dominate thousands of long-tail technical queries",
-      "Entity-based Topical Mapping and Authority Silo construction (EEAT compliance)",
-      "Answer Engine Optimization (AEO) to capture visibility in ChatGPT and Google AI Overviews",
+      "Technical SEO audits (Crawlability, Indexation, Log File Review)",
+      "Core Web Vitals optimization for faster loading and responsiveness",
+      "Structured data implementation via accurate JSON-LD Schema markup",
+      "Content architecture tailored to relevant long-tail and B2B queries",
+      "Entity-based topic organization and internal linking structure",
+      "Clear Q&A formatting and factual copy accessible to search engines and AI assistants",
     ],
     benefits: [
-      "Sustainable, compounding organic traffic that drastically reduces reliance on paid ad spend",
-      "Capture of extremely high-intent, bottom-of-the-funnel B2B procurement leads",
-      "Establishment of undeniable industry authority recognized by both humans and AI models",
-      "Protection against algorithmic volatility through strict adherence to Google's EEAT guidelines",
+      "Compounding organic visibility that reduces reliance solely on paid ads",
+      "Better alignment with high-intent B2B and local search queries",
+      "Clearer, structured content that both users and search systems can parse",
+      "Resilience through adherence to helpful, factual content practices",
     ],
-    extendedOverview: `Search Engine Optimization (SEO) has undergone a radical transformation. The era of hacking algorithms with keyword-stuffed articles and spammy backlinks is dead. Today, Google's algorithms are driven by incredibly sophisticated machine learning models capable of understanding natural language, semantic entity relationships, and true user intent. Furthermore, the rise of AI-driven search (like ChatGPT, Perplexity, and Google's AI Overviews) means that businesses must now optimize not just for links, but for being recognized as the definitive factual entity in their industry.
+    extendedOverview: `Search Engine Optimization (SEO) has evolved beyond keyword repetition and low-quality backlinks. Modern search engines and AI-assisted answer tools rely on crawlable HTML, clear semantic structure, accurate business entities, and genuinely useful content that matches user intent.
 
-Standard marketing agencies fail because they treat SEO as a basic copywriting exercise. At Warsi WebWorks, we approach SEO as a high-level engineering and data science discipline. Our enterprise SEO strategy is built on three foundational pillars: absolute technical perfection, deep semantic structuring, and undeniable topical authority (EEAT).
-
-First, we establish technical dominance. If Google's bots struggle to crawl your site due to massive javascript bloat, duplicate content loops, or slow server response times, no amount of content will save you. We conduct forensic technical audits, rewrite canonical architectures, optimize your crawl budget, and engineer your Core Web Vitals to provide a lightning-fast experience that algorithms heavily favor.
-
-Second, we implement advanced Semantic Web technologies. By injecting sophisticated, nested JSON-LD Schema markup into your codebase, we stop relying on Google to "guess" what your page is about. We explicitly define your business entities—your products, your executives, your local addresses, your FAQs—translating your content into a machine-readable format that algorithms trust implicitly. This is how you win rich snippets and dominate AI search results.
-
-Finally, we architect massive topical authority. In the B2B and manufacturing sectors, chasing broad, high-volume keywords is a waste of capital. We utilize Programmatic SEO and deep entity mapping to target thousands of hyper-specific, long-tail technical queries. We don't write generic blog posts; we build comprehensive resource silos that prove your Expertise, Experience, Authoritativeness, and Trustworthiness (EEAT), capturing procurement officers precisely when they are searching for exact technical specifications.`,
+At Warsi WebWorks, we approach SEO with an engineering mindset focused on three foundations: clean technical infrastructure, accurate structured data, and useful topical organization. We audit crawlability, canonical tags, internal links, and Core Web Vitals, then apply JSON-LD schema markup that accurately reflects the visible content on each page. Finally, we organize service and guide pages so prospective buyers can find clear answers to their real questions.`,
     methodology: [
       { 
         title: "Phase 1: Forensic Technical Audit & Crawl Analysis", 
@@ -480,7 +592,7 @@ Finally, we architect massive topical authority. In the B2B and manufacturing se
       },
       { 
         title: "Phase 4: Content Siloing & Programmatic Scaling", 
-        desc: "We restructure your site architecture into logical topical silos that pass PageRank efficiently. For large e-commerce or manufacturing sites, we build programmatic architectures that dynamically generate perfectly optimized pages for thousands of specific SKU and material variations." 
+        desc: "We structure the site into clear topic groups and internal links that help users and crawlers discover important pages, and for large catalogs we build structured product templates covering relevant SKU and specification variations." 
       },
       { 
         title: "Phase 5: Digital PR & AI Search (AEO) Alignment", 
@@ -509,12 +621,31 @@ Finally, we architect massive topical authority. In the B2B and manufacturing se
         a: "Writing individual content for 10,000 distinct SKUs is impossible. We utilize a strategy called Programmatic SEO. We structure your database and Next.js frontend to automatically generate unique, perfectly optimized landing pages for every possible variation of your product (e.g., automatically generating a page for '316L Stainless Steel Flange' and 'Carbon Steel Flange'). This captures massive amounts of hyper-specific, high-converting long-tail traffic." 
       }
     ],
-    industryApplications: "Our technical SEO methodologies drive revenue across highly competitive verticals. For Large-Scale Manufacturers and Exporters, we deploy programmatic SEO to dominate global procurement queries for obscure technical components. For Healthcare and Financial institutions (YMYL - Your Money or Your Life sectors), we rigorously engineer EEAT signals to satisfy Google's strictest algorithmic trust requirements. For Enterprise E-commerce, we manage complex crawl budgets, ensuring that millions of dynamic product pages are indexed correctly without cannibalizing each other."
+    industryApplications: "Our technical SEO work supports manufacturers and exporters targeting technical procurement queries, healthcare and financial sites that need strong trust and accuracy signals, and larger ecommerce catalogs managing crawlability and canonicalization."
   },
   "shopify-development": {
     title: "Shopify Development",
     h1: "Expert Shopify & Shopify Plus Development in",
-    tagline: "Custom Shopify storefronts engineered for high-volume sales and seamless conversions.",
+    tagline: "Custom Shopify storefronts built for fast loading and flexible integrations.",
+    priceRange: SITE.pricing.ecommerce.range,
+    deliverables: [
+      "Custom Shopify Liquid theme or headless Next.js storefront connected via Storefront API",
+      "Collection, filter, variant, and product template setup tuned for mobile browsing",
+      "Payment, tax/GST, shipping rate, and order notification configuration",
+      "Catalog migration and 301 redirect mapping from WooCommerce or legacy stores",
+      "Speed review focusing on app bloat reduction, image sizing, and clean markup",
+    ],
+    process: [
+      { step: "1. Store Audit & App Pruning", detail: "Review whether standard Liquid or headless Shopify fits your catalog size, team workflow, and budget." },
+      { step: "2. Theme & Product UX", detail: "Design brand-aligned homepage, collection filters, product pages, and cart drawer layouts." },
+      { step: "3. Build, Migration & Payments", detail: "Develop theme/storefront, migrate SKUs safely, wire Razorpay/Stripe, and map old URL redirects." },
+      { step: "4. QA & Go-Live Checklist", detail: "Verify checkout, taxes, shipping rules, email templates, and analytics events before opening traffic." },
+    ],
+    specificFaqs: [
+      { q: "What does custom Shopify development cost?", a: `Custom Shopify storefronts typically fall in the ${SITE.pricing.ecommerce.range} range, excluding Shopify's own monthly plan fees.` },
+      { q: "Should we pick standard Shopify Liquid or headless Next.js?", a: "Most D2C brands do well with a lightweight custom Liquid theme. Choose headless Next.js only when you need custom front-end flows or unified content/commerce architecture." },
+      { q: "Will our existing Google rankings drop during a store migration?", a: "We map every indexed product and collection URL with permanent redirects to minimize disruption during launch." },
+    ],
     features: [
       "Headless Shopify architecture using Next.js and React",
       "Custom Liquid theme development abandoning bloated templates",
@@ -545,11 +676,11 @@ Finally, we architect massive topical authority. In the B2B and manufacturing se
       },
       {
         title: "Phase 4: Optimization & QA",
-        desc: "We subject the store to rigorous speed optimization and load testing, ensuring perfect performance across all devices and network conditions."
+        desc: "We run speed optimization and load testing across target devices and network conditions before launch."
       },
       {
         title: "Phase 5: Seamless Launch",
-        desc: "We manage the entire deployment process, ensuring zero downtime and protecting your existing organic search rankings during platform migrations."
+        desc: "We coordinate the deployment process carefully, mapping redirects and checks to minimize downtime and disruption to existing search URLs during migrations."
       }
     ],
     faqs: [
@@ -567,9 +698,28 @@ Finally, we architect massive topical authority. In the B2B and manufacturing se
   "wordpress-development": {
     title: "WordPress Development",
     h1: "High-Performance WordPress Development in",
-    tagline: "Secure, custom-coded WordPress architectures that abandon bloated templates.",
+    tagline: "Custom-coded WordPress architectures focused on clean code, speed, and security.",
+    priceRange: SITE.pricing.business.range,
+    deliverables: [
+      "Lightweight custom WordPress theme without heavy page-builder plugin stacks",
+      "Custom post types and ACF/block editor setup so your team can edit pages safely",
+      "Plugin audit, security hardening, backups guidance, and caching configuration",
+      "SEO metadata, XML sitemap compatibility, and clean semantic HTML templates",
+      "Optional WooCommerce setup or migration plan to Next.js if outgrowing WordPress",
+    ],
+    process: [
+      { step: "1. Fit Check & Content Model", detail: "Confirm whether custom WordPress or Next.js is the better long-term fit for your editing workflow." },
+      { step: "2. Lightweight Theme Design", detail: "Design clean templates targeting fast mobile loads and straightforward admin editing." },
+      { step: "3. Custom Theme & Hardening", detail: "Build modular PHP/block templates, minimize plugins, and apply caching and security defaults." },
+      { step: "4. Training & Handover", detail: "Walk your team through editing content, updating safely, and monitoring uptime/backups." },
+    ],
+    specificFaqs: [
+      { q: "How much does a custom WordPress website cost?", a: `Custom-coded WordPress business websites typically fall in the ${SITE.pricing.business.range} range. WooCommerce stores are scoped within ${SITE.pricing.ecommerce.range}.` },
+      { q: "Why do you also recommend Next.js if you offer WordPress?", a: "WordPress is a practical fit when a marketing team wants familiar self-hosted editing. Next.js is better when performance, security surface, or custom software logic are top priorities." },
+      { q: "Can you speed up our slow existing WordPress site?", a: "Yes. We audit heavy themes, redundant plugins, unoptimized images, and hosting bottlenecks before recommending cleanup or a rebuild." },
+    ],
     features: [
-      "100% Custom WordPress theme development from scratch",
+      "Custom WordPress theme development from scratch",
       "Headless WordPress implementation utilizing Next.js/React",
       "Advanced WooCommerce scalability engineering",
       "Deep security hardening and vulnerability patching",
@@ -578,11 +728,11 @@ Finally, we architect massive topical authority. In the B2B and manufacturing se
     ],
     benefits: [
       "Total ownership and control of your digital property without vendor lock-in",
-      "Lightning-fast load times through optimized database queries and clean code",
-      "Iron-clad security that prevents hacks common to generic WordPress sites",
-      "Unmatched SEO flexibility to dominate local and global search rankings"
+      "Fast load times through optimized database queries and clean code",
+      "Stronger security posture compared with heavily plugin-dependent sites",
+      "Flexible SEO foundations for local and organic search",
     ],
-    extendedOverview: "WordPress powers over 40% of the web, but its reputation has been damaged by inexperienced developers using bloated templates and excessive plugins. A poorly built WordPress site is slow, constantly breaks during updates, and is highly vulnerable to security breaches. However, when engineered correctly from the ground up, WordPress remains one of the most powerful and flexible Content Management Systems in the world.\n\nWe do not use pre-built themes. We engineer custom WordPress architectures specifically for your business. By writing clean, modular code and eliminating unnecessary plugins, we deliver WordPress sites that achieve perfect Core Web Vitals scores. For enterprise clients requiring the ultimate performance, we offer Headless WordPress—combining the familiar, easy-to-use WordPress backend with a blazing-fast React/Next.js frontend.",
+    extendedOverview: "WordPress powers a large share of the web, though template-heavy builds loaded with plugins can become slow, fragile during updates, and harder to secure. When built with clean custom code, WordPress remains a capable and flexible Content Management System.\n\nWe do not rely on bloated pre-built themes. We engineer custom WordPress builds with modular code and minimal plugins, targeting strong Core Web Vitals performance. For teams that want even faster frontend delivery, we also offer Headless WordPress—pairing the familiar WordPress editor with a React or Next.js frontend.",
     methodology: [
       {
         title: "Phase 1: Technical Scoping",
@@ -598,7 +748,7 @@ Finally, we architect massive topical authority. In the B2B and manufacturing se
       },
       {
         title: "Phase 4: Security & Speed Hardening",
-        desc: "We implement rigorous caching layers, CDN integrations, and firewall configurations to guarantee maximum speed and security."
+        desc: "We configure caching layers, CDN delivery, and firewall settings to improve site speed and harden security."
       },
       {
         title: "Phase 5: Training & Deployment",
@@ -618,3 +768,7 @@ Finally, we architect massive topical authority. In the B2B and manufacturing se
     industryApplications: "Our custom WordPress solutions serve high-traffic digital publishers requiring massive content scalability, service-based businesses needing highly optimized local SEO landing pages, and B2B enterprises that require complex, custom-built lead generation portals integrated directly with their CRM."
   }
 };
+
+export const moradabadServiceSlugs = Object.keys(baseServices).map(
+  (service) => `${service}-moradabad`
+);

@@ -2,10 +2,8 @@
 
 // @react-pdf/renderer <Image> is not HTML <img>; jsx-a11y/alt-text does not apply.
 /* eslint-disable jsx-a11y/alt-text */
-import { Document, Page, Text, View, StyleSheet, Image, PDFDownloadLink, Link } from '@react-pdf/renderer';
-import { useInvoice } from './InvoiceContext';
+import { Document, Page, Text, View, StyleSheet, Image, Link } from '@react-pdf/renderer';
 import { InvoiceData } from '@/lib/types/invoice';
-import { Download, Loader2 } from 'lucide-react';
 
 const formatMoney = (amount: number) => {
   return amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -377,26 +375,3 @@ export const InvoiceDocument = ({ data, subtotal, taxAmount, discountAmount, tot
 
   return <Document>{renderTemplate()}</Document>;
 };
-
-export function DownloadInvoicePDFButton() {
-  const { data, subtotal, taxAmount, discountAmount, total } = useInvoice();
-
-  return (
-    <PDFDownloadLink 
-      document={<InvoiceDocument data={data} subtotal={subtotal} taxAmount={taxAmount} discountAmount={discountAmount} total={total} />} 
-      fileName={`Invoice-${data.invoiceNumber || 'draft'}.pdf`}
-      className="w-full h-10 block rounded-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 shadow bg-accent hover:bg-accent/90 text-white transition-colors"
-      style={{ textDecoration: 'none' }}
-    >
-      {({ loading }) => (
-        <span className="flex items-center justify-center w-full h-full text-sm font-medium px-4">
-          {loading ? (
-            <><Loader2 size={16} className="animate-spin mr-2" /> Generating...</>
-          ) : (
-            <><Download size={16} className="mr-2" /> Download PDF</>
-          )}
-        </span>
-      )}
-    </PDFDownloadLink>
-  );
-}

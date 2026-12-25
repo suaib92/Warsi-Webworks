@@ -1,18 +1,39 @@
 "use client";
 
-import { useState } from 'react';
-import { Calculator, ArrowRight, CheckCircle2, Download, Loader2 } from 'lucide-react';
+import { useState, type FormEvent } from 'react';
+import { Calculator, ArrowRight, CheckCircle2, AlertCircle, Download, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { exportToPDF } from '@/lib/export-utils';
+import { SITE } from '@/data/site';
+
+const FORM_ENDPOINT = "https://getform.io/f/d579fca6-d64a-410b-a822-2499be89c786";
+const WEBSITE_TYPE_LABELS: Record<WebsiteType, string> = {
+  landing: 'Landing Page',
+  business: 'Business/Corporate',
+  ecommerce: 'E-commerce Store',
+  custom_app: 'Custom Web App',
+};
+
+const inrFormatter = new Intl.NumberFormat('en-IN', {
+  style: 'currency',
+  currency: 'INR',
+  maximumFractionDigits: 0,
+});
+
+function trackEvent(eventName: string, params: Record<string, string | number>) {
+  if (typeof window === "undefined") return;
+  const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+  gtag?.("event", eventName, params);
+}
 
 type WebsiteType = 'landing' | 'business' | 'ecommerce' | 'custom_app';
 
-const TYPE_BASE_PRICES = {
-  landing: 500,
-  business: 1500,
-  ecommerce: 3000,
-  custom_app: 5000,
+const TYPE_BASE_PRICES: Record<WebsiteType, number> = {
+  landing: 15000,
+  business: 30000,
+  ecommerce: 80000,
+  custom_app: 150000,
 };
 
 const TYPE_BASE_TIMELINES = {
@@ -25,6 +46,9 @@ const TYPE_BASE_TIMELINES = {
 export default function WebsiteCostCalculator() {
   const [websiteType, setWebsiteType] = useState<WebsiteType>('business');
   const [email, setEmail] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [pages, setPages] = useState<number>(5);
   const [auth, setAuth] = useState(false);
@@ -45,14 +69,14 @@ export default function WebsiteCostCalculator() {
     
     // Page cost (first 5 included in base)
     if (pages > 5) {
-      total += (pages - 5) * 100;
+      total += (pages - 5) * 2000;
     }
 
-    if (auth) total += 500;
-    if (adminPanel) total += 1000;
-    if (payment) total += 800;
-    if (seo) total += 600;
-    if (maintenance) total += 300; // per month theoretically, but add to total for estimation
+    if (auth) total += 8000;
+    if (adminPanel) total += 15000;
+    if (payment) total += 10000;
+    if (seo) total += 10000;
+    if (maintenance) total += 5000; // per month theoretically, included for initial estimate
 
     return {
       min: Math.round(total * 0.9),
@@ -62,6 +86,66 @@ export default function WebsiteCostCalculator() {
   };
 
   const estimate = calculateCost();
+
+  const selectedFeatures = [
+    auth ? 'User Login/Auth' : '',
+    adminPanel ? 'Admin Dashboard' : '',
+    payment ? 'Payment Integration' : '',
+    seo ? 'Advanced SEO Package' : '',
+    maintenance ? 'Monthly Maintenance' : '',
+  ].filter(Boolean);
+
+  const estimateText = `${inrFormatter.format(estimate.min)} – ${inrFormatter.format(estimate.max)}`;
+  const featuresText = selectedFeatures.length > 0 ? selectedFeatures.join(', ') : 'None';
+  const whatsappFallbackUrl = `${SITE.whatsappUrl}?text=${encodeURIComponent(
+    `Hi, I'd like a custom quote for a ${WEBSITE_TYPE_LABELS[websiteType]} website (${pages} pages, features: ${featuresText}). Calculator estimate: ${estimateText} (${estimate.timeline}).`
+  )}`;
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail || isSubmitting) return;
+    if (honeypot) return;
+
+    setIsSubmitting(true);
+    setError('');
+
+    try {
+      const formData = new FormData();
+      formData.append('source', 'website-cost-calculator');
+      formData.append('email', trimmedEmail);
+      formData.append('websiteType', WEBSITE_TYPE_LABELS[websiteType]);
+      formData.append('pages', String(pages));
+      formData.append('features', featuresText);
+      formData.append('currency', 'INR');
+      formData.append('estimatedCost', estimateText);
+      formData.append('estimatedTimeline', estimate.timeline);
+
+      const response = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        body: formData,
+        headers: {
+          Accept: 'application/json',
+        },
+      });
+
+      if (response.ok) {
+        setSubmitted(true);
+        trackEvent('generate_lead', {
+          form_name: 'website_cost_calculator',
+          currency: 'INR',
+          estimate_min: estimate.min,
+          estimate_max: estimate.max,
+        });
+      } else {
+        setError("We couldn't send your request right now. Please try again or reach us on WhatsApp.");
+      }
+    } catch {
+      setError("Network error while sending your request. Please try again or reach us on WhatsApp.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -96,10 +180,11 @@ export default function WebsiteCostCalculator() {
 
         {/* Number of Pages */}
         <div>
-          <label className="block text-sm font-bold text-text-primary mb-3">
+          <label htmlFor="calc-pages" className="block text-sm font-bold text-text-primary mb-3">
             Number of Pages ({pages})
           </label>
           <input 
+            id="calc-pages"
             type="range" 
             min="1" max="50" 
             value={pages}
@@ -155,10 +240,13 @@ export default function WebsiteCostCalculator() {
           </div>
           
           <div className="mb-6">
-            <p className="text-sm text-text-muted mb-1">Estimated Cost</p>
-            <div className="text-3xl md:text-4xl font-black text-text-primary">
-              ${estimate.min.toLocaleString()} - ${estimate.max.toLocaleString()}
+            <p className="text-sm text-text-muted mb-1">Estimated Cost (INR)</p>
+            <div className="text-2xl md:text-3xl font-black text-text-primary">
+              {estimateText}
             </div>
+            <p className="text-xs text-text-muted mt-2">
+              Indicative range (excl. GST). Standard tiers: {SITE.pricing.business.range} business, {SITE.pricing.ecommerce.range} ecommerce, {SITE.pricing.custom.range} custom.
+            </p>
           </div>
 
           <div className="mb-8">
@@ -170,27 +258,65 @@ export default function WebsiteCostCalculator() {
 
           <div className="border-t border-border-section pt-6 mt-8">
             {!submitted ? (
-              <div className="bg-accent/10 border border-accent/20 rounded-xl p-6 text-center">
+              <form onSubmit={handleSubmit} className="bg-accent/10 border border-accent/20 rounded-xl p-6 text-center">
                 <h4 className="font-bold text-text-primary text-lg mb-2">Want a Binding Custom Quote?</h4>
                 <p className="text-sm text-text-body mb-4">Enter your email and our lead architect will review these requirements and send you a formal proposal within 24 hours.</p>
-                <div className="flex gap-2">
+                {error && (
+                  <div role="alert" className="bg-red-500/10 border border-red-500/20 text-red-700 dark:text-red-400 px-3 py-2.5 rounded-lg text-left text-xs mb-4 flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <p>{error}</p>
+                      <a
+                        href={whatsappFallbackUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => trackEvent('whatsapp_click', { link_location: 'cost_calculator_error' })}
+                        className="inline-block mt-1 font-bold underline hover:opacity-80"
+                      >
+                        Send estimate via WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                )}
+                <div style={{ position: 'absolute', left: '-9999px' }} aria-hidden="true">
+                  <label htmlFor="calculator-website">Website</label>
+                  <input
+                    id="calculator-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </div>
+                <label htmlFor="calculator-email" className="sr-only">Email address</label>
+                <div className="flex flex-col sm:flex-row gap-2">
                   <Input 
+                    id="calculator-email"
                     type="email" 
+                    required
+                    autoComplete="email"
                     placeholder="Enter your email address" 
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="bg-white dark:bg-black border-border-strong"
                   />
                   <Button 
-                    onClick={() => { if(email) setSubmitted(true); }}
-                    className="bg-accent hover:bg-accent-hover text-white px-6"
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="bg-accent hover:bg-accent-hover text-white px-6 shrink-0"
                   >
-                    Send <ArrowRight size={16} className="ml-2" />
+                    {isSubmitting ? (
+                      <>Sending... <Loader2 size={16} className="ml-2 animate-spin" /></>
+                    ) : (
+                      <>Send <ArrowRight size={16} className="ml-2" /></>
+                    )}
                   </Button>
                 </div>
-              </div>
+              </form>
             ) : (
-              <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-6 text-center text-emerald-600 dark:text-emerald-400">
+              <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-6 text-center text-emerald-700 dark:text-emerald-400">
                 <CheckCircle2 size={32} className="mx-auto mb-2" />
                 <h4 className="font-bold text-lg">Request Received!</h4>
                 <p className="text-sm">We will email you the custom proposal at {email} shortly.</p>

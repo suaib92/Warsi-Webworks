@@ -5,12 +5,21 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Send, CheckCircle2, AlertCircle } from "lucide-react";
+import { SITE } from "@/data/site";
 
 const simpleContactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email address"),
+  phone: z.string().optional(),
   message: z.string().min(10, "Please provide more details about your project"),
+  website: z.string().optional(),
 });
+
+function trackEvent(eventName: string, params: Record<string, string>) {
+  if (typeof window === "undefined") return;
+  const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+  gtag?.("event", eventName, params);
+}
 
 type SimpleContactFormValues = z.infer<typeof simpleContactSchema>;
 
@@ -28,13 +37,15 @@ export default function SimpleContactForm() {
   });
 
   const onSubmit = async (data: SimpleContactFormValues) => {
+    if (data.website) return;
+
     setIsSubmitting(true);
     setIsError(false);
     
     try {
       const formData = new FormData();
       Object.entries(data).forEach(([key, value]) => {
-        if (value) formData.append(key, value);
+        if (key !== "website" && value) formData.append(key, value);
       });
       
       const response = await fetch("https://getform.io/f/d579fca6-d64a-410b-a822-2499be89c786", {
@@ -47,6 +58,7 @@ export default function SimpleContactForm() {
       
       if (response.ok) {
         setIsSuccess(true);
+        trackEvent("generate_lead", { form_name: "simple_contact_form" });
       } else {
         setIsError(true);
       }
@@ -77,43 +89,80 @@ export default function SimpleContactForm() {
       <h3 className="text-xl font-bold text-text-primary mb-6">Send a Message</h3>
       
       {isError && (
-        <div className="bg-red-500/10 border border-red-500/20 text-red-500 px-4 py-3 rounded-[8px] flex items-center gap-3 mb-6">
-          <AlertCircle className="w-5 h-5 shrink-0" />
-          <span className="text-sm">Something went wrong. Please try again.</span>
+        <div role="alert" className="bg-red-500/10 border border-red-500/20 text-red-700 px-4 py-3 rounded-[8px] flex items-start gap-3 mb-6">
+          <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="text-sm">
+            <p>Something went wrong sending your message. Please try again or reach us directly.</p>
+            <a
+              href={`${SITE.whatsappUrl}?text=Hi,%20I%20tried%20sending%20a%20message%20through%20your%20contact%20form.`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent("whatsapp_click", { link_location: "contact_form_error" })}
+              className="inline-block mt-1 font-bold underline hover:opacity-80"
+            >
+              Chat with us on WhatsApp
+            </a>
+          </div>
         </div>
       )}
 
+      <div style={{ position: "absolute", left: "-9999px" }} aria-hidden="true">
+        <label htmlFor="contact-website">Website</label>
+        <input
+          {...register("website")}
+          id="contact-website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
       <div className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-text-body mb-2" htmlFor="name">Name</label>
+          <label className="block text-sm font-medium text-text-body mb-2" htmlFor="contact-name">Name</label>
           <input 
             {...register("name")} 
-            id="name" 
-            className={`w-full bg-surface border ${errors.name ? 'border-red-500' : 'border-border-subtle'} rounded-[8px] px-4 py-3 text-text-primary focus:outline-none focus:border-accent`} 
+            id="contact-name" 
+            autoComplete="name"
+            className={`w-full bg-surface border ${errors.name ? 'border-red-600' : 'border-border-subtle'} rounded-[8px] px-4 py-3 text-text-primary focus:outline-none focus:border-accent`} 
             placeholder="Your name" 
           />
-          {errors.name && <span className="text-red-500 text-xs mt-1 block">{errors.name.message}</span>}
+          {errors.name && <span className="text-red-700 text-xs mt-1 block">{errors.name.message}</span>}
         </div>
         <div>
-          <label className="block text-sm font-medium text-text-body mb-2" htmlFor="email">Email</label>
+          <label className="block text-sm font-medium text-text-body mb-2" htmlFor="contact-email">Email</label>
           <input 
             {...register("email")} 
-            id="email" 
-            className={`w-full bg-surface border ${errors.email ? 'border-red-500' : 'border-border-subtle'} rounded-[8px] px-4 py-3 text-text-primary focus:outline-none focus:border-accent`} 
+            id="contact-email" 
+            type="email"
+            autoComplete="email"
+            className={`w-full bg-surface border ${errors.email ? 'border-red-600' : 'border-border-subtle'} rounded-[8px] px-4 py-3 text-text-primary focus:outline-none focus:border-accent`} 
             placeholder="your@email.com" 
           />
-          {errors.email && <span className="text-red-500 text-xs mt-1 block">{errors.email.message}</span>}
+          {errors.email && <span className="text-red-700 text-xs mt-1 block">{errors.email.message}</span>}
         </div>
         <div>
-          <label className="block text-sm font-medium text-text-body mb-2" htmlFor="message">Message</label>
+          <label className="block text-sm font-medium text-text-body mb-2" htmlFor="contact-phone">Phone (optional)</label>
+          <input 
+            {...register("phone")} 
+            id="contact-phone" 
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            className="w-full bg-surface border border-border-subtle rounded-[8px] px-4 py-3 text-text-primary focus:outline-none focus:border-accent" 
+            placeholder="+91 98765 43210" 
+          />
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-text-body mb-2" htmlFor="contact-message">Message</label>
           <textarea 
             {...register("message")} 
-            id="message" 
+            id="contact-message" 
             rows={4} 
-            className={`w-full bg-surface border ${errors.message ? 'border-red-500' : 'border-border-subtle'} rounded-[8px] px-4 py-3 text-text-primary focus:outline-none focus:border-accent resize-none`} 
+            className={`w-full bg-surface border ${errors.message ? 'border-red-600' : 'border-border-subtle'} rounded-[8px] px-4 py-3 text-text-primary focus:outline-none focus:border-accent resize-none`} 
             placeholder="Tell us about your project..."
           />
-          {errors.message && <span className="text-red-500 text-xs mt-1 block">{errors.message.message}</span>}
+          {errors.message && <span className="text-red-700 text-xs mt-1 block">{errors.message.message}</span>}
         </div>
         <button 
           type="submit" 

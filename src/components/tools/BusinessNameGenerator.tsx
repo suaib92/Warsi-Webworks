@@ -76,8 +76,9 @@ export default function BusinessNameGenerator() {
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto mb-6">
           <div className="text-left">
-            <label className="text-sm font-bold text-text-primary mb-2 block">Seed Keyword (Optional)</label>
+            <label htmlFor="biz-name-keyword" className="text-sm font-bold text-text-primary mb-2 block">Seed Keyword (Optional)</label>
             <Input 
+              id="biz-name-keyword"
               value={keyword}
               onChange={e => setKeyword(e.target.value)}
               placeholder="e.g. Blue, Fast, Ocean"
@@ -85,8 +86,9 @@ export default function BusinessNameGenerator() {
             />
           </div>
           <div className="text-left">
-            <label className="text-sm font-bold text-text-primary mb-2 block">Industry</label>
+            <label htmlFor="biz-name-industry" className="text-sm font-bold text-text-primary mb-2 block">Industry</label>
             <select 
+              id="biz-name-industry"
               value={industry}
               onChange={(e) => setIndustry(e.target.value)}
               className="w-full h-12 px-3 py-2 bg-base border border-input rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-accent"
