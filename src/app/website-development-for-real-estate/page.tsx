@@ -2,24 +2,34 @@
 import Link from "next/link";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import InternalLinks from "@/components/seo/InternalLinks";
+import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Website Development for Real Estate | Property Portals & Agency Sites",
-  description: "High-performance website development for real estate agencies, developers, and property portals. We build fast, secure, and MLS-integrated real estate platforms.",
+  title: "Real Estate Website Development | Warsi WebWorks",
+  description: "Websites for developers, agencies and property portals: listings, enquiry capture and local SEO, built with Next.js.",
   alternates: {
     canonical: "https://warsiwebworks.com/website-development-for-real-estate"
   },
   openGraph: {
-    title: "Website Development for Real Estate | Warsi WebWorks",
-    description: "Transform your real estate agency with custom property portals, advanced search filtering, MLS integrations, and high-conversion landing pages.",
+    title: "Real Estate Website Development | Warsi WebWorks",
+    description: "Websites for developers, agencies and property portals: listings, enquiry capture and local SEO, built with Next.js.",
     url: "https://warsiwebworks.com/website-development-for-real-estate",
     siteName: "Warsi WebWorks",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Real Estate Website Development | Warsi WebWorks",
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Website Development for Real Estate | Property Portals & Agency Sites",
-    description: "High-performance website development for real estate agencies, developers, and property portals. We build fast, secure, and MLS-integrated real estate platforms.",
+    title: "Real Estate Website Development | Warsi WebWorks",
+    description: "Websites for developers, agencies and property portals: listings, enquiry capture and local SEO, built with Next.js.",
+    images: ["/og-image.png"],
   },
 };
 
@@ -27,71 +37,13 @@ export default function RealEstateWebsiteDevelopment() {
   const jsonLd = [
     {
       "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://warsiwebworks.com"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Website Development for Real Estate",
-          "item": "https://warsiwebworks.com/website-development-for-real-estate"
-        }
-      ]
-    },
-    {
-      "@context": "https://schema.org",
       "@type": "Service",
       "name": "Website Development for Real Estate",
       "serviceType": "Real Estate Web Development",
       "provider": {
-        "@type": "ProfessionalService",
-        "name": "Warsi WebWorks",
-        "url": "https://warsiwebworks.com"
+        "@id": SITE.orgId
       },
       "description": "Specialized website development for real estate developers, agencies, and property management firms. Featuring advanced property search, map integrations, and seamless lead capture."
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Can you integrate MLS or third-party property feeds?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, we integrate Multiple Listing Service (MLS), IDX, and other API-based property feeds directly into your platform, allowing your website to automatically update with the latest real estate listings without manual data entry."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How important is mobile optimization for real estate websites?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It is absolutely critical. Over 80% of property searches begin on mobile devices. We engineer highly responsive interfaces so users can effortlessly view high-resolution image galleries, 3D tours, and interactive maps from their smartphones."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you build custom property management portals?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Beyond public-facing websites, we develop secure back-end portals for property managers, landlords, and tenants to handle rent payments, maintenance requests, and lease document management."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can you build landing pages for new development projects?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Certainly. For commercial developers and agencies launching off-plan projects, we create dedicated, high-conversion microsites. These pages feature interactive floor plan selectors, neighborhood amenities maps, construction progress timelines, and VIP registration forms designed to capture investor leads before the project even breaks ground."
-          }
-        }
-      ]
     }
   ];
 
@@ -197,13 +149,6 @@ export default function RealEstateWebsiteDevelopment() {
             <p>
               Furthermore, we implement strict `RealEstateListing` and `RealEstateAgent` Schema Markup. This structured data allows Google to display rich snippets of your properties directly in the search results—including price, number of bedrooms, and high-quality thumbnail images—drastically increasing your click-through rate over competitors with standard listings.
             </p>
-          </div>
-        </section>
-
-        <section className="mb-16">
-          <div className="bg-surface/50 border-l-4 border-accent rounded-r-[12px] p-8 italic text-text-body text-lg">
-            &quot;We were losing high-net-worth clients because our old website took too long to load our luxury property galleries on mobile devices. Warsi WebWorks rebuilt our entire portal using Next.js. Not only did our load times drop to under a second, but their automated SEO structure helped us rank #1 for &apos;luxury villas&apos; in our target city. The ROI was immediate.&quot;
-            <span className="block mt-6 font-semibold text-text-primary not-italic">— Founder, Premium Real Estate Brokerage</span>
           </div>
         </section>
 

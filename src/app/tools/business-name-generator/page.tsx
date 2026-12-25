@@ -16,11 +16,20 @@ export const metadata: Metadata = {
     description: 'Generate brandable, unique business names instantly. Enter a seed keyword and your industry to get over 50 available naming ideas.',
     url: 'https://warsiwebworks.com/tools/business-name-generator',
     type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Free Business Name Generator | Warsi WebWorks',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Free Business Name Generator | Startup Name Ideas',
     description: 'Generate brandable, unique business names instantly. Enter a seed keyword and your industry to get over 50 available naming ideas.',
+    images: ['/og-image.png'],
   },
 };
 

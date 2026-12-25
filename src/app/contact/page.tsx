@@ -2,23 +2,24 @@ import type { Metadata } from "next";
 import { MapPin, Phone, Mail, ShieldCheck } from "lucide-react";
 import SimpleContactForm from "@/components/forms/SimpleContactForm";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Contact Warsi WebWorks | Schedule a Technical Consultation",
   description: "Contact Warsi WebWorks to discuss enterprise web development, headless commerce architecture, or technical SEO. Schedule a consultation with our engineering team.",
   alternates: {
-    canonical: "https://warsiwebworks.com/contact",
+    canonical: `${SITE.url}/contact`,
   },
   openGraph: {
     title: "Contact Warsi WebWorks | Schedule a Technical Consultation",
     description: "Contact Warsi WebWorks to discuss enterprise web development, headless commerce architecture, or technical SEO. Schedule a consultation with our engineering team.",
-    url: "https://warsiwebworks.com/contact",
-    siteName: "Warsi WebWorks",
+    url: `${SITE.url}/contact`,
+    siteName: SITE.name,
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "https://warsiwebworks.com/og-image.png",
+        url: `${SITE.url}/og-image.png`,
         width: 1200,
         height: 630,
         alt: "Contact Warsi WebWorks - Schedule a Technical Consultation",
@@ -29,81 +30,22 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Contact Warsi WebWorks | Schedule a Technical Consultation",
     description: "Contact Warsi WebWorks to discuss enterprise web development, headless commerce architecture, or technical SEO. Schedule a consultation with our engineering team.",
-    images: ["https://warsiwebworks.com/og-image.png"],
+    images: [`${SITE.url}/og-image.png`],
   },
 };
 
 export default function ContactPage() {
-  const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "ContactPage",
-      "name": "Contact Warsi WebWorks | Schedule a Technical Consultation",
-      "description": "Contact our engineering team to discuss enterprise web development, headless commerce architecture, or technical SEO.",
-      "url": "https://warsiwebworks.com/contact"
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Warsi WebWorks",
-      "image": "https://warsiwebworks.com/og-image.png",
-      "@id": "https://warsiwebworks.com",
-      "url": "https://warsiwebworks.com",
-      "telephone": "+917078719621",
-      "email": "hello@warsiwebworks.com",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Moradabad",
-        "addressLocality": "Moradabad",
-        "addressRegion": "Uttar Pradesh",
-        "postalCode": "244001",
-        "addressCountry": "IN"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "28.8378",
-        "longitude": "78.7826"
-      },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-          "opens": "09:00",
-          "closes": "18:00"
-        }
-      ]
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What happens after I submit the contact form?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Within 24 hours, our Principal Engineer will review your requirements and reach out to schedule a 30-minute technical discovery call. We do not use aggressive sales representatives; you will speak directly with an expert who can architect your solution."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you sign Non-Disclosure Agreements (NDAs)?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. We regularly work with pre-seed startups, proprietary SaaS platforms, and enterprise manufacturers. We are happy to sign a mutual NDA before discussing any sensitive technical or business details."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you offer white-label services for other agencies?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, we act as the silent technical backbone for several high-end design and marketing agencies globally, executing complex React, Next.js, and API integrations under strict white-label agreements."
-          }
-        }
-      ]
-    }
-  ];
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "@id": `${SITE.url}/contact#webpage`,
+    "name": "Contact Warsi WebWorks | Schedule a Technical Consultation",
+    "description": "Contact our engineering team to discuss enterprise web development, headless commerce architecture, or technical SEO.",
+    "url": `${SITE.url}/contact`,
+    "isPartOf": { "@id": SITE.websiteId },
+    "mainEntity": { "@id": SITE.orgId },
+    "breadcrumb": { "@id": `${SITE.url}/contact#breadcrumb` },
+  };
 
   return (
     <main className="pt-32 pb-20 bg-base min-h-screen">
@@ -140,11 +82,10 @@ export default function ContactPage() {
                   <MapPin className="w-5 h-5 text-accent" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-text-primary mb-1">Corporate Headquarters</h3>
+                  <h3 className="text-lg font-bold text-text-primary mb-1">Location</h3>
                   <p className="text-text-body leading-relaxed">
-                    Moradabad, Uttar Pradesh<br />
-                    India 244001<br />
-                    <em>(Serving clients globally via secure virtual infrastructure)</em>
+                    {SITE.address.display}<br />
+                    <em>{SITE.address.note}</em>
                   </p>
                 </div>
               </div>
@@ -155,10 +96,10 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-text-primary mb-1">Direct Engineering Line</h3>
-                  <a href="tel:+917078719621" className="text-text-body hover:text-accent transition-colors block mb-1">
-                    +91 7078719621
+                  <a href={SITE.phoneHref} className="text-text-body hover:text-accent transition-colors block mb-1">
+                    {SITE.phoneDisplay}
                   </a>
-                  <p className="text-sm text-text-muted italic">Available Mon-Sat, 09:00 - 18:00 IST</p>
+                  <p className="text-sm text-text-muted italic">{SITE.hours.display}</p>
                 </div>
               </div>
 
@@ -168,8 +109,8 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-text-primary mb-1">Project Inquiries & RFPs</h3>
-                  <a href="mailto:hello@warsiwebworks.com" className="text-text-body hover:text-accent transition-colors">
-                    hello@warsiwebworks.com
+                  <a href={`mailto:${SITE.email}`} className="text-text-body hover:text-accent transition-colors">
+                    {SITE.email}
                   </a>
                 </div>
               </div>

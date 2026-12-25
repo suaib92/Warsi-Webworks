@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Calculator, FileText, Lightbulb, Mail, PenTool, QrCode, Sparkles } from "lucide-react";
-import { baseServices, cities } from "@/data/services";
+import { baseServices } from "@/data/services";
 import { blogPosts } from "@/data/blog";
 
 export type PageCategory = "home" | "service" | "blog" | "tool" | "industry";
@@ -79,55 +79,103 @@ const excludesCurrentSlug = (url: string, currentSlug?: string) => {
   return !url.includes(currentSlug);
 };
 
+const hashSeed = (seed: string) => {
+  let hash = 0;
+  for (let i = 0; i < seed.length; i++) {
+    hash = (hash * 31 + seed.charCodeAt(i)) | 0;
+  }
+  return Math.abs(hash);
+};
+
+const rotateSlice = <T,>(items: T[], startIndex: number, count: number): T[] => {
+  if (items.length === 0 || count <= 0) return [];
+  const limit = Math.min(count, items.length);
+  const start = ((startIndex % items.length) + items.length) % items.length;
+  const result: T[] = [];
+  for (let i = 0; i < limit; i++) {
+    result.push(items[(start + i) % items.length]);
+  }
+  return result;
+};
+
+const selectRelatedBlogs = (category: PageCategory, currentSlug?: string, count: number = 3) => {
+  const currentIndex = category === "blog" && currentSlug
+    ? blogPosts.findIndex((p) => p.slug === currentSlug)
+    : -1;
+
+  let pickedPosts: typeof blogPosts;
+  if (currentIndex !== -1) {
+    // Rotate within the same category ring so every post receives >= 3 distinct inlinks.
+    const currentPost = blogPosts[currentIndex];
+    const sameCategory = blogPosts.filter((p) => p.category === currentPost.category);
+    const posInCategory = sameCategory.findIndex((p) => p.slug === currentPost.slug);
+    const rotatedSame = rotateSlice(sameCategory, posInCategory + 1, Math.min(count, sameCategory.length - 1));
+
+    if (rotatedSame.length < count) {
+      const pickedSlugs = new Set([currentPost.slug, ...rotatedSame.map((p) => p.slug)]);
+      const remaining = blogPosts.filter((p) => !pickedSlugs.has(p.slug));
+      pickedPosts = [...rotatedSame, ...rotateSlice(remaining, currentIndex, count - rotatedSame.length)];
+    } else {
+      pickedPosts = rotatedSame;
+    }
+  } else {
+    const eligible = currentSlug
+      ? blogPosts.filter((p) => !`/blog/${p.slug}`.includes(currentSlug))
+      : blogPosts;
+    pickedPosts = rotateSlice(eligible, hashSeed(`${category}:${currentSlug || "home"}`), count);
+  }
+
+  return pickedPosts.map((p) => ({
+    title: p.title,
+    url: `/blog/${p.slug}`,
+    anchor: `Read: ${p.title}`,
+  }));
+};
+
 export default function InternalLinks({ category, currentSlug }: InternalLinksProps) {
   // Logic to gather links based on category
   const links: { title: string; url: string; anchor: string }[] = [];
 
-  // Always link to Home and Contact
+  // Always link to Home, Contact, About, and Areas We Serve
   if (category !== "home") links.push({ title: "Home", url: "/", anchor: "Warsi WebWorks Homepage" });
   links.push({ title: "Contact Us", url: "/#contact", anchor: "Contact Warsi WebWorks" });
   if (category !== "home") links.push({ title: "About Us", url: "/about", anchor: "About Our Agency" });
+  if (category === "service" || category === "home") {
+    links.push({ title: "Areas We Serve", url: "/locations", anchor: "Areas We Serve (UP & Uttarakhand)" });
+  }
 
-  // Gather Services
-  const isCitySlug = cities.includes(currentSlug || "");
-  const targetCity = isCitySlug ? currentSlug : "moradabad";
+  // Always link directly to canonical Moradabad service pages (other city variants redirect).
+  const seed = hashSeed(`${category}:${currentSlug || "home"}`);
 
   const servicesList = Object.entries(baseServices).map(([slug, s]) => ({
     title: s.title,
-    url: `/services/${slug}-${targetCity}`,
-    anchor: `${s.title} in ${targetCity!.charAt(0).toUpperCase() + targetCity!.slice(1)}`
+    url: `/services/${slug}-moradabad`,
+    anchor: `${s.title} in Moradabad`
   }));
 
-  // Gather Blogs
-  const blogsList = blogPosts.map(p => ({
-    title: p.title,
-    url: `/blog/${p.slug}`,
-    anchor: `Read: ${p.title}`
-  }));
-
-  // Filter out current slug from lists to avoid self-linking
+  // Filter out current slug from services to avoid self-linking
   const filteredServices = servicesList.filter(s => excludesCurrentSlug(s.url, currentSlug));
-  const filteredBlogs = blogsList.filter(b => excludesCurrentSlug(b.url, currentSlug));
+  const relatedBlogs = selectRelatedBlogs(category, currentSlug, 3);
 
   if (category === "home") {
     links.push(...TOOL_LINKS.slice(0, 2));
     links.push(...filteredServices.slice(0, 4));
-    links.push(...filteredBlogs.slice(0, 3));
+    links.push(...relatedBlogs);
   } else if (category === "service") {
-    links.push(...filteredServices.slice(0, 2)); // 2 related services
-    links.push(...filteredBlogs.slice(0, 3)); // 3 related blogs
+    links.push(...rotateSlice(filteredServices, seed, 2)); // 2 related services
+    links.push(...relatedBlogs); // 3 related blogs
     links.push(...TOOL_LINKS.slice(0, 2));
   } else if (category === "blog") {
-    links.push(...filteredBlogs.slice(0, 3)); // 3 related blogs
-    links.push(...filteredServices.slice(0, 2)); // 2 services
+    links.push(...relatedBlogs); // 3 related blogs
+    links.push(...rotateSlice(filteredServices, seed, 2)); // 2 services
     links.push(...TOOL_LINKS.slice(0, 2));
   } else if (category === "tool") {
     links.push(...TOOL_LINKS.filter(t => excludesCurrentSlug(t.url, currentSlug)).slice(0, 3));
-    links.push(...filteredServices.slice(0, 2));
-    links.push(...filteredBlogs.slice(0, 2));
+    links.push(...rotateSlice(filteredServices, seed, 2));
+    links.push(...selectRelatedBlogs(category, currentSlug, 2));
   } else if (category === "industry") {
-    links.push(...filteredServices.slice(0, 3));
-    links.push(...filteredBlogs.slice(0, 3));
+    links.push(...rotateSlice(filteredServices, seed, 3));
+    links.push(...relatedBlogs);
   }
 
   // Ensure we don't render an empty section

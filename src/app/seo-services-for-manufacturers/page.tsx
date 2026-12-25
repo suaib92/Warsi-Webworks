@@ -2,6 +2,7 @@
 import Link from "next/link";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import InternalLinks from "@/components/seo/InternalLinks";
+import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "SEO Services for Manufacturers | Industrial B2B Search Marketing",
@@ -15,11 +16,20 @@ export const metadata: Metadata = {
     url: "https://warsiwebworks.com/seo-services-for-manufacturers",
     siteName: "Warsi WebWorks",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "SEO Services for Manufacturers | Warsi WebWorks",
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: "SEO Services for Manufacturers | Industrial B2B Search Marketing",
     description: "Enterprise-grade B2B SEO services for manufacturers and industrial distributors. We scale your organic lead generation through programmatic technical SEO.",
+    images: ["/og-image.png"],
   },
 };
 
@@ -27,79 +37,13 @@ export default function SEOServicesForManufacturers() {
   const jsonLd = [
     {
       "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://warsiwebworks.com"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "SEO Services for Manufacturers",
-          "item": "https://warsiwebworks.com/seo-services-for-manufacturers"
-        }
-      ]
-    },
-    {
-      "@context": "https://schema.org",
       "@type": "Service",
       "name": "Industrial Programmatic SEO Architecture",
       "serviceType": "B2B Search Engine Optimization",
       "provider": {
-        "@type": "ProfessionalService",
-        "name": "Warsi WebWorks",
-        "url": "https://warsiwebworks.com"
+        "@id": SITE.orgId
       },
       "description": "Enterprise-grade B2B Search Engine Optimization (SEO) services exclusively engineered for the manufacturing sector. We utilize deeply technical SEO, programmatic catalog scaling, and international Hreflang strategies to drive highly qualified procurement traffic."
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How is B2B SEO for manufacturers fundamentally different from standard retail SEO?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Standard retail SEO chases high traffic volumes for broad consumer keywords. B2B manufacturing SEO targets highly specific, deeply technical 'long-tail' keywords (e.g., '316L stainless steel blind flange manufacturer India'). We focus on generating low-volume but extremely high-value Request for Quotes (RFQs) from Chief Engineers and Procurement Officers, where a single lead can result in a multi-million dollar container order."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is Programmatic SEO and how does it apply to our product catalog?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Programmatic SEO is a software engineering approach to search marketing. Instead of manually writing content for a 10,000-SKU catalog, we engineer your Next.js database architecture to automatically generate and interlink thousands of perfectly optimized landing pages for every single SKU, material variation, and technical specification, capturing massive long-tail search intent instantly."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do you establish trust (EEAT) with Google for highly technical engineering topics?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Google uses the EEAT framework (Experience, Expertise, Authoritativeness, Trustworthiness). We establish this by structuring dedicated 'Capabilities' pages detailing your exact factory machinery, publishing your ISO/Sedex compliance certificates using Organization Schema Markup, and writing technically accurate engineering content that proves your authority to both Google's algorithms and human buyers."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can you help us rank in specific international export markets?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. A core component of our enterprise service is International SEO. We implement complex hreflang tag architectures, utilize global Edge Networks (CDNs) so your site loads instantly worldwide, and acquire region-specific authoritative backlinks. We also adapt your technical content to match local terminologies (e.g., metric vs. imperial, ANSI vs. DIN) to ensure you rank at the top of Google in your specific target export markets like the US or Germany."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How long does it take to see tangible ROI from manufacturing SEO?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Enterprise SEO is a long-term engineering investment, not a quick advertising hack. While technical fixes (like improving Core Web Vitals and injecting Schema) can yield slight ranking bumps within 30 days, significant organic B2B lead generation typically requires 4 to 6 months of sustained content scaling and programmatic execution. However, the leads generated are often massive, multi-year recurring contracts, meaning a single SEO-driven RFQ can pay for the entire campaign tenfold."
-          }
-        }
-      ]
     }
   ];
 
@@ -179,16 +123,6 @@ export default function SEOServicesForManufacturers() {
                 <p className="text-text-muted text-sm leading-relaxed">{feature.desc}</p>
               </div>
             ))}
-          </div>
-        </section>
-
-        {/* Testimonial */}
-        <section className="mb-24">
-          <div className="bg-surface/50 border-l-4 border-accent rounded-r-2xl p-8 md:p-12 shadow-lg">
-            <p className="italic text-text-body text-xl leading-relaxed">
-              &quot;We were spending upwards of $15,000 a month on Google Ads bidding against global competitors, but our organic traffic was virtually zero. Warsi WebWorks came in and completely restructured our site, implementing a programmatic SEO strategy across our 3,000 SKUs. Within eight months, our organic traffic surpassed our paid traffic, and the quality of the RFQs was significantly higher because we were ranking for exact technical specifications, not broad terms. We&apos;ve since paused our Ads entirely and rely 100% on the organic pipeline they built.&quot;
-            </p>
-            <span className="block mt-6 font-bold text-text-primary text-lg">— Marketing Director, Heavy Machinery Components</span>
           </div>
         </section>
 

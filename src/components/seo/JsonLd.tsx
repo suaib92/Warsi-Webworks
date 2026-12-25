@@ -1,79 +1,65 @@
-import Script from 'next/script';
+import { SITE } from "@/data/site";
 
 export default function JsonLd() {
-  const organizationSchema = {
+  const schemaGraph = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Warsi WebWorks",
-    "url": "https://warsiwebworks.com",
-    "logo": "https://warsiwebworks.com/icon.png",
-    "sameAs": [
-      "https://www.linkedin.com/in/mohd-suaib-warsi/",
-      "https://github.com/suaib92",
-      "https://linkedin.com/company/warsiwebworks"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": SITE.orgId,
+        "name": SITE.name,
+        "url": `${SITE.url}/`,
+        "logo": {
+          "@type": "ImageObject",
+          "url": `${SITE.url}/icon.png`,
+          "width": 192,
+          "height": 192,
+        },
+        "telephone": SITE.phoneE164,
+        "email": SITE.email,
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": SITE.address.city,
+          "addressRegion": SITE.address.state,
+          "postalCode": SITE.address.postalCode,
+          "addressCountry": SITE.address.country,
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [...SITE.hours.days],
+          "opens": SITE.hours.opens,
+          "closes": SITE.hours.closes,
+        },
+        "founder": {
+          "@type": "Person",
+          "@id": SITE.founderId,
+          "name": SITE.founderName,
+          "jobTitle": SITE.founderTitle,
+          "sameAs": [SITE.socials.linkedin, SITE.socials.github],
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Moradabad" },
+          { "@type": "State", "name": "Uttar Pradesh" },
+          { "@type": "State", "name": "Uttarakhand" },
+          { "@type": "Country", "name": "India" },
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": SITE.websiteId,
+        "name": SITE.name,
+        "url": `${SITE.url}/`,
+        "publisher": {
+          "@id": SITE.orgId,
+        },
+      },
     ],
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": "+917078719621",
-      "contactType": "customer service",
-      "areaServed": ["IN", "US", "GB", "AE", "AU", "CA"],
-      "availableLanguage": ["en", "hi"]
-    }
-  };
-
-  const websiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Warsi WebWorks",
-    "url": "https://warsiwebworks.com"
-  };
-
-  const localBusinessSchema = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Warsi WebWorks",
-    "image": "https://warsiwebworks.com/og-image.png",
-    "@id": "https://warsiwebworks.com",
-    "url": "https://warsiwebworks.com",
-    "telephone": "+917078719621",
-    "priceRange": "$$",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Moradabad",
-      "addressRegion": "Uttar Pradesh",
-      "postalCode": "244001",
-      "addressCountry": "IN"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 28.8386,
-      "longitude": 78.7733
-    },
-    "areaServed": [
-      "Moradabad", "Rampur", "Sambhal", "Amroha", "Bareilly", "Bijnor", "Haldwani", "Rudrapur", "Kashipur"
-    ]
   };
 
   return (
-    <>
-      <Script
-        id="schema-organization"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        strategy="afterInteractive"
-      />
-      <Script
-        id="schema-website"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-        strategy="afterInteractive"
-      />
-      <Script
-        id="schema-localbusiness"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-        strategy="afterInteractive"
-      />
-    </>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
+    />
   );
 }

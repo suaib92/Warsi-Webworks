@@ -16,11 +16,20 @@ export const metadata: Metadata = {
     description: 'Design beautiful, cross-browser compatible CSS background gradients visually. Copy the precise CSS code or Tailwind classes for your next web project.',
     url: 'https://warsiwebworks.com/tools/css-gradient-generator',
     type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Free CSS Gradient Generator | Warsi WebWorks',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Free CSS Gradient Generator | Linear & Radial Backgrounds',
     description: 'Design beautiful, cross-browser compatible CSS background gradients visually. Copy the precise CSS code or Tailwind classes for your next web project.',
+    images: ['/og-image.png'],
   },
 };
 
@@ -39,27 +48,6 @@ export default function CssGradientGeneratorPage() {
           "priceCurrency": "USD"
         },
         "description": "A visual design tool to generate linear and radial CSS gradient backgrounds."
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Are CSS gradients supported on all browsers?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, the standard linear-gradient() and radial-gradient() syntax is fully supported across all modern browsers including Chrome, Firefox, Safari, and Edge."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I add a gradient to Tailwind CSS?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "You can copy the generated color hex codes and add them to your tailwind.config.ts, or apply the raw CSS directly via arbitrary values like bg-[linear-gradient(135deg,#8b5cf6_0%,#ec4899_100%)]."
-            }
-          }
-        ]
       }
     ]
   };

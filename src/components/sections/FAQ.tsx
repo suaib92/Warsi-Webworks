@@ -56,7 +56,7 @@ export default function FAQ() {
           </h2>
         </div>
 
-        <Accordion className="space-y-4">
+        <Accordion hiddenUntilFound className="space-y-4">
           {faqs.map((faq, i) => (
             <div
               key={i}

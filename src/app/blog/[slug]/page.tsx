@@ -6,12 +6,44 @@ import { blogPosts, getPostBySlug, getRelatedPosts } from "@/data/blog";
 import { applyInternalLinks } from "@/utils/internalLinker";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import InternalLinks from "@/components/seo/InternalLinks";
+import { SITE } from "@/data/site";
 
 export async function generateStaticParams() {
   return blogPosts.map((post) => ({
     slug: post.slug,
   }));
 }
+
+const SEO_OVERRIDES: Record<string, { title: string; description: string }> = {
+  "website-development-cost-india-2026": {
+    title: "Website Development Cost in India (2026) | Warsi WebWorks",
+    description: "2026 price ranges in India for template, custom business, ecommerce and web app projects, plus domain, hosting and maintenance costs.",
+  },
+  "website-development-cost-moradabad-2026": {
+    title: "Website Cost in Moradabad (2026 Guide) | Warsi WebWorks",
+    description: "What a custom website costs in Moradabad in 2026: three pricing tiers, what drives the price and the yearly running costs.",
+  },
+  "website-cost-in-india-2026": {
+    title: "What Affects Website Cost in India? | Warsi WebWorks",
+    description: "The main factors behind website pricing: custom pages, database or admin panel, user accounts and ecommerce payments.",
+  },
+  "web-development-pricing-guide-2026": {
+    title: "How to Vet a Web Development Quote | Warsi WebWorks",
+    description: "Three questions to ask a developer before signing, and how to spot a resold template presented as custom development.",
+  },
+  "best-website-development-company-moradabad": {
+    title: "How to Choose a Web Developer in Moradabad | Warsi WebWorks",
+    description: "Seven technical checks to compare web development companies and freelancers in Moradabad before you hire one.",
+  },
+  "local-seo-guide-moradabad": {
+    title: "Local SEO Guide for Moradabad Businesses | Warsi WebWorks",
+    description: "Local SEO steps for clinics, real estate firms and manufacturers in Moradabad: Google Business Profile, reviews and schema.",
+  },
+  "seo-checklist-for-new-websites": {
+    title: "Technical SEO Checklist for New Websites | Warsi WebWorks",
+    description: "Check crawling, indexing, performance and structured data before launching a new website, with this technical SEO checklist.",
+  },
+};
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -21,15 +53,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return { title: "Post Not Found" };
   }
 
+  const override = SEO_OVERRIDES[slug];
+  const title = override?.title ?? `${post.title} | Warsi WebWorks`;
+  const description = override?.description ?? post.excerpt;
+
   return {
-    title: `${post.title} | Warsi WebWorks`,
-    description: post.excerpt,
+    title,
+    description,
     alternates: {
       canonical: `https://warsiwebworks.com/blog/${slug}`
     },
     openGraph: {
-      title: `${post.title} | Warsi WebWorks`,
-      description: post.excerpt,
+      title,
+      description,
       url: `https://warsiwebworks.com/blog/${slug}`,
       siteName: 'Warsi WebWorks',
       locale: 'en_US',
@@ -41,14 +77,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
           url: 'https://warsiwebworks.com/og-image.png',
           width: 1200,
           height: 630,
-          alt: post.title,
+          alt: title,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${post.title} | Warsi WebWorks`,
-      description: post.excerpt,
+      title,
+      description,
       images: ['https://warsiwebworks.com/og-image.png'],
     },
   };
@@ -72,20 +108,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     "image": "https://warsiwebworks.com/og-image.png",
     "datePublished": new Date(post.date).toISOString(),
     "dateModified": new Date(post.date).toISOString(),
-    "author": {
-      "@type": "Person",
-      "name": post.author.name,
-      "url": "https://www.linkedin.com/in/mohd-suaib-warsi/",
-      "jobTitle": post.author.role
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Warsi WebWorks",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://warsiwebworks.com/icon.png"
-      }
-    },
+    "author": { "@id": "https://warsiwebworks.com/about#founder" },
+    "publisher": { "@id": "https://warsiwebworks.com/#organization" },
     "url": `https://warsiwebworks.com/blog/${slug}`
   };
 
@@ -191,13 +215,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <div className="mt-16 pt-12 border-t border-border-subtle/50">
               <div className="bg-card border border-border-subtle p-8 rounded-[16px] flex flex-col md:flex-row gap-8 items-start md:items-center">
                 <div className="w-24 h-24 shrink-0 rounded-full bg-accent flex items-center justify-center text-white font-bold text-4xl shadow-lg shadow-accent/20 border-4 border-card overflow-hidden relative">
-                  <Image src="/images/suaib.jpeg" alt={post.author.name} fill className="object-cover object-top" />
+                  <Image src="/images/suaib.webp" alt={post.author.name} fill sizes="88px" className="object-cover object-top" />
                 </div>
                 <div>
                   <h3 className="text-2xl font-bold text-text-primary mb-2">About {post.author.name}</h3>
                   <p className="text-accent font-semibold text-sm tracking-wider uppercase mb-4">{post.author.role}</p>
                   <p className="text-text-body leading-relaxed mb-4">
-                    With over 2 years of experience engineering high-performance web applications, {post.author.name} specializes in advanced Next.js architectures, Headless Commerce, and Technical SEO. He has architected scalable digital solutions for D2C brands, B2B manufacturers, and healthcare enterprises globally.
+                    With {SITE.experienceYears} years of experience engineering web applications, {post.author.name} specializes in Next.js architectures, headless commerce, and technical SEO for businesses in India and worldwide.
                   </p>
                 <p className="mt-3 text-text-body">
                   <a href="https://www.linkedin.com/in/mohd-suaib-warsi/" target="_blank" rel="noopener noreferrer" className="text-accent font-bold hover:text-accent-light transition-colors inline-flex items-center">

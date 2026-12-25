@@ -1,176 +1,97 @@
 import type { MetadataRoute } from 'next';
 import { blogPosts } from '@/data/blog';
+import { moradabadServiceSlugs } from '@/data/services';
+import { SITE } from '@/data/site';
+
+// Stable ISO dates reflecting actual content commits; update only when content changes.
+const SITE_LAST_MODIFIED = '2026-07-06';
+const CONTENT_UPDATED_DATE = '2026-12-25';
+
+const TOOLS = [
+  "website-cost-calculator",
+  "salary-calculator",
+  "qr-code-generator",
+  "invoice-generator",
+  "business-name-generator",
+  "json-formatter",
+  "word-counter",
+  "css-gradient-generator",
+  "resume-builder",
+  "cover-letter-generator",
+];
+
+const INDUSTRY_ROUTES = [
+  "website-development-for-manufacturers",
+  "website-development-for-doctors",
+  "website-development-for-schools",
+  "website-development-for-brass-industry",
+  "website-development-for-real-estate",
+  "website-development-for-startups",
+  "ecommerce-for-manufacturers",
+  "seo-services-for-manufacturers",
+];
+
+const PORTFOLIO_SLUGS = ["aura-commerce", "fintech-core", "nexus-health"];
+
+function toIsoDate(dateStr: string): string {
+  const parsed = new Date(`${dateStr} UTC`);
+  return Number.isNaN(parsed.getTime())
+    ? SITE_LAST_MODIFIED
+    : parsed.toISOString().slice(0, 10);
+}
+
+function latestDate(dates: string[]): string {
+  return dates.reduce((latest, current) => (current > latest ? current : latest), dates[0] ?? SITE_LAST_MODIFIED);
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = 'https://warsiwebworks.com'
-  const cities = [
-    "rampur", "sambhal", "amroha", "bijnor", "kashipur", 
-    "rudrapur", "bareilly", "haldwani", "gajraula", "chandausi", 
-    "bilari", "thakurdwara", "joya", "hasanpur"
-  ];
+  const base = SITE.url;
 
-  const baseServices = [
-    "website-development", 
-    "ecommerce-development", 
-    "react-development", 
-    "nextjs-development", 
-    "mobile-app-development", 
-    "seo-services",
-    "shopify-development",
-    "wordpress-development"
-  ];
+  const postsWithDates = blogPosts.map((post) => ({
+    slug: post.slug,
+    category: post.category.toLowerCase(),
+    lastModified: toIsoDate(post.date),
+  }));
 
-  const allCities = [
-    "moradabad", ...cities
-  ];
-
-  const locationUrls: MetadataRoute.Sitemap = [
-    {
-      url: `${base}/locations/moradabad`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    },
-    ...cities.map(city => ({
-      url: `${base}/locations/${city}`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    })),
-  ];
-
-  // Include ALL service+city combinations to ensure every legitimate
-  // programmatic page is discoverable by Google. Higher-priority cities
-  // and services get the standard 0.7; the rest get a slightly lower 0.6
-  // to maintain crawl-budget signal hierarchy.
-  const highPriorityCities = ["moradabad", "bareilly", "rampur", "sambhal", "amroha"];
-  const highPriorityServices = ["website-development", "ecommerce-development", "seo-services", "react-development", "nextjs-development"];
-  
-  const serviceUrls: MetadataRoute.Sitemap = [];
-  baseServices.forEach(service => {
-    allCities.forEach(city => {
-      const isHighPriority = highPriorityCities.includes(city) && highPriorityServices.includes(service);
-      serviceUrls.push({
-        url: `${base}/services/${service}-${city}`,
-        lastModified: new Date(),
-        changeFrequency: 'monthly' as const,
-        priority: isHighPriority ? 0.7 : 0.6,
-      });
-    });
-  });
+  const categories = Array.from(new Set(postsWithDates.map((post) => post.category)));
+  const latestBlogDate = latestDate(postsWithDates.map((post) => post.lastModified));
 
   return [
-    {
-      url: base,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-    {
-      url: `${base}/about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${base}/services`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${base}/tools`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    ...[
-      "website-cost-calculator",
-      "salary-calculator",
-      "qr-code-generator",
-      "invoice-generator",
-      "business-name-generator",
-      "json-formatter",
-      "word-counter",
-      "css-gradient-generator",
-      "resume-builder",
-      "cover-letter-generator"
-    ].map(tool => ({
+    { url: base, lastModified: CONTENT_UPDATED_DATE },
+    { url: `${base}/about`, lastModified: CONTENT_UPDATED_DATE },
+    { url: `${base}/contact`, lastModified: CONTENT_UPDATED_DATE },
+    { url: `${base}/services`, lastModified: SITE_LAST_MODIFIED },
+    { url: `${base}/locations`, lastModified: CONTENT_UPDATED_DATE },
+    { url: `${base}/tools`, lastModified: SITE_LAST_MODIFIED },
+    ...TOOLS.map((tool) => ({
       url: `${base}/tools/${tool}`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
+      lastModified: tool === "website-cost-calculator" ? CONTENT_UPDATED_DATE : SITE_LAST_MODIFIED,
     })),
-    ...serviceUrls,
-    {
-      url: `${base}/portfolio`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${base}/portfolio/aura-commerce`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${base}/portfolio/fintech-core`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${base}/portfolio/nexus-health`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    ...locationUrls,
-    ...[
-      "website-development-for-manufacturers",
-      "website-development-for-doctors",
-      "website-development-for-schools",
-      "website-development-for-brass-industry",
-      "website-development-for-real-estate",
-      "website-development-for-startups",
-      "ecommerce-for-manufacturers",
-      "seo-services-for-manufacturers"
-    ].map(route => ({
+    ...moradabadServiceSlugs.map((slug) => ({
+      url: `${base}/services/${slug}`,
+      lastModified: CONTENT_UPDATED_DATE,
+    })),
+    { url: `${base}/portfolio`, lastModified: CONTENT_UPDATED_DATE },
+    ...PORTFOLIO_SLUGS.map((slug) => ({
+      url: `${base}/portfolio/${slug}`,
+      lastModified: CONTENT_UPDATED_DATE,
+    })),
+    ...INDUSTRY_ROUTES.map((route) => ({
       url: `${base}/${route}`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
+      lastModified: CONTENT_UPDATED_DATE,
     })),
-    {
-      url: `${base}/blog`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    ...Array.from(new Set(blogPosts.map(post => post.category.toLowerCase()))).map(category => ({
+    { url: `${base}/blog`, lastModified: latestBlogDate },
+    ...categories.map((category) => ({
       url: `${base}/blog/category/${category}`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
+      lastModified: latestDate(
+        postsWithDates.filter((post) => post.category === category).map((post) => post.lastModified)
+      ),
     })),
-    ...blogPosts.map(post => ({
+    ...postsWithDates.map((post) => ({
       url: `${base}/blog/${post.slug}`,
-      lastModified: new Date(post.date),
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
+      lastModified: post.lastModified,
     })),
-    {
-      url: `${base}/privacy-policy`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${base}/terms`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-  ]
+    { url: `${base}/privacy-policy`, lastModified: CONTENT_UPDATED_DATE },
+    { url: `${base}/terms`, lastModified: SITE_LAST_MODIFIED },
+  ];
 }

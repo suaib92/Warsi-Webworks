@@ -2,24 +2,34 @@
 import Link from "next/link";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import InternalLinks from "@/components/seo/InternalLinks";
+import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Website Development for Manufacturers | B2B Wholesale Portals",
-  description: "Enterprise website development for manufacturers and factories. We build B2B eCommerce portals, product catalogs, and scalable digital architectures.",
+  title: "Manufacturer Website Development | Warsi WebWorks",
+  description: "Websites for manufacturers: product catalogs, B2B portals and SEO, built with Next.js by Warsi WebWorks in Moradabad.",
   alternates: {
     canonical: "https://warsiwebworks.com/website-development-for-manufacturers"
   },
   openGraph: {
-    title: "Website Development for Manufacturers | Warsi WebWorks",
-    description: "Digitize your manufacturing business with custom B2B portals, global SEO strategies, and high-performance product catalogs engineered in Next.js.",
+    title: "Manufacturer Website Development | Warsi WebWorks",
+    description: "Websites for manufacturers: product catalogs, B2B portals and SEO, built with Next.js by Warsi WebWorks in Moradabad.",
     url: "https://warsiwebworks.com/website-development-for-manufacturers",
     siteName: "Warsi WebWorks",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Manufacturer Website Development | Warsi WebWorks",
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Website Development for Manufacturers | B2B Wholesale Portals",
-    description: "Enterprise website development for manufacturers and factories. We build B2B eCommerce portals, product catalogs, and scalable digital architectures.",
+    title: "Manufacturer Website Development | Warsi WebWorks",
+    description: "Websites for manufacturers: product catalogs, B2B portals and SEO, built with Next.js by Warsi WebWorks in Moradabad.",
+    images: ["/og-image.png"],
   },
 };
 
@@ -27,71 +37,13 @@ export default function ManufacturersWebsiteDevelopment() {
   const jsonLd = [
     {
       "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://warsiwebworks.com"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Website Development for Manufacturers",
-          "item": "https://warsiwebworks.com/website-development-for-manufacturers"
-        }
-      ]
-    },
-    {
-      "@context": "https://schema.org",
       "@type": "Service",
       "name": "Website Development for Manufacturers",
       "serviceType": "B2B Web Development",
       "provider": {
-        "@type": "ProfessionalService",
-        "name": "Warsi WebWorks",
-        "url": "https://warsiwebworks.com"
+        "@id": SITE.orgId
       },
       "description": "Custom B2B website development for the manufacturing sector. Specializing in expansive product catalogs, international lead generation, and wholesale eCommerce integration."
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How does a website help a manufacturing business?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A manufacturing website acts as a 24/7 global sales representative. It showcases your production capabilities, houses extensive digital product catalogs, establishes trust with international buyers, and generates qualified B2B leads through targeted search engine visibility."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can you integrate our website with our ERP system?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, we build scalable architectures using Next.js and custom APIs that can seamlessly integrate with your existing Enterprise Resource Planning (ERP) and inventory management systems to display real-time stock levels and pricing to verified buyers."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you offer B2B eCommerce solutions for factories?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Absolutely. We engineer secure B2B wholesale portals featuring custom pricing tiers, bulk ordering interfaces, RFQ (Request for Quote) systems, and multi-currency support designed specifically for large-scale manufacturing operations."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do you handle catalogs with thousands of products?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "We use Headless CMS architectures and advanced database indexing (like Algolia or Elasticsearch) integrated into Next.js. This ensures that even if you have 50,000 SKUs, a user can search, filter by highly specific technical attributes, and view product pages instantly, without the agonizing loading times typical of older platforms."
-          }
-        }
-      ]
     }
   ];
 
@@ -194,13 +146,6 @@ export default function ManufacturersWebsiteDevelopment() {
             <p>
               When an engineer searches for a highly specific term like &quot;custom forged aluminum bracket manufacturer,&quot; our architecture ensures your exact product page appears. We implement comprehensive Product and Organization Schema Markup, making your technical data instantly readable by Google&apos;s algorithms. This long-tail strategy captures highly qualified traffic—buyers who know exactly what they want and are ready to issue a purchase order.
             </p>
-          </div>
-        </section>
-
-        <section className="mb-16">
-          <div className="bg-surface/50 border-l-4 border-accent rounded-r-[12px] p-8 italic text-text-body text-lg">
-            &quot;We had a great product but our 15-year-old website was holding us back from international markets. Warsi WebWorks built us a Next.js platform that digitized our entire 2,000-item catalog. Within six months, our organic RFQs from the US and European markets increased by over 400%. The site paid for itself with the first major export contract.&quot;
-            <span className="block mt-6 font-semibold text-text-primary not-italic">— Managing Director, Auto Parts Manufacturing Co.</span>
           </div>
         </section>
 

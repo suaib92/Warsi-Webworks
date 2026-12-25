@@ -2,6 +2,7 @@
 import Link from "next/link";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import InternalLinks from "@/components/seo/InternalLinks";
+import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "B2B eCommerce for Manufacturers | Wholesale Portals",
@@ -15,11 +16,20 @@ export const metadata: Metadata = {
     url: "https://warsiwebworks.com/ecommerce-for-manufacturers",
     siteName: "Warsi WebWorks",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "B2B eCommerce for Manufacturers | Warsi WebWorks",
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: "B2B eCommerce for Manufacturers | Wholesale Portals",
     description: "Enterprise B2B eCommerce development for manufacturers and distributors. We build scalable wholesale portals, pricing engines, and RFQ systems.",
+    images: ["/og-image.png"],
   },
 };
 
@@ -27,71 +37,13 @@ export default function EcommerceForManufacturers() {
   const jsonLd = [
     {
       "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://warsiwebworks.com"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "B2B eCommerce for Manufacturers",
-          "item": "https://warsiwebworks.com/ecommerce-for-manufacturers"
-        }
-      ]
-    },
-    {
-      "@context": "https://schema.org",
       "@type": "Service",
       "name": "B2B eCommerce Architecture",
       "serviceType": "eCommerce Web Development",
       "provider": {
-        "@type": "ProfessionalService",
-        "name": "Warsi WebWorks",
-        "url": "https://warsiwebworks.com"
+        "@id": SITE.orgId
       },
       "description": "Enterprise B2B eCommerce software engineering for manufacturers, featuring headless wholesale portals, dynamic pricing engines, Request for Quote (RFQ) workflows, and deep ERP integration."
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How is B2B eCommerce fundamentally different from regular retail (B2C)?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "B2B eCommerce involves highly complex, negotiated purchasing workflows. Unlike B2C where pricing is static and transactions are immediate, B2B portals require custom pricing tiers based on a specific client's volume, complex Request for Quote (RFQ) systems, bulk ordering grids, net-payment terms, and integration with the manufacturer's ERP system for real-time inventory tracking."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can you hide our pricing from retail customers and competitors?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. We engineer gated portals where the public website displays your full product catalog for SEO purposes, but pricing and the ability to purchase are hidden behind a secure login. A buyer must be manually verified by your sales team before they can view their specific pricing matrix."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you integrate with SAP, Oracle, Microsoft Dynamics, or custom ERPs?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Absolutely. We do not use fragile plugins; we engineer custom API middleware that securely connects your Next.js eCommerce front-end directly to your backend Enterprise Resource Planning (ERP) systems, fully automating order processing and live inventory synchronization."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What happens if a buyer wants a custom manufactured product?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "We implement advanced Custom Product Configurators and RFQ workflows. A buyer can select base materials, input custom dimensions, and attach CAD files directly within the portal. This submits a highly structured lead to your engineering team, drastically reducing the back-and-forth emails typically required for custom OEM orders."
-          }
-        }
-      ]
     }
   ];
 
@@ -187,16 +139,6 @@ export default function EcommerceForManufacturers() {
             <p>
               This headless architecture not only provides superior speed—a critical factor for Technical SEO—but it also future-proofs your business. You can upgrade your internal ERP systems or switch backend providers entirely without ever needing to redesign or rebuild the public-facing website.
             </p>
-          </div>
-        </section>
-
-        {/* Testimonial */}
-        <section className="mb-24">
-          <div className="bg-surface/50 border-l-4 border-accent rounded-r-2xl p-8 md:p-12 shadow-lg">
-            <p className="italic text-text-body text-xl leading-relaxed">
-              &quot;Before Warsi WebWorks, our sales team spent 60% of their day manually re-typing emailed purchase orders and PDFs into our ERP system. We launched our new custom B2B portal, and now 80% of our distributors order directly online without speaking to us. The API integration with our inventory system is flawless. The portal paid for itself in reduced administrative overhead within the first three months.&quot;
-            </p>
-            <span className="block mt-6 font-bold text-text-primary text-lg">— VP of Operations, Industrial Valve Manufacturing</span>
           </div>
         </section>
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Warsi WebWorks",
@@ -11,12 +12,23 @@ export const metadata: Metadata = {
     title: "Privacy Policy | Warsi WebWorks",
     description: "Read the privacy policy for Warsi WebWorks.",
     url: "https://warsiwebworks.com/privacy-policy",
+    siteName: "Warsi WebWorks",
+    locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "https://warsiwebworks.com/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Privacy Policy | Warsi WebWorks",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Privacy Policy | Warsi WebWorks",
     description: "Read the privacy policy for Warsi WebWorks.",
+    images: ["https://warsiwebworks.com/og-image.png"],
   },
 };
 
@@ -57,18 +69,18 @@ export default function PrivacyPolicy() {
 
           <section>
             <h2 className="text-2xl font-bold text-text-primary mb-4">Data Retention</h2>
-            <p>We retain your inquiry data for up to 12 months after the last communication. You may request deletion at any time by emailing hello@warsiwebworks.com.</p>
+            <p>We retain your inquiry data for up to 12 months after the last communication. You may request deletion at any time by emailing {SITE.email}.</p>
           </section>
 
           <section>
             <h2 className="text-2xl font-bold text-text-primary mb-4">Your Rights</h2>
-            <p>You have the right to access, correct, or delete your personal data. To exercise these rights, contact us at hello@warsiwebworks.com.</p>
+            <p>You have the right to access, correct, or delete your personal data. To exercise these rights, contact us at {SITE.email}.</p>
           </section>
 
           <section>
             <h2 className="text-2xl font-bold text-text-primary mb-4">Contact</h2>
             <p>For privacy-related inquiries, reach out to:</p>
-            <p className="mt-2">Warsi WebWorks, Moradabad, UP, India<br />Email: hello@warsiwebworks.com</p>
+            <p className="mt-2">{SITE.name}, {SITE.address.display} ({SITE.address.note})<br />Hours: {SITE.hours.display}<br />Phone: <a href={SITE.phoneHref} className="hover:text-accent transition-colors">{SITE.phoneDisplay}</a><br />Email: <a href={`mailto:${SITE.email}`} className="hover:text-accent transition-colors">{SITE.email}</a></p>
           </section>
         </div>
       </div>

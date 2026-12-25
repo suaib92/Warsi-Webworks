@@ -2,6 +2,7 @@
 import Link from "next/link";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import InternalLinks from "@/components/seo/InternalLinks";
+import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Website Development for Startups & SaaS | MVP Engineering",
@@ -15,11 +16,20 @@ export const metadata: Metadata = {
     url: "https://warsiwebworks.com/website-development-for-startups",
     siteName: "Warsi WebWorks",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Website Development for Startups & SaaS | Warsi WebWorks",
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: "Website Development for Startups & SaaS | MVP Engineering",
     description: "Enterprise website development for tech startups and SaaS companies. We build scalable MVPs, high-converting landing pages, and React architectures.",
+    images: ["/og-image.png"],
   },
 };
 
@@ -27,31 +37,11 @@ export default function StartupsWebsiteDevelopment() {
   const jsonLd = [
     {
       "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://warsiwebworks.com"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Website Development for Startups",
-          "item": "https://warsiwebworks.com/website-development-for-startups"
-        }
-      ]
-    },
-    {
-      "@context": "https://schema.org",
       "@type": "Service",
       "name": "Startup Web Application Engineering",
       "serviceType": "Startup Web Development",
       "provider": {
-        "@type": "ProfessionalService",
-        "name": "Warsi WebWorks",
-        "url": "https://warsiwebworks.com"
+        "@id": SITE.orgId
       },
       "description": "Premium website and web app development for tech startups and SaaS companies. Specializing in highly scalable Next.js architectures, secure authentication, and investor-ready UI design."
     },
@@ -61,7 +51,7 @@ export default function StartupsWebsiteDevelopment() {
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Why should we avoid 'No-Code' platforms for our startup's MVP?",
+          "name": "Why should we avoid \"No-Code\" platforms for our startup's MVP?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "While no-code builders are fine for validating a concept over a weekend, they incur massive technical debt. The moment your startup acquires significant users or requires custom business logic, these platforms break. You are then forced into a costly total rewrite. We build your MVP on enterprise-grade Next.js and React so your early codebase scales infinitely as you grow."
@@ -77,18 +67,10 @@ export default function StartupsWebsiteDevelopment() {
         },
         {
           "@type": "Question",
-          "name": "How critical is UI/UX design when pitching to investors?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It is make-or-break. Venture Capitalists evaluate your team's execution capabilities based on your product's polish. A clunky UI signals technical incompetence. We engineer investor-ready interfaces featuring micro-interactions, dark mode aesthetics, and sub-second load times that prove your startup's premium market positioning."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "How do you manage the transition from MVP to a scaled product?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because we build your initial MVP using the same Next.js/React stack used by enterprise tech companies, there is no 'throwaway code.' As you secure funding and acquire users, we transition into an agile sprint methodology, continuously layering new features, optimizing database queries, and scaling the serverless infrastructure without needing to halt operations."
+            "text": "Because we build your initial MVP using the same Next.js/React stack used by enterprise tech companies, there is no \"throwaway code.\" As you secure funding and acquire users, we transition into an agile sprint methodology, continuously layering new features, optimizing database queries, and scaling the serverless infrastructure without needing to halt operations."
           }
         },
         {
@@ -195,16 +177,6 @@ export default function StartupsWebsiteDevelopment() {
             <p>
               By leveraging `SoftwareApplication` Schema Markup, we explicitly tell Google the pricing, operating systems supported, and aggregate reviews of your product, winning rich snippets and capturing high-intent, long-tail search traffic at zero marginal cost.
             </p>
-          </div>
-        </section>
-
-        {/* Testimonial */}
-        <section className="mb-24">
-          <div className="bg-surface/50 border-l-4 border-accent rounded-r-2xl p-8 md:p-12 shadow-lg">
-            <p className="italic text-text-body text-xl leading-relaxed">
-              &quot;We had a brilliant AI concept but our offshore dev team couldn&apos;t get the application past the prototype phase. It was slow, buggy, and constantly crashing. Warsi WebWorks came in as a rescue operation. They completely re-architected our backend on Next.js and Node, and redesigned the UI from scratch. We launched flawlessly, acquired 10,000 users in month one without the servers blinking, and recently closed our Seed round. They are more than an agency; they operate like an elite technical co-founder.&quot;
-            </p>
-            <span className="block mt-6 font-bold text-text-primary text-lg">— CEO, FinTech AI Startup</span>
           </div>
         </section>
 

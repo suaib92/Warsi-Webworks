@@ -13,14 +13,16 @@ interface BreadcrumbsProps {
 export default function Breadcrumbs({ items }: BreadcrumbsProps) {
   if (!items || items.length === 0) return null;
 
+  const lastUrl = items[items.length - 1].url;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": `https://warsiwebworks.com${lastUrl === '/' ? '/' : lastUrl}#breadcrumb`,
     "itemListElement": items.map((item, index) => ({
       "@type": "ListItem",
       "position": index + 1,
       "name": item.name,
-      ...(index < items.length - 1 ? { "item": `https://warsiwebworks.com${item.url === '/' ? '' : item.url}` } : {})
+      ...(index < items.length - 1 ? { "item": `https://warsiwebworks.com${item.url === '/' ? '/' : item.url}` } : {})
     }))
   };
 

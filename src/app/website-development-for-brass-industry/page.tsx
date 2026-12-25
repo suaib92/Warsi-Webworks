@@ -2,24 +2,35 @@
 import Link from "next/link";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import InternalLinks from "@/components/seo/InternalLinks";
+import SimpleContactForm from "@/components/forms/SimpleContactForm";
+import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Website Development for Brass Industry | Moradabad Exporters",
-  description: "Enterprise B2B website development for the brass and metal handicraft industry in Moradabad. We build export-focused digital catalogs and RFQ portals.",
+  title: "Websites for Moradabad Brass Exporters | Warsi WebWorks",
+  description: "Export-focused digital catalogs, RFQ forms and private buyer portals for Moradabad brass and metal handicraft businesses.",
   alternates: {
     canonical: "https://warsiwebworks.com/website-development-for-brass-industry"
   },
   openGraph: {
-    title: "Website Development for Brass Industry | Warsi WebWorks",
-    description: "Scale your Moradabad brass export business with a custom Next.js B2B website. Showcase your metal handicrafts to international buyers instantly.",
+    title: "Websites for Moradabad Brass Exporters | Warsi WebWorks",
+    description: "Export-focused digital catalogs, RFQ forms and private buyer portals for Moradabad brass and metal handicraft businesses.",
     url: "https://warsiwebworks.com/website-development-for-brass-industry",
     siteName: "Warsi WebWorks",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Websites for Moradabad Brass Exporters | Warsi WebWorks",
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Website Development for Brass Industry | Moradabad Exporters",
-    description: "Enterprise B2B website development for the brass and metal handicraft industry in Moradabad. We build export-focused digital catalogs and RFQ portals.",
+    title: "Websites for Moradabad Brass Exporters | Warsi WebWorks",
+    description: "Export-focused digital catalogs, RFQ forms and private buyer portals for Moradabad brass and metal handicraft businesses.",
+    images: ["/og-image.png"],
   },
 };
 
@@ -27,75 +38,17 @@ export default function BrassIndustryWebsiteDevelopment() {
   const jsonLd = [
     {
       "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://warsiwebworks.com"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Website Development for Brass Industry",
-          "item": "https://warsiwebworks.com/website-development-for-brass-industry"
-        }
-      ]
-    },
-    {
-      "@context": "https://schema.org",
       "@type": "Service",
       "name": "Brass & Handicraft B2B Web Engineering",
       "serviceType": "B2B Export Web Development",
       "provider": {
-        "@type": "ProfessionalService",
-        "name": "Warsi WebWorks",
-        "url": "https://warsiwebworks.com"
+        "@id": SITE.orgId
       },
       "areaServed": {
         "@type": "City",
         "name": "Moradabad"
       },
       "description": "Tailored website development and B2B eCommerce architectures specifically engineered for the brass, aluminum, and metal handicraft exporters of Moradabad, India."
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How can a custom B2B website help a brass exporter in Moradabad?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A specialized Next.js B2B website acts as your international digital showroom. It allows Moradabad exporters to showcase their metal handicrafts directly to foreign buyers, bypassing traditional middlemen and buying agencies. This direct-to-buyer model significantly increases profit margins and establishes your brand equity globally."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can you build high-performance digital catalogs for thousands of handicraft products?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. We specialize in building highly searchable, instantly loading digital product catalogs. Even if you have thousands of unique brass, aluminum, and EPNS SKUs, our Headless CMS architecture ensures international buyers can filter by finish, material, or category without experiencing any server lag."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can we hide our new proprietary designs from local competitors?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. A major concern for Moradabad exporters is design theft. We engineer secure, password-protected 'Private Buyer Portals.' Your general catalog remains public for SEO purposes, but your newest, exclusive collections are hidden behind a strict login wall, accessible only to verified international clients that you manually approve."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do you build trust with buyers who haven't visited our factory?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The biggest hurdle in export is trust. We design dedicated 'Factory Infrastructure' pages that act as virtual audits. We extensively document your Quality Control (QC) procedures, packaging standards, and compliance certifications (like Sedex or ISO). This transparency bypasses the skepticism associated with overseas sourcing."
-          }
-        }
-      ]
     }
   ];
 
@@ -194,13 +147,58 @@ export default function BrassIndustryWebsiteDevelopment() {
           </div>
         </section>
 
-        {/* Testimonial */}
-        <section className="mb-24">
-          <div className="bg-surface/50 border-l-4 border-accent rounded-r-2xl p-8 md:p-12 shadow-lg">
-            <p className="italic text-text-body text-xl leading-relaxed">
-              &quot;For decades, we relied entirely on buying agencies in Delhi to secure orders for our Moradabad factory. Warsi WebWorks built us a stunning Next.js B2B portal that digitized our entire 4,000-item catalog. Within four months, our SEO rankings exploded internationally. We now deal directly with major home decor retail chains in the US and Europe, entirely cutting out the middlemen. The platform paid for itself with the first direct export container.&quot;
-            </p>
-            <span className="block mt-6 font-bold text-text-primary text-lg">— Managing Director, Premium Metal Handicrafts Exports</span>
+        {/* INR Pricing */}
+        <section id="pricing" className="mb-24">
+          <h2 className="text-3xl md:text-5xl font-bold text-text-primary tracking-tighter mb-4">Transparent Pricing for Exporters</h2>
+          <p className="text-text-body text-lg mb-10 max-w-2xl">
+            One-time build ranges in INR based on catalog size, RFQ workflows, and buyer portal requirements.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-card border border-border-subtle rounded-xl p-6 flex flex-col">
+              <h3 className="text-xl font-bold text-text-primary mb-2">Export Business &amp; Catalog Site</h3>
+              <p className="text-2xl font-bold text-accent mb-4">{SITE.pricing.business.range}</p>
+              <p className="text-text-body text-sm leading-relaxed">
+                Fast company website and structured product showcase for Moradabad brass and handicraft manufacturers, with RFQ forms and technical SEO setup.
+              </p>
+            </div>
+            <div className="bg-card border border-accent/40 rounded-xl p-6 flex flex-col">
+              <h3 className="text-xl font-bold text-text-primary mb-2">B2B / B2C Ecommerce</h3>
+              <p className="text-2xl font-bold text-accent mb-4">{SITE.pricing.ecommerce.range}</p>
+              <p className="text-text-body text-sm leading-relaxed">
+                Searchable multi-category catalog, custom filters, enquiry cart, or online checkout built on Next.js or Shopify for wholesale and retail buyers.
+              </p>
+            </div>
+            <div className="bg-card border border-border-subtle rounded-xl p-6 flex flex-col">
+              <h3 className="text-xl font-bold text-text-primary mb-2">Private Buyer Portal / Custom</h3>
+              <p className="text-2xl font-bold text-accent mb-4">{SITE.pricing.custom.range}</p>
+              <p className="text-text-body text-sm leading-relaxed">
+                Login-gated collections to protect new designs, buyer approval workflows, custom tear-sheet generation, and CRM or ERP integrations.
+              </p>
+            </div>
+          </div>
+          <p className="text-text-muted text-sm mt-6">
+            Recurring costs billed separately: domain {SITE.pricing.domainYearly}, hosting {SITE.pricing.hostingYearly}, optional maintenance {SITE.pricing.maintenanceMonthly}.
+          </p>
+        </section>
+
+        {/* Quote Form */}
+        <section id="quote" className="mb-24 bg-surface/50 border border-border-subtle rounded-2xl p-8 md:p-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-bold text-text-primary tracking-tight mb-4">Request an Exporter Website Quote</h2>
+              <p className="text-text-body text-lg leading-relaxed mb-6">
+                Share your product categories, approximate SKU count, and whether you need a public catalog, RFQ cart, or private buyer portal. We will reply with a realistic scope and timeline.
+              </p>
+              <div className="space-y-2 text-sm text-text-body">
+                <p><strong className="text-text-primary">Location:</strong> {SITE.address.display} ({SITE.address.note})</p>
+                <p><strong className="text-text-primary">Hours:</strong> {SITE.hours.display}</p>
+                <p>
+                  <strong className="text-text-primary">Direct phone:</strong>{" "}
+                  <a href={SITE.phoneHref} className="text-accent hover:underline font-medium">{SITE.phoneDisplay}</a>
+                </p>
+              </div>
+            </div>
+            <SimpleContactForm />
           </div>
         </section>
 
@@ -238,8 +236,8 @@ export default function BrassIndustryWebsiteDevelopment() {
             Stop relying on trade fairs and middlemen. Partner with Warsi WebWorks to engineer a premium B2B digital catalog that brings international buyers directly to your Moradabad factory.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contact" className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white font-bold px-8 py-4 rounded-[8px] transition-all duration-300">
-              Request a B2B Portal Demo
+            <Link href="#quote" className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white font-bold px-8 py-4 rounded-[8px] transition-all duration-300">
+              Request an Exporter Quote
             </Link>
           </div>
         </div>

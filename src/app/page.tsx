@@ -10,65 +10,49 @@ import GoogleProfile from "@/components/sections/GoogleProfile";
 import FAQ from "@/components/sections/FAQ";
 import Contact from "@/components/sections/Contact";
 import InternalLinks from "@/components/seo/InternalLinks";
+import { SITE } from "@/data/site";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Top Website Development Company in Moradabad & UP | Warsi WebWorks",
-  description: "Looking for the best website developer in Moradabad? Warsi WebWorks is a premium agency specializing in React, Next.js, Ecommerce, and Mobile App Development. Serving Bareilly, Rampur, Amroha, and 12+ cities.",
+  title: "Website Development Company in Moradabad | Warsi WebWorks",
+  description: "Websites, ecommerce, React, Next.js, mobile apps and SEO from Warsi WebWorks in Moradabad, serving Rampur, Bareilly, Amroha and nearby cities.",
   alternates: {
-    canonical: "https://warsiwebworks.com",
+    canonical: SITE.url,
   },
   openGraph: {
-    title: "Warsi WebWorks | Premium Digital Engineering Studio in Moradabad",
-    description: "Building world-class websites, ecommerce stores, and mobile apps for modern brands in Moradabad, Bareilly, Rampur, and across Uttar Pradesh.",
-    url: "https://warsiwebworks.com",
-    siteName: "Warsi WebWorks",
+    title: "Website Development Company in Moradabad | Warsi WebWorks",
+    description: "Websites, ecommerce, React, Next.js, mobile apps and SEO from Warsi WebWorks in Moradabad, serving Rampur, Bareilly, Amroha and nearby cities.",
+    url: SITE.url,
+    siteName: SITE.name,
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "https://warsiwebworks.com/og-image.png",
+        url: `${SITE.url}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: "Warsi WebWorks - Premium Digital Engineering Studio",
+        alt: "Warsi WebWorks - Website Development Company in Moradabad",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Warsi WebWorks | Digital Engineering Studio",
-    description: "Building world-class websites, ecommerce stores, and mobile apps for modern brands.",
-    images: ["https://warsiwebworks.com/og-image.png"],
+    title: "Website Development Company in Moradabad | Warsi WebWorks",
+    description: "Websites, ecommerce, React, Next.js, mobile apps and SEO from Warsi WebWorks in Moradabad, serving Rampur, Bareilly, Amroha and nearby cities.",
+    images: [`${SITE.url}/og-image.png`],
   },
 };
 
 export default function Home() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: "Warsi WebWorks",
-    image: "https://warsiwebworks.com/og-image.png",
-    "@id": "https://warsiwebworks.com",
-    url: "https://warsiwebworks.com",
-    telephone: "+917078719621",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Moradabad",
-      addressRegion: "UP",
-      postalCode: "244001",
-      addressCountry: "IN"
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 28.8386,
-      longitude: 78.7733
-    },
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      opens: "09:00",
-      closes: "18:00"
-    }
+    "@type": "WebPage",
+    "@id": `${SITE.url}/#webpage`,
+    "url": `${SITE.url}/`,
+    "name": "Website Development Company in Moradabad | Warsi WebWorks",
+    "description": "Websites, ecommerce, React, Next.js, mobile apps and SEO from Warsi WebWorks in Moradabad, serving Rampur, Bareilly, Amroha and nearby cities.",
+    "isPartOf": { "@id": SITE.websiteId },
+    "about": { "@id": SITE.orgId },
   };
 
   return (

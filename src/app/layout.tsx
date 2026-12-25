@@ -6,6 +6,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import JsonLd from "@/components/seo/JsonLd";
+import { SITE } from "@/data/site";
 import Script from "next/script";
 
 const inter = Inter({
@@ -21,32 +22,32 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://warsiwebworks.com"),
-  title: "Warsi WebWorks | Premium Digital Engineering Studio in Moradabad",
-  description: "Warsi WebWorks is a premium digital engineering studio. We build world-class websites, ecommerce stores, and mobile apps for modern brands in Moradabad.",
+  metadataBase: new URL(SITE.url),
+  title: "Website Development Company in Moradabad | Warsi WebWorks",
+  description: "Websites, ecommerce, React, Next.js, mobile apps and SEO from Warsi WebWorks in Moradabad, serving Uttar Pradesh and Uttarakhand.",
   keywords: ["Website Development Company Moradabad", "Web Designer Moradabad", "Mobile App Development Moradabad", "SEO Services Moradabad", "Ecommerce Development Moradabad", "MERN Stack Development", "React Development"],
   manifest: "/manifest.json",
   openGraph: {
-    title: "Warsi WebWorks | Premium Digital Engineering Studio",
-    description: "Building Digital Experiences That Grow Businesses. Expert Website & Mobile App Development in Moradabad.",
-    url: "https://warsiwebworks.com",
-    siteName: "Warsi WebWorks",
+    title: "Website Development Company in Moradabad | Warsi WebWorks",
+    description: "Websites, ecommerce, React, Next.js, mobile apps and SEO from Warsi WebWorks in Moradabad, serving Uttar Pradesh and Uttarakhand.",
+    url: SITE.url,
+    siteName: SITE.name,
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "https://warsiwebworks.com/og-image.png",
+        url: `${SITE.url}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: "Warsi WebWorks - Premium Digital Engineering Studio",
+        alt: "Warsi WebWorks - Website Development Company in Moradabad",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Warsi WebWorks | Digital Engineering Studio",
-    description: "Building Digital Experiences That Grow Businesses.",
-    images: ["https://warsiwebworks.com/og-image.png"],
+    title: "Website Development Company in Moradabad | Warsi WebWorks",
+    description: "Websites, ecommerce, React, Next.js, mobile apps and SEO from Warsi WebWorks in Moradabad, serving Uttar Pradesh and Uttarakhand.",
+    images: [`${SITE.url}/og-image.png`],
   },
   robots: {
     index: true,
@@ -77,15 +78,15 @@ export default function RootLayout({
           <main id="main-content" className="flex-1">{children}</main>
           <Footer />
           <WhatsAppButton />
-          <JsonLd />
         </SmoothScrollProvider>
+        <JsonLd />
 
         {/* Google Analytics 4 */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-601WQMTRGQ"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}

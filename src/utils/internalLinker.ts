@@ -11,11 +11,11 @@ interface LinkRule {
 
 const LINK_RULES: LinkRule[] = [
   // Locations
-  { keyword: "Moradabad", url: "/locations/moradabad", exactMatch: true },
-  { keyword: "Rampur", url: "/locations/rampur", exactMatch: true },
-  { keyword: "Bareilly", url: "/locations/bareilly", exactMatch: true },
-  { keyword: "Uttar Pradesh", url: "/locations/moradabad", exactMatch: true },
-  { keyword: "UP", url: "/locations/moradabad", exactMatch: true },
+  { keyword: "Moradabad", url: "/locations", exactMatch: true },
+  { keyword: "Rampur", url: "/locations", exactMatch: true },
+  { keyword: "Bareilly", url: "/locations", exactMatch: true },
+  { keyword: "Uttar Pradesh", url: "/locations", exactMatch: true },
+  { keyword: "UP", url: "/locations", exactMatch: true },
 
   // Services
   { keyword: /website development/i, url: "/services/website-development-moradabad" },

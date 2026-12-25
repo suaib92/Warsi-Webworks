@@ -16,11 +16,20 @@ export const metadata: Metadata = {
     description: 'Count words, characters, sentences, and calculate reading time instantly. Analyze keyword density for better SEO content optimization.',
     url: 'https://warsiwebworks.com/tools/word-counter',
     type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Free Word Counter & Keyword Density Analyzer | Warsi WebWorks',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Free Word Counter & Keyword Density Analyzer',
     description: 'Count words, characters, sentences, and calculate reading time instantly. Analyze keyword density for better SEO content optimization.',
+    images: ['/og-image.png'],
   },
 };
 
@@ -39,27 +48,6 @@ export default function WordCounterPage() {
           "priceCurrency": "USD"
         },
         "description": "Analyze text for word count, character count, reading time, and SEO keyword density."
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How is the reading time calculated?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Reading time is estimated based on the average adult reading speed, which is universally accepted to be around 200 to 250 words per minute."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does the word counter include punctuation?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The character count includes punctuation, but the word count strictly calculates alphanumeric groupings separated by spaces."
-            }
-          }
-        ]
       }
     ]
   };

@@ -2,24 +2,34 @@
 import Link from "next/link";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import InternalLinks from "@/components/seo/InternalLinks";
+import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Website Development for Doctors & Hospitals | Premium Healthcare Web Design",
-  description: "Enterprise website development for doctors, clinics, and hospitals. Secure, scalable Next.js platforms optimized for patient acquisition.",
+  title: "Website Development for Doctors and Clinics | Warsi WebWorks",
+  description: "Websites for doctors, clinics and hospitals: fast mobile pages, appointment integrations and medical schema, by Warsi WebWorks.",
   alternates: {
     canonical: "https://warsiwebworks.com/website-development-for-doctors"
   },
   openGraph: {
-    title: "Website Development for Doctors | Warsi WebWorks",
-    description: "Expert healthcare web design tailored to grow your medical practice. We build secure, blazing fast, and SEO-friendly architectures.",
+    title: "Website Development for Doctors and Clinics | Warsi WebWorks",
+    description: "Websites for doctors, clinics and hospitals: fast mobile pages, appointment integrations and medical schema, by Warsi WebWorks.",
     url: "https://warsiwebworks.com/website-development-for-doctors",
     siteName: "Warsi WebWorks",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Website Development for Doctors and Clinics | Warsi WebWorks",
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Website Development for Doctors & Hospitals | Premium Healthcare Web Design",
-    description: "Enterprise website development for doctors, clinics, and hospitals. Secure, scalable Next.js platforms optimized for patient acquisition.",
+    title: "Website Development for Doctors and Clinics | Warsi WebWorks",
+    description: "Websites for doctors, clinics and hospitals: fast mobile pages, appointment integrations and medical schema, by Warsi WebWorks.",
+    images: ["/og-image.png"],
   },
 };
 
@@ -27,31 +37,11 @@ export default function DoctorsWebsiteDevelopment() {
   const jsonLd = [
     {
       "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://warsiwebworks.com"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Website Development for Doctors",
-          "item": "https://warsiwebworks.com/website-development-for-doctors"
-        }
-      ]
-    },
-    {
-      "@context": "https://schema.org",
       "@type": "Service",
       "name": "Healthcare Digital Engineering",
       "serviceType": "Healthcare Web Development",
       "provider": {
-        "@type": "ProfessionalService",
-        "name": "Warsi WebWorks",
-        "url": "https://warsiwebworks.com"
+        "@id": SITE.orgId
       },
       "description": "Enterprise-grade website development services specifically engineered for doctors, multi-specialty clinics, and large healthcare facilities."
     },
@@ -184,7 +174,7 @@ export default function DoctorsWebsiteDevelopment() {
               { title: "Telemedicine Ready", desc: "Native integration with secure video conferencing APIs (like Twilio or WebRTC) for seamless virtual consultations." },
               { title: "HIPAA/Data Compliance", desc: "Architecture designed to support strict data privacy regulations, ensuring your practice remains legally protected." },
               { title: "Automated Intake", desc: "Digital, secure patient history forms that users can complete on their phones before arriving, eliminating waiting room paperwork." },
-              { title: "Review Aggregation", desc: "Automated systems to fetch and display 5-star Google and Practo reviews dynamically on your homepage to build instant trust." },
+              { title: "Review Aggregation", desc: "Automated systems to fetch and display your verified Google and Practo reviews dynamically on your homepage to build instant trust." },
               { title: "Programmatic Locations", desc: "For hospital networks, we dynamically generate hyper-optimized landing pages for every individual branch and specialty." }
             ].map((feature, i) => (
               <div key={i} className="bg-surface border border-border-subtle rounded-xl p-6">

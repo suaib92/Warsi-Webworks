@@ -2,23 +2,35 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Portfolio | Warsi WebWorks",
-  description: "Selected work from Warsi WebWorks. Engineering digital experiences that drive results.",
+  title: "Reference Architectures & Capability Builds | Warsi WebWorks",
+  description: "Explore reference architectures for Aura Commerce, Fintech Core Platform and Nexus Health App: stack choices, technical patterns and capabilities.",
   alternates: {
-    canonical: "https://warsiwebworks.com/portfolio",
+    canonical: `${SITE.url}/portfolio`,
   },
   openGraph: {
-    title: "Portfolio | Warsi WebWorks",
-    description: "Selected work from Warsi WebWorks. Engineering digital experiences that drive results.",
-    url: "https://warsiwebworks.com/portfolio",
+    title: "Reference Architectures & Capability Builds | Warsi WebWorks",
+    description: "Explore reference architectures for Aura Commerce, Fintech Core Platform and Nexus Health App: stack choices, technical patterns and capabilities.",
+    url: `${SITE.url}/portfolio`,
+    siteName: SITE.name,
+    locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: `${SITE.url}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: "Reference Architectures & Capability Builds | Warsi WebWorks",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Portfolio | Warsi WebWorks",
-    description: "Selected work from Warsi WebWorks. Engineering digital experiences that drive results.",
+    title: "Reference Architectures & Capability Builds | Warsi WebWorks",
+    description: "Explore reference architectures for Aura Commerce, Fintech Core Platform and Nexus Health App: stack choices, technical patterns and capabilities.",
+    images: [`${SITE.url}/og-image.png`],
   },
 };
 
@@ -26,44 +38,41 @@ const projects = [
   {
     slug: "aura-commerce",
     title: "Aura Commerce",
-    tag: "Ecommerce",
-    desc: "A headless ecommerce architecture processing $1M+ in monthly volume with sub-second page loads.",
-    tech: ["Next.js", "Shopify Plus", "Tailwind CSS", "Vercel"],
-    metric: "$1M+",
-    metricLabel: "Monthly Volume",
+    tag: "Ecommerce Concept",
+    desc: "Reference headless storefront architecture built with Next.js and Shopify Storefront API for fast catalog browsing and mobile checkout.",
+    tech: ["Next.js", "Shopify", "Tailwind CSS", "Vercel"],
+    kind: "Reference Build",
   },
   {
     slug: "fintech-core",
     title: "Fintech Core Platform",
-    tag: "Web App",
-    desc: "Enterprise dashboard for real-time market data visualization and algorithmic trading controls.",
+    tag: "Web App Concept",
+    desc: "Reference real-time analytics dashboard architecture combining React, Node.js, WebSockets, and role-based access control.",
     tech: ["React", "Node.js", "WebSockets", "D3.js"],
-    metric: "99.99%",
-    metricLabel: "Uptime",
+    kind: "Reference Build",
   },
   {
     slug: "nexus-health",
     title: "Nexus Health App",
-    tag: "Mobile",
-    desc: "HIPAA-compliant native mobile application for remote patient monitoring and telemedicine.",
-    tech: ["React Native", "Firebase", "WebRTC", "HIPAA"],
-    metric: "50K+",
-    metricLabel: "Active Users",
+    tag: "Mobile Concept",
+    desc: "Reference cross-platform patient app architecture exploring offline-first sync, appointment flows, and video consultation tooling.",
+    tech: ["React Native", "Firebase", "WebRTC"],
+    kind: "Reference Build",
   },
 ];
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "name": "Warsi WebWorks Portfolio",
-  "description": "Selected projects showcasing our commitment to quality, performance, and design.",
-  "url": "https://warsiwebworks.com/portfolio",
+  "name": "Warsi WebWorks Reference Architectures",
+  "description": "Reference architectures and capability builds demonstrating our engineering stack.",
+  "url": `${SITE.url}/portfolio`,
   "numberOfItems": projects.length,
   "itemListElement": projects.map((p, i) => ({
     "@type": "ListItem",
     "position": i + 1,
     "name": p.title,
-    "url": `https://warsiwebworks.com/portfolio/${p.slug}`,
+    "url": `${SITE.url}/portfolio/${p.slug}`,
     "description": p.desc,
   })),
 };
@@ -80,13 +89,13 @@ export default function PortfolioPage() {
           { name: "Home", url: "/" },
           { name: "Portfolio", url: "/portfolio" }
         ]} />
-        <div className="max-w-3xl mb-20">
-          <p className="text-text-muted font-semibold tracking-[0.08em] uppercase text-[11px] mb-4">Portfolio</p>
-          <h1 className="text-5xl md:text-7xl font-bold text-text-primary tracking-tighter mb-8">
-            Engineered for market dominance.
+        <div className="max-w-3xl mb-16">
+          <p className="text-text-muted font-semibold tracking-[0.08em] uppercase text-[11px] mb-4">Reference Architectures & Capability Builds</p>
+          <h1 className="text-5xl md:text-7xl font-bold text-text-primary tracking-tighter mb-6">
+            What our stack can build.
           </h1>
           <p className="text-xl text-text-body leading-relaxed">
-            Selected projects that showcase our commitment to quality, performance, and design.
+            These concept architectures illustrate the technical patterns we use for ecommerce, real-time web apps, and mobile products. Verified client case studies with live links and permission are published as clients approve them.
           </p>
         </div>
 
@@ -100,23 +109,18 @@ export default function PortfolioPage() {
               <div className="h-64 relative w-full overflow-hidden bg-surface flex items-center justify-center">
                 <Image
                   src={`/images/portfolio/${p.slug}/thumbnail.webp`}
-                  alt={`${p.title} Case Study Thumbnail - Warsi WebWorks`}
+                  alt={`${p.title} Reference Architecture Thumbnail - Warsi WebWorks`}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-contain p-4 transition-all duration-500 ease-out group-hover:scale-[1.015]"
                 />
-                <div className="absolute top-3 right-3 text-right">
-                  <span className="text-sm font-bold text-accent tracking-tight">
-                    {p.metric}
-                  </span>
-                  <p className="text-[9px] text-text-muted/60 uppercase tracking-wider leading-none mt-px">
-                    {p.metricLabel}
-                  </p>
-                </div>
+                <span className="absolute top-3 right-3 px-2 py-0.5 bg-base/90 border border-border-subtle text-accent text-[10px] font-semibold uppercase tracking-wider rounded">
+                  {p.kind}
+                </span>
               </div>
               <div className="p-4 flex-1 flex flex-col gap-2">
                 <span className="text-[10px] text-accent font-medium uppercase tracking-wider">{p.tag}</span>
-                <h3 className="text-sm font-semibold text-text-primary group-hover:text-accent transition-colors leading-snug">{p.title}</h3>
+                <h2 className="text-base font-semibold text-text-primary group-hover:text-accent transition-colors leading-snug">{p.title}</h2>
                 <p className="text-text-muted text-xs leading-relaxed">{p.desc}</p>
                 <div className="flex flex-wrap gap-1 mt-auto pt-2">
                   {p.tech.map((t) => (

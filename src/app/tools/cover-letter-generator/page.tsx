@@ -16,11 +16,20 @@ export const metadata: Metadata = {
     description: 'Generate highly targeted, professional cover letters tailored to the specific job you are applying for using our free AI generator tool.',
     url: 'https://warsiwebworks.com/tools/cover-letter-generator',
     type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Free AI Cover Letter Generator | Warsi WebWorks',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Free AI Cover Letter Generator | Write Targeted Letters Fast',
     description: 'Generate highly targeted, professional cover letters tailored to the specific job you are applying for using our free AI generator tool.',
+    images: ['/og-image.png'],
   },
 };
 
@@ -39,27 +48,6 @@ export default function CoverLetterGeneratorPage() {
           "priceCurrency": "USD"
         },
         "description": "Generate customized cover letters instantly based on job titles, company names, and personal skills."
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Does AI write good cover letters?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "AI generates excellent first drafts and structured outlines. However, we strongly recommend reviewing the generated output and injecting your personal voice and specific career anecdotes before submitting."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is this tool completely free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, our demonstration model is free to use without requiring an account or subscription."
-            }
-          }
-        ]
       }
     ]
   };

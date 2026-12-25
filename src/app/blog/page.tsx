@@ -13,12 +13,23 @@ export const metadata: Metadata = {
     title: "Blog & Insights | Warsi WebWorks",
     description: "Read the latest insights on website development, ecommerce, React, Next.js, and SEO strategies.",
     url: "https://warsiwebworks.com/blog",
+    siteName: "Warsi WebWorks",
+    locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "https://warsiwebworks.com/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Blog & Insights | Warsi WebWorks",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Blog & Insights | Warsi WebWorks",
     description: "Read the latest insights on website development, ecommerce, React, Next.js, and SEO strategies.",
+    images: ["https://warsiwebworks.com/og-image.png"],
   },
 };
 
@@ -40,10 +51,7 @@ export default async function BlogHub(
     "name": "Warsi WebWorks Blog",
     "description": "Insights on Web Development, SEO, and Digital Strategy.",
     "url": "https://warsiwebworks.com/blog",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Warsi WebWorks"
-    }
+    "publisher": { "@id": "https://warsiwebworks.com/#organization" }
   };
 
   return (
