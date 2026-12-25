@@ -16,6 +16,7 @@ const eslintConfig = defineConfig([
     "scripts/**",
     "!scripts/fix-unescaped-entities.ps1",
     "spline-3d-skill/**",
+    "warsiwebworks.com-audit/**",
   ]),
   {
     rules: {

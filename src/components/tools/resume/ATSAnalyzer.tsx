@@ -153,11 +153,12 @@ Education: ${data.education.map(e => `${e.degree} at ${e.school}`).join(' | ')}
 
       {/* Job Description Matcher */}
       <div className="bg-base p-4 rounded-lg border border-border-section space-y-3">
-        <label className="text-sm font-semibold flex items-center gap-2">
+        <label htmlFor="ats-job-description" className="text-sm font-semibold flex items-center gap-2">
           <Sparkles size={16} className="text-purple-500" />
           Target Job Description
         </label>
         <Textarea 
+          id="ats-job-description"
           value={data.jobDescription || ''} 
           onChange={(e) => setJobDescription(e.target.value)}
           placeholder="Paste the job description here to analyze how well your resume matches..."

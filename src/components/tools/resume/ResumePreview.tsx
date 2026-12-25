@@ -17,7 +17,7 @@ function TemplateClassic({ data }: TemplateProps) {
     <div className="bg-white text-black p-8 max-w-[816px] mx-auto min-h-[1056px] shadow-sm border font-serif leading-snug">
       {/* Header */}
       <div className="text-center mb-6">
-        <h1 className="text-3xl font-bold uppercase mb-3">{data.personalInfo.name || 'YOUR NAME'}</h1>
+        <div className="font-heading text-3xl font-bold uppercase mb-3">{data.personalInfo.name || 'YOUR NAME'}</div>
         {data.personalInfo.title && <h2 className="text-lg uppercase mb-3 tracking-wider">{data.personalInfo.title}</h2>}
         <div className="text-sm flex flex-wrap justify-center gap-x-3 gap-y-1">
           {data.personalInfo.location && <span>{data.personalInfo.location}</span>}
@@ -120,7 +120,7 @@ function TemplateProfessional({ data }: TemplateProps) {
       {/* Header */}
       <div className="flex justify-between items-end border-b-2 border-blue-900 pb-4 mb-6">
         <div>
-          <h1 className="text-4xl font-black text-blue-900 tracking-tight uppercase mb-3">{data.personalInfo.name || 'YOUR NAME'}</h1>
+          <div className="font-heading text-4xl font-black text-blue-900 tracking-tight uppercase mb-3">{data.personalInfo.name || 'YOUR NAME'}</div>
           <p className="text-lg text-gray-600 font-medium tracking-wide uppercase">{data.personalInfo.title || 'Professional Title'}</p>
         </div>
         <div className="text-xs text-right space-y-1 text-gray-600">
@@ -228,7 +228,7 @@ function TemplateDeveloper({ data }: TemplateProps) {
     <div className="bg-white text-[#1a1a1a] p-8 max-w-[816px] mx-auto min-h-[1056px] shadow-sm border font-mono text-sm leading-relaxed">
       {/* Header */}
       <div className="mb-6 pb-6 border-b-2 border-[#1a1a1a]">
-        <h1 className="text-3xl font-black uppercase mb-3 tracking-tight">{data.personalInfo.name || 'YOUR NAME'}</h1>
+        <div className="font-heading text-3xl font-black uppercase mb-3 tracking-tight">{data.personalInfo.name || 'YOUR NAME'}</div>
         <h2 className="text-lg font-bold bg-[#1a1a1a] text-white inline-block px-2 py-1 mb-4">{data.personalInfo.title || 'SOFTWARE ENGINEER'}</h2>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-2 text-xs">
           {data.personalInfo.email && <div className="flex items-center gap-2"><Mail size={12} /> {data.personalInfo.email}</div>}

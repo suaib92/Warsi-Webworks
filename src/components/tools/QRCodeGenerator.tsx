@@ -91,7 +91,9 @@ export default function QRCodeGenerator() {
         <div className="flex flex-wrap gap-2">
           {tabs.map((tab) => (
             <button
+              type="button"
               key={tab.id}
+              aria-pressed={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id as QRType)}
               className={`flex items-center gap-2 px-4 py-2 rounded-full border text-sm font-medium transition-colors ${
                 activeTab === tab.id 
@@ -109,8 +111,9 @@ export default function QRCodeGenerator() {
         <div className="bg-surface border border-border-section rounded-xl p-6">
           {activeTab === 'url' && (
             <div className="space-y-2">
-              <label className="text-sm font-bold text-text-primary">Website URL</label>
+              <label htmlFor="qr-url" className="text-sm font-bold text-text-primary">Website URL</label>
               <Input 
+                id="qr-url"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder="https://example.com"
@@ -120,8 +123,9 @@ export default function QRCodeGenerator() {
           )}
           {activeTab === 'text' && (
             <div className="space-y-2">
-              <label className="text-sm font-bold text-text-primary">Custom Text</label>
+              <label htmlFor="qr-text" className="text-sm font-bold text-text-primary">Custom Text</label>
               <textarea 
+                id="qr-text"
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 placeholder="Enter text to encode..."
@@ -131,8 +135,9 @@ export default function QRCodeGenerator() {
           )}
           {activeTab === 'email' && (
             <div className="space-y-2">
-              <label className="text-sm font-bold text-text-primary">Email Address</label>
+              <label htmlFor="qr-email" className="text-sm font-bold text-text-primary">Email Address</label>
               <Input 
+                id="qr-email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -143,8 +148,9 @@ export default function QRCodeGenerator() {
           )}
           {activeTab === 'phone' && (
             <div className="space-y-2">
-              <label className="text-sm font-bold text-text-primary">Phone Number</label>
+              <label htmlFor="qr-phone" className="text-sm font-bold text-text-primary">Phone Number</label>
               <Input 
+                id="qr-phone"
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
@@ -155,8 +161,9 @@ export default function QRCodeGenerator() {
           )}
           {activeTab === 'whatsapp' && (
             <div className="space-y-2">
-              <label className="text-sm font-bold text-text-primary">WhatsApp Number (with country code)</label>
+              <label htmlFor="qr-whatsapp" className="text-sm font-bold text-text-primary">WhatsApp Number (with country code)</label>
               <Input 
+                id="qr-whatsapp"
                 type="tel"
                 value={whatsapp}
                 onChange={(e) => setWhatsapp(e.target.value)}

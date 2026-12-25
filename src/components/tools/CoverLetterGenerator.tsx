@@ -86,24 +86,27 @@ export default function CoverLetterGenerator() {
 
         <div className="bg-surface p-6 border border-border-section rounded-xl space-y-4">
           <div className="space-y-2">
-            <label className="text-sm font-bold text-text-primary">Target Job Title</label>
+            <label htmlFor="cover-job-title" className="text-sm font-bold text-text-primary">Target Job Title</label>
             <Input 
+              id="cover-job-title"
               value={jobTitle} onChange={e => setJobTitle(e.target.value)} 
               placeholder="e.g. Product Manager" className="bg-base" 
             />
           </div>
           
           <div className="space-y-2">
-            <label className="text-sm font-bold text-text-primary">Target Company Name</label>
+            <label htmlFor="cover-company-name" className="text-sm font-bold text-text-primary">Target Company Name</label>
             <Input 
+              id="cover-company-name"
               value={companyName} onChange={e => setCompanyName(e.target.value)} 
               placeholder="e.g. Acme Corp" className="bg-base" 
             />
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-bold text-text-primary">Key Skills to Highlight</label>
+            <label htmlFor="cover-skills" className="text-sm font-bold text-text-primary">Key Skills to Highlight</label>
             <Input 
+              id="cover-skills"
               value={skills} onChange={e => setSkills(e.target.value)} 
               placeholder="e.g. Python, Data Analysis, Leadership" className="bg-base" 
             />
@@ -111,8 +114,9 @@ export default function CoverLetterGenerator() {
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <label className="text-sm font-bold text-text-primary">Experience Level</label>
+              <label htmlFor="cover-experience" className="text-sm font-bold text-text-primary">Experience Level</label>
               <select 
+                id="cover-experience"
                 value={experienceLevel} onChange={e => setExperienceLevel(e.target.value)}
                 className="w-full h-10 px-3 py-2 bg-base border border-input rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-accent"
               >
@@ -124,8 +128,9 @@ export default function CoverLetterGenerator() {
             </div>
             
             <div className="space-y-2">
-              <label className="text-sm font-bold text-text-primary">Tone</label>
+              <label htmlFor="cover-tone" className="text-sm font-bold text-text-primary">Tone</label>
               <select 
+                id="cover-tone"
                 value={tone} onChange={e => setTone(e.target.value)}
                 className="w-full h-10 px-3 py-2 bg-base border border-input rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-accent"
               >

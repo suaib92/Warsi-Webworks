@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef } from "react";
 
 const steps = [
   { id: "01", title: "Discovery", desc: "We analyze your market, competitors, and core objectives to establish a baseline for digital dominance." },
@@ -15,12 +14,56 @@ const steps = [
 
 export default function Process() {
   const targetRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: targetRef,
-  });
+  const trackRef = useRef<HTMLDivElement>(null);
 
-  // Translate horizontal depending on how many steps there are
-  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-62%"]);
+  useEffect(() => {
+    const target = targetRef.current;
+    const track = trackRef.current;
+    if (!target || !track) return;
+
+    let rafId: number | null = null;
+    let isListening = false;
+
+    const update = () => {
+      rafId = null;
+      const rect = target.getBoundingClientRect();
+      const scrollable = rect.height - window.innerHeight;
+      if (scrollable <= 0) return;
+      const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+      track.style.transform = `translate3d(${-62 * progress}%, 0, 0)`;
+    };
+
+    const scheduleUpdate = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(update);
+    };
+
+    const setListening = (active: boolean) => {
+      if (active === isListening) return;
+      isListening = active;
+      if (active) {
+        scheduleUpdate();
+        window.addEventListener("scroll", scheduleUpdate, { passive: true });
+        window.addEventListener("resize", scheduleUpdate, { passive: true });
+      } else {
+        window.removeEventListener("scroll", scheduleUpdate);
+        window.removeEventListener("resize", scheduleUpdate);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setListening(entry.isIntersecting),
+      { rootMargin: "200px 0px" }
+    );
+    observer.observe(target);
+    scheduleUpdate();
+
+    return () => {
+      observer.disconnect();
+      setListening(false);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   return (
     <section className="bg-surface relative">
@@ -68,8 +111,12 @@ export default function Process() {
             </h2>
           </div>
 
-          <motion.div style={{ x }} className="flex gap-12 md:gap-24 px-6 md:px-[10vw] pt-32 w-[max-content]">
-            {steps.map((step, _i) => (
+          <div
+            ref={trackRef}
+            className="flex gap-12 md:gap-24 px-6 md:px-[10vw] pt-32 w-[max-content] will-change-transform"
+            style={{ transform: "translate3d(0%, 0, 0)" }}
+          >
+            {steps.map((step) => (
               <div key={step.id} className="relative w-[80vw] md:w-[40vw] lg:w-[30vw] flex-shrink-0 group">
 
                 {/* Process Line */}
@@ -92,10 +139,9 @@ export default function Process() {
 
               </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
   );
 }
-

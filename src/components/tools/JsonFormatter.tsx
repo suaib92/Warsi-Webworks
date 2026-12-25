@@ -68,7 +68,7 @@ export default function JsonFormatter() {
       {/* Input */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <label className="font-bold text-text-primary">Input JSON</label>
+          <label htmlFor="json-formatter-input" className="font-bold text-text-primary">Input JSON</label>
           <div className="flex flex-wrap gap-2">
             <Button size="sm" variant="ghost" onClick={clearAll} className="text-text-muted hover:text-red-500">
               <Trash2 size={14} className="mr-1" /> Clear
@@ -85,6 +85,7 @@ export default function JsonFormatter() {
           </div>
         </div>
         <textarea
+          id="json-formatter-input"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Paste your JSON here..."

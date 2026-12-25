@@ -83,6 +83,7 @@ export default function WordCounter() {
       <div className="relative">
         <div id="word-counter-pdf" className="bg-white rounded-md">
           <Textarea
+            aria-label="Text to count words and characters"
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Start typing or paste your text here..."

@@ -16,11 +16,20 @@ export const metadata: Metadata = {
     description: 'Build a professional, ATS-friendly resume in minutes. Use AI assistance to write your summary and download as a PDF for free.',
     url: 'https://warsiwebworks.com/tools/resume-builder',
     type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Free AI Resume Builder | Warsi WebWorks',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Free AI Resume Builder | Create ATS-Friendly Resumes',
     description: 'Build a professional, ATS-friendly resume in minutes. Use AI assistance to write your summary and download as a PDF for free.',
+    images: ['/og-image.png'],
   },
 };
 
@@ -39,27 +48,6 @@ export default function ResumeBuilderPage() {
           "priceCurrency": "USD"
         },
         "description": "An ATS-friendly resume builder with PDF export and AI-assisted content generation."
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How does the AI generation work?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Our architecture integrates with advanced language models to rewrite your bullet points and summaries professionally, highlighting action verbs and relevant keywords."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is the PDF export really free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, there are no hidden paywalls, watermarks, or sign-ups required. You can generate and print as many variations of your resume as you need."
-            }
-          }
-        ]
       }
     ]
   };
@@ -71,21 +59,60 @@ export default function ResumeBuilderPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       
-      <div className="print:hidden">
-        <ToolLayout 
-          title="AI Resume Builder" 
-          description="Craft the perfect resume. Our minimalist, professional template is designed to pass Applicant Tracking Systems (ATS) and impress recruiters."
-        >
-          <ResumeBuilder />
-        </ToolLayout>
-      </div>
+      <style>{`
+        @media print {
+          @page { size: A4; margin: 0; }
+          html, body {
+            background: #fff !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+          }
+          body *:not(:has(div[class~="min-h-[1056px]"])):not(div[class~="min-h-[1056px]"]):not(div[class~="min-h-[1056px]"] *) {
+            display: none !important;
+          }
+          body *:has(div[class~="min-h-[1056px]"]) {
+            display: block !important;
+            position: static !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            background: transparent !important;
+            min-height: 0 !important;
+            max-width: none !important;
+            width: 100% !important;
+            height: auto !important;
+            overflow: visible !important;
+            transform: none !important;
+          }
+          div[class~="min-h-[1056px]"] {
+            display: block !important;
+            position: static !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-width: none !important;
+            margin: 0 !important;
+            border: 0 !important;
+            box-shadow: none !important;
+            transform: none !important;
+          }
+        }
+      `}</style>
 
-      <div className="hidden print:block w-full">
+      <ToolLayout 
+        title="AI Resume Builder" 
+        description="Craft the perfect resume. Our minimalist, professional template is designed to pass Applicant Tracking Systems (ATS) and impress recruiters."
+      >
         <ResumeBuilder />
-      </div>
+      </ToolLayout>
 
-      <div className="container mx-auto px-4 md:px-6 mb-8">
-        <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Tools", url: "/tools" }, { name: "resume builder", url: "/tools/resume-builder" }]} />
+      <div className="container mx-auto px-4 md:px-6 mb-8 print:hidden">
+        <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Tools", url: "/tools" }, { name: "Resume Builder", url: "/tools/resume-builder" }]} />
       </div>
       <div className="container mx-auto px-4 md:px-6 max-w-5xl print:hidden">
         <RelatedTools relatedToolIds={['cover-letter', 'salary', 'word-counter', 'business-name']} />
@@ -143,7 +170,7 @@ export default function ResumeBuilderPage() {
           </div>
         </div>
       </section>
-      <div className="container mx-auto px-4 md:px-6 pb-20">
+      <div className="container mx-auto px-4 md:px-6 pb-20 print:hidden">
         <InternalLinks category="tool" currentSlug="resume-builder" />
       </div>
     </>
