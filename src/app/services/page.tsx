@@ -58,7 +58,7 @@ const services = [
   {
     id: "04",
     title: "Next.js Development",
-    desc: "The modern web's fastest framework. We build hyper-fast, SEO-friendly applications that dominate organic search.",
+    desc: "Fast React-based framework for SEO-friendly web applications engineered to perform strongly in organic search.",
     features: ["Server-Side Rendering (SSR)", "App Router & Server Components", "Automatic Optimization", "Vercel deployment"],
     slug: "nextjs-development-moradabad",
   },
@@ -72,7 +72,7 @@ const services = [
   {
     id: "06",
     title: "SEO Services",
-    desc: "Data-driven growth. We engineer websites to dominate search engines through technical excellence, semantic architecture, and Core Web Vitals.",
+    desc: "Data-driven growth. We engineer websites to improve visibility in search engines through technical clarity, semantic architecture, and Core Web Vitals.",
     features: ["Technical SEO audits", "Core Web Vitals optimization", "Local SEO for Moradabad", "Content strategy"],
     slug: "seo-services-moradabad",
   },

@@ -51,6 +51,18 @@ const SEO_OVERRIDES: Record<string, { title: string; description: string }> = {
     title: "PTR, PTC & MRP Explained for Hospitals | Warsi WebWorks",
     description: "Plain guide to PTR, PTC and MRP for UP hospital pharmacies, including a labelled sample price table and notes on disclosure versus price control.",
   },
+  "nextjs-vs-react-for-seo": {
+    title: "Next.js vs React for SEO (2026 Guide) | Warsi WebWorks",
+    description: "How server-side rendering in Next.js compares with client-side React for crawling, metadata, Core Web Vitals and organic search visibility.",
+  },
+  "hindi-multi-language-support-seo": {
+    title: "Hindi & English Website SEO Guide (UP) | Warsi WebWorks",
+    description: "Practical guide to adding Hindi pages properly with lang=\"hi\", reciprocal hreflang tags, self-hosted Devanagari fonts and localized metadata.",
+  },
+  "digital-transformation-playbook-local-shops": {
+    title: "Digital Playbook for Local UP Shops | Warsi WebWorks",
+    description: "Practical steps for retail shops in Moradabad and Western UP: Google Business Profile, mobile catalog websites, QR codes and realistic INR budgets.",
+  },
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
