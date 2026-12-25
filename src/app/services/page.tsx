@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Web Development, Ecommerce and SEO Services | Warsi WebWorks",
@@ -162,6 +163,78 @@ export default function ServicesPage() {
             </Link>
           ))}
         </div>
+
+        {/* Healthcare & Pharmacy Websites */}
+        <section className="mt-20 border-t border-border-subtle pt-16">
+          <p className="text-text-muted font-semibold tracking-[0.08em] uppercase text-[11px] mb-3">
+            Specialized Sector Solutions
+          </p>
+          <h2 className="text-3xl md:text-4xl font-bold text-text-primary tracking-tight mb-4">
+            Healthcare &amp; Pharmacy Websites
+          </h2>
+          <p className="text-text-body max-w-2xl mb-10 leading-relaxed">
+            Dedicated INR-priced website builds for hospital pharmacies, retail medical stores, and
+            clinics running teleconsultations.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <Link
+              href="/hospital-pharmacy-website"
+              className="group bg-card border border-border-subtle rounded-[12px] p-6 hover:bg-card-hover hover:border-accent/30 transition-all duration-150"
+            >
+              <p className="text-xs font-semibold text-accent mb-2">
+                From {SITE.pricing.hospitalPharmacy.from}
+              </p>
+              <h3 className="text-xl font-bold text-text-primary mb-2 group-hover:text-accent transition-colors">
+                Hospital Pharmacy Website (PTR/PTC)
+              </h3>
+              <p className="text-sm text-text-body leading-relaxed mb-4">
+                Managed setup with licence &amp; pharmacist details, PTR/PTC medicine list, counter QR
+                poster, and optional weekly manual spreadsheet updates.
+              </p>
+              <span className="text-accent font-semibold text-sm inline-block group-hover:translate-x-1 transition-transform">
+                View package &rarr;
+              </span>
+            </Link>
+
+            <Link
+              href="/website-development-for-pharmacies"
+              className="group bg-card border border-border-subtle rounded-[12px] p-6 hover:bg-card-hover hover:border-accent/30 transition-all duration-150"
+            >
+              <p className="text-xs font-semibold text-accent mb-2">
+                From {SITE.pricing.pharmacy.from}
+              </p>
+              <h3 className="text-xl font-bold text-text-primary mb-2 group-hover:text-accent transition-colors">
+                Medical Store Website
+              </h3>
+              <p className="text-sm text-text-body leading-relaxed mb-4">
+                Done-for-you public website for retail chemists with licence details, pharmacist profile,
+                counter QR poster, and optional weekly manual updates.
+              </p>
+              <span className="text-accent font-semibold text-sm inline-block group-hover:translate-x-1 transition-transform">
+                View package &rarr;
+              </span>
+            </Link>
+
+            <Link
+              href="/website-development-for-telemedicine"
+              className="group bg-card border border-border-subtle rounded-[12px] p-6 hover:bg-card-hover hover:border-accent/30 transition-all duration-150"
+            >
+              <p className="text-xs font-semibold text-accent mb-2">
+                From {SITE.pricing.telemedicine.from}
+              </p>
+              <h3 className="text-xl font-bold text-text-primary mb-2 group-hover:text-accent transition-colors">
+                Telemedicine Website
+              </h3>
+              <p className="text-sm text-text-body leading-relaxed mb-4">
+                Custom teleconsultation platforms aligned with India&apos;s 2020 guidelines: RMP display,
+                consent, video SDK, UPI receipts, and prescriptions.
+              </p>
+              <span className="text-accent font-semibold text-sm inline-block group-hover:translate-x-1 transition-transform">
+                View details &rarr;
+              </span>
+            </Link>
+          </div>
+        </section>
       </div>
     </main>
   );

@@ -30,6 +30,9 @@ const INDUSTRY_ROUTES = [
   "website-development-for-startups",
   "ecommerce-for-manufacturers",
   "seo-services-for-manufacturers",
+  "hospital-pharmacy-website",
+  "website-development-for-pharmacies",
+  "website-development-for-telemedicine",
 ];
 
 const PORTFOLIO_SLUGS = ["aura-commerce", "fintech-core", "nexus-health"];

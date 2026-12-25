@@ -415,6 +415,43 @@ export default function UpFsdaHindiGuidePage() {
             </ul>
           </section>
 
+          {/* Managed Website Packages */}
+          <section className="mb-14">
+            <h2 className="text-2xl md:text-3xl font-bold text-text-primary mb-3">
+              हमारी मैनेज्ड वेबसाइट सेवाएं
+            </h2>
+            <p className="text-sm md:text-base text-text-body leading-relaxed mb-6">
+              साप्ताहिक Excel/CSV स्टॉक अपडेट हमारी टीम खुद हाथ से फॉर्मेट करके वेबसाइट पर डालती है — बस
+              अपनी फाइल WhatsApp या ईमेल पर भेज दें। कोई सेल्फ-सर्विस अपलोड पोर्टल अभी उपलब्ध नहीं है।
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Link
+                href="/hospital-pharmacy-website"
+                className="bg-card border border-border-subtle hover:border-accent/40 rounded-[12px] p-5 transition-colors"
+              >
+                <p className="text-xs font-semibold text-accent mb-1">
+                  शुरुआत: {SITE.pricing.hospitalPharmacy.from} से
+                </p>
+                <p className="text-lg font-bold text-text-primary mb-1">अस्पताल फार्मेसी वेबसाइट (PTR/PTC)</p>
+                <p className="text-sm text-text-muted">
+                  कंपनी, ब्रांड, जेनेरिक, PTR/PTC सूची, QR पोस्टर और वैकल्पिक साप्ताहिक अपडेट सेवा।
+                </p>
+              </Link>
+              <Link
+                href="/website-development-for-pharmacies"
+                className="bg-card border border-border-subtle hover:border-accent/40 rounded-[12px] p-5 transition-colors"
+              >
+                <p className="text-xs font-semibold text-accent mb-1">
+                  शुरुआत: {SITE.pricing.pharmacy.from} से
+                </p>
+                <p className="text-lg font-bold text-text-primary mb-1">मेडिकल स्टोर वेबसाइट</p>
+                <p className="text-sm text-text-muted">
+                  लाइसेंस विवरण, फार्मासिस्ट प्रोफाइल, स्टॉक लिस्ट, QR पोस्टर और सीधी मानवीय सहायता।
+                </p>
+              </Link>
+            </div>
+          </section>
+
           {/* CTA */}
           <section className="bg-card border border-border-subtle rounded-[16px] p-8 text-center">
             <h2 className="text-2xl md:text-3xl font-bold text-text-primary mb-3">

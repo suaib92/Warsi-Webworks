@@ -24,12 +24,13 @@ const LINK_RULES: LinkRule[] = [
   { keyword: /React/i, url: "/services/react-development-moradabad", exactMatch: true },
   { keyword: /SEO/i, url: "/services/seo-services-moradabad", exactMatch: true },
 
-  // Pharmacy & UP FSDA rules (must precede general Healthcare/Clinics rules)
+  // Pharmacy, UP FSDA & telemedicine rules (must precede general Healthcare/Clinics rules)
   { keyword: "UP FSDA", url: "/blog/up-fsda-pharmacy-website-rule-2026", exactMatch: true },
-  { keyword: /pharmacy website/i, url: "/blog/up-fsda-pharmacy-website-rule-2026" },
-  { keyword: /hospital pharmacy/i, url: "/blog/up-fsda-pharmacy-website-rule-2026" },
+  { keyword: /hospital pharmac(?:y|ies)/i, url: "/hospital-pharmacy-website" },
+  { keyword: /(?:medical store|pharmacy) website/i, url: "/website-development-for-pharmacies" },
   { keyword: "PTR", url: "/blog/ptr-ptc-mrp-hospital-medicine-price", exactMatch: true },
   { keyword: "PTC", url: "/blog/ptr-ptc-mrp-hospital-medicine-price", exactMatch: true },
+  { keyword: /telemedicine/i, url: "/website-development-for-telemedicine" },
 
   // Industries
   { keyword: /B2B Manufacturers/i, url: "/website-development-for-manufacturers" },

@@ -1495,7 +1495,7 @@ export const blogPosts: BlogPost[] = [
         <li><strong>Circular / Order number:</strong> ${PHARMACY_RULE.circularNote}</li>
         <li><strong>Retail PTR &amp; PTC conflict:</strong> Most press coverage emphasizes PTR/PTC medicine price disclosure for hospital pharmacies, while the 12 October 2026 TeamLease RegTech summary also listed PTR/PTC under retail pharmacy requirements. Check with your district Drug Inspector before publishing or omitting prices.</li>
         <li><strong>Industry association objection:</strong> Pharmabiz (13 October 2026) reported that the Uttar Pradesh Chemists and Druggists Association (UPCDA) raised concerns over the cost and administrative burden on small and rural chemists. Requirements may change or be clarified.</li>
-        <li><strong>Telemedicine is separate:</strong> Online doctor consultations and telemedicine are not part of this reported UP FSDA website rule; they are governed separately under India's 2020 Telemedicine Practice Guidelines.</li>
+        <li><strong>Telemedicine is separate:</strong> Online doctor consultations and telemedicine are not part of this reported UP FSDA website rule; they are governed separately under India's 2020 Telemedicine Practice Guidelines. See our <a href="/website-development-for-telemedicine">telemedicine website development service</a> for separate consultation platform scope.</li>
         <li><strong>No guidance on sharing a licence or stock:</strong> We make no claim about whether a medical store and a hospital may share a single drug licence, website, or stock list. Because drug licences are premises-specific, seek confirmation from your district Drug Inspector or a qualified legal advisor.</li>
       </ul>
 
@@ -1509,7 +1509,7 @@ export const blogPosts: BlogPost[] = [
           .join("\n        ")}
       </ul>
 
-      <p><strong>Need help setting up a pharmacy or hospital disclosure website?</strong> <a href="/contact">Contact Warsi WebWorks</a> to discuss requirements in Moradabad, Amroha, Rampur, Sambhal, and nearby districts.</p>
+      <p><strong>Need help setting up a pharmacy or hospital disclosure website?</strong> Explore our managed <a href="/hospital-pharmacy-website">hospital pharmacy website (PTR/PTC)</a> or <a href="/website-development-for-pharmacies">medical store website</a> setup—where our team handles weekly Excel/CSV updates manually on request—or <a href="/contact">contact Warsi WebWorks</a> for Moradabad, Amroha, Rampur, Sambhal, and nearby districts.</p>
       <p><small><em>${PHARMACY_RULE.disclaimer} Last checked: ${PHARMACY_RULE.lastChecked}.</em></small></p>
     `
   },
@@ -1604,6 +1604,8 @@ export const blogPosts: BlogPost[] = [
 
       <h2 id="next-steps">Related Guides &amp; Free QR Poster</h2>
       <ul>
+        <li><a href="/hospital-pharmacy-website">Hospital Pharmacy Website Setup (PTR/PTC Price List &amp; QR Code)</a></li>
+        <li><a href="/website-development-for-pharmacies">Medical Store Website Setup (Managed Weekly Stock Updates)</a></li>
         <li><a href="/blog/up-fsda-pharmacy-website-rule-2026">UP FSDA Pharmacy Website Rule (2026): Press Reports &amp; Checklist</a></li>
         <li><a href="/up-fsda-medical-store-website-hindi">हिंदी गाइड: यूपी एफएसडीए मेडिकल स्टोर व अस्पताल फार्मेसी वेबसाइट नियम</a></li>
         <li><a href="/tools/pharmacy-qr-poster">Free Printable Pharmacy QR Code Poster Generator</a></li>

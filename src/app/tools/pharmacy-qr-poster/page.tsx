@@ -158,8 +158,10 @@ export default function PharmacyQrPosterPage() {
             </li>
           </ul>
           <p>
-            Need help building the public website linked by your QR code?{' '}
-            <Link href="/contact">Contact Warsi WebWorks</Link> to discuss your store or hospital requirements.
+            Need help building the public website linked by your QR code? Explore our managed setup options for{' '}
+            <Link href="/hospital-pharmacy-website">hospital pharmacies (PTR/PTC)</Link> and{' '}
+            <Link href="/website-development-for-pharmacies">retail medical stores</Link>, or{' '}
+            <Link href="/contact">contact Warsi WebWorks</Link> to discuss your requirements.
           </p>
           <p className="text-sm text-text-muted">{PHARMACY_RULE.disclaimer}</p>
         </div>

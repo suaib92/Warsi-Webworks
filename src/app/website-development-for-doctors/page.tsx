@@ -218,6 +218,15 @@ export default function DoctorsWebsiteDevelopment() {
             According to press reports, hospitals and pharmacies in Uttar Pradesh are being asked to maintain a public website and display a counter QR code with licence, pharmacist, stock, and (for hospital pharmacies) PTR/PTC price details. Always confirm exact requirements with your district Drug Inspector — Warsi WebWorks is a private software company, not affiliated with UP FSDA, and this note is informational only, not legal advice.
           </p>
           <div className="flex flex-wrap gap-3 text-sm font-semibold">
+            <Link href="/hospital-pharmacy-website" className="inline-flex items-center px-4 py-2 rounded-[8px] bg-accent text-white hover:bg-accent-hover transition-colors">
+              Hospital Pharmacy Website (from {SITE.pricing.hospitalPharmacy.from})
+            </Link>
+            <Link href="/website-development-for-pharmacies" className="inline-flex items-center px-4 py-2 rounded-[8px] border border-border-subtle bg-card text-text-primary hover:border-accent hover:text-accent transition-colors">
+              Pharmacy Website (from {SITE.pricing.pharmacy.from})
+            </Link>
+            <Link href="/website-development-for-telemedicine" className="inline-flex items-center px-4 py-2 rounded-[8px] border border-border-subtle bg-card text-text-primary hover:border-accent hover:text-accent transition-colors">
+              Telemedicine Website (from {SITE.pricing.telemedicine.from})
+            </Link>
             <Link href="/blog/up-fsda-pharmacy-website-rule-2026" className="inline-flex items-center px-4 py-2 rounded-[8px] border border-border-subtle bg-card text-text-primary hover:border-accent hover:text-accent transition-colors">
               UP FSDA Pharmacy Guide (English)
             </Link>

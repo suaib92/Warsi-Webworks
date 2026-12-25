@@ -68,6 +68,15 @@ export default function Footer() {
               <li>
                 <Link href="/services/seo-services-moradabad" className="text-text-body hover:text-accent-light transition-colors">SEO Services</Link>
               </li>
+              <li>
+                <Link href="/hospital-pharmacy-website" className="text-text-body hover:text-accent-light transition-colors">Hospital Pharmacy Website</Link>
+              </li>
+              <li>
+                <Link href="/website-development-for-pharmacies" className="text-text-body hover:text-accent-light transition-colors">Pharmacy Website</Link>
+              </li>
+              <li>
+                <Link href="/website-development-for-telemedicine" className="text-text-body hover:text-accent-light transition-colors">Telemedicine Website</Link>
+              </li>
             </ul>
           </div>
 
