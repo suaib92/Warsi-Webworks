@@ -1,20 +1,14 @@
  
 
 
-const metrics = [
-  { label: "Projects Delivered", value: 150, suffix: "+" },
-  { label: "Client Satisfaction", value: 99, suffix: "%" },
-  { label: "Performance Score", value: 100, suffix: "/100" },
-  { label: "Support Availability", value: 24, suffix: "/7" }
-];
+import { SITE } from "@/data/site";
 
-function Counter({ value, suffix }: { value: number, suffix: string }) {
-  return (
-    <div className="text-5xl md:text-7xl font-bold text-primary mb-2 drop-shadow-[0_0_15px_rgba(var(--primary),0.5)]">
-      {value}{suffix}
-    </div>
-  );
-}
+const metrics = [
+  { label: "Years Experience", value: SITE.experienceYears },
+  { label: "Projects Delivered", value: SITE.projectsCount },
+  { label: "Business Hours", value: "Mon–Sat" },
+  { label: "Starting Budget", value: "₹30k+" },
+];
 
 export default function Metrics() {
   return (
@@ -25,24 +19,20 @@ export default function Metrics() {
 
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="text-center mb-16">
-          <h2 
-            className="text-3xl md:text-5xl font-bold mb-4"
-          >
+          <h2 className="text-3xl md:text-5xl font-bold mb-4">
             Why Choose <span className="text-primary">Us</span>
           </h2>
-          <p 
-            className="text-muted-foreground text-lg max-w-2xl mx-auto"
-          >
-            We let our results speak for themselves. Partner with an agency that delivers excellence consistently.
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            Transparent engineering, clear INR pricing, and direct communication with the developer building your site.
           </p>
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 text-center">
-          {metrics.map((metric, index) => (
-            <div 
-              key={index}
-            >
-              <Counter value={metric.value} suffix={metric.suffix} />
+          {metrics.map((metric) => (
+            <div key={metric.label}>
+              <div className="text-4xl md:text-6xl font-bold text-primary mb-2">
+                {metric.value}
+              </div>
               <div className="text-sm md:text-lg font-medium text-muted-foreground uppercase tracking-wider">
                 {metric.label}
               </div>

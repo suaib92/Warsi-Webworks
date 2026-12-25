@@ -1,18 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Gauge, Search, Star, TrendingUp } from "lucide-react";
+import { ArrowRight, Code2, Layers, TrendingUp } from "lucide-react";
+import { SITE } from "@/data/site";
 
-const featuredWork = [
+const referenceBuilds = [
   {
     name: "Aura Commerce",
-    sector: "Ecommerce build",
-    metric: "+38% conversion lift",
+    sector: "Ecommerce architecture",
+    detail: "Headless catalog & checkout",
     image: "/images/portfolio/aura-commerce/thumbnail.webp",
   },
   {
     name: "Nexus Health",
-    sector: "Healthcare website",
-    metric: "1.2s mobile LCP",
+    sector: "Healthcare architecture",
+    detail: "Patient & appointment portal",
     image: "/images/portfolio/nexus-health/thumbnail.webp",
   },
 ];
@@ -31,18 +32,13 @@ export default function Hero() {
           <div className="w-full lg:w-7/12 flex flex-col justify-center text-left relative z-20 pointer-events-auto">
             <div className="flex flex-wrap items-center gap-3 mb-8">
               <div className="flex items-center gap-2 bg-card/90 border border-border-subtle rounded-[8px] px-4 py-2">
-                <div className="flex -space-x-1">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <Star key={star} className="w-4 h-4 fill-accent-light text-accent-light" />
-                  ))}
-                </div>
-                <span className="text-sm font-medium text-text-primary">5.0 Google Rating</span>
+                <span className="text-sm font-medium text-text-primary">Moradabad &amp; India</span>
               </div>
               <div className="hidden sm:flex items-center gap-2 bg-[#0f0f0f] text-white border border-[#0f0f0f] rounded-[8px] px-4 py-2">
-                <span className="text-sm font-medium">50+ Clients Worldwide</span>
+                <span className="text-sm font-medium">{SITE.projectsCount} Projects Delivered</span>
               </div>
               <div className="flex items-center gap-2 bg-[#e7f6ef] border border-[#b9dfcd] rounded-[8px] px-4 py-2">
-                <TrendingUp className="w-4 h-4 text-[#0d7a4f]" />
+                <TrendingUp className="w-4 h-4 text-[#0d7a4f]" aria-hidden="true" />
                 <span className="text-xs font-bold text-[#0d5f40] uppercase">Website Development Company Moradabad</span>
               </div>
             </div>
@@ -57,7 +53,7 @@ export default function Hero() {
 
             <div className="mt-8">
               <h2 className="text-lg md:text-2xl text-text-body font-medium max-w-2xl leading-[1.65]">
-                <strong className="text-text-primary font-bold">Premium Website Development Company in Moradabad.</strong> Engineering high-performance digital solutions that rank, convert, and scale.
+                <strong className="text-text-primary font-bold">Website Development Company in Moradabad.</strong> Building fast Next.js &amp; React websites tailored for local businesses, exporters, and growing brands.
               </h2>
             </div>
 
@@ -67,27 +63,27 @@ export default function Hero() {
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link href="/portfolio" className="w-full sm:w-auto h-14 px-8 inline-flex items-center justify-center text-lg font-semibold border border-border-subtle text-text-primary bg-card/80 hover:bg-card hover:border-accent hover:text-accent rounded-[8px] transition-all duration-300 group">
-                View Work
+                View Builds
                 <ArrowRight className="ml-2 w-5 h-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
               </Link>
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 pt-12 border-t border-border-subtle/50 w-full max-w-2xl">
               <div>
-                <h4 className="text-3xl font-black text-text-primary mb-1">5.0</h4>
-                <p className="text-xs text-text-muted uppercase font-semibold">Google Reviews</p>
-              </div>
-              <div>
-                <h4 className="text-3xl font-black text-text-primary mb-1">50+</h4>
-                <p className="text-xs text-text-muted uppercase font-semibold">Projects Delivered</p>
-              </div>
-              <div>
-                <h4 className="text-3xl font-black text-text-primary mb-1">6+</h4>
+                <h4 className="text-3xl font-black text-text-primary mb-1">{SITE.experienceYears}</h4>
                 <p className="text-xs text-text-muted uppercase font-semibold">Years Experience</p>
               </div>
               <div>
-                <h4 className="text-3xl font-black text-text-primary mb-1">&lt;1h</h4>
-                <p className="text-xs text-text-muted uppercase font-semibold">Response Time</p>
+                <h4 className="text-3xl font-black text-text-primary mb-1">{SITE.projectsCount}</h4>
+                <p className="text-xs text-text-muted uppercase font-semibold">Projects Delivered</p>
+              </div>
+              <div>
+                <h4 className="text-3xl font-black text-text-primary mb-1">{SITE.pricing.business.from}</h4>
+                <p className="text-xs text-text-muted uppercase font-semibold">Starting Price</p>
+              </div>
+              <div>
+                <h4 className="text-3xl font-black text-text-primary mb-1">Next.js</h4>
+                <p className="text-xs text-text-muted uppercase font-semibold">&amp; React Stack</p>
               </div>
             </div>
           </div>
@@ -110,17 +106,17 @@ export default function Hero() {
                 <div className="bg-card p-4 md:p-5">
                   <div className="mb-4 flex items-center justify-between gap-4">
                     <div>
-                      <p className="text-xs font-bold uppercase text-accent">Selected builds</p>
-                      <h3 className="text-2xl font-black text-text-primary">Fast sites, real outcomes.</h3>
+                      <p className="text-xs font-bold uppercase text-accent">Reference builds</p>
+                      <h3 className="text-2xl font-black text-text-primary">Modern stack, clean UX.</h3>
                     </div>
                     <div className="hidden items-center gap-2 rounded-[8px] border border-border-subtle bg-base px-3 py-2 sm:flex">
-                      <Gauge className="h-4 w-4 text-[#0d7a4f]" />
-                      <span className="text-sm font-bold text-text-primary">95+ Lighthouse</span>
+                      <Code2 className="h-4 w-4 text-[#0d7a4f]" aria-hidden="true" />
+                      <span className="text-sm font-bold text-text-primary">Next.js &amp; React</span>
                     </div>
                   </div>
 
                   <div className="grid gap-4">
-                    {featuredWork.map((work, index) => (
+                    {referenceBuilds.map((work, index) => (
                       <Link
                         key={work.name}
                         href="/portfolio"
@@ -131,7 +127,7 @@ export default function Hero() {
                         <div className="relative h-24 overflow-hidden rounded-[6px] border border-border-subtle bg-surface md:h-28">
                           <Image
                             src={work.image}
-                            alt={`${work.name} website preview`}
+                            alt={`${work.name} reference preview`}
                             fill
                             sizes="(min-width: 768px) 150px, 112px"
                             className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -143,8 +139,8 @@ export default function Hero() {
                             <p className="mt-1 text-xs font-medium uppercase text-text-muted">{work.sector}</p>
                           </div>
                           <div className="mt-4 flex items-center gap-2 text-sm font-bold text-[#0d7a4f]">
-                            <Search className="h-4 w-4" />
-                            <span>{work.metric}</span>
+                            <Layers className="h-4 w-4 shrink-0" aria-hidden="true" />
+                            <span>{work.detail}</span>
                           </div>
                         </div>
                       </Link>

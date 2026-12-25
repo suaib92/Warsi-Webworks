@@ -56,7 +56,7 @@ export default function HomePillarContent() {
             <div id="headless-architecture" className="scroll-mt-32 mb-16">
               <h2 className="text-3xl font-bold text-text-primary mb-6">2. Headless Architecture Explained</h2>
               <p className="leading-relaxed mb-6">
-                To achieve the blistering speeds required to dominate modern search algorithms and user expectations, we employ an engineering paradigm known as <strong>Headless Architecture</strong>. 
+                To achieve the fast load speeds expected by modern search algorithms and users, we employ an engineering paradigm known as <strong>Headless Architecture</strong>. 
               </p>
               <p className="leading-relaxed mb-6">
                 In a traditional monolithic system (like legacy Magento or standard WordPress), the &quot;head&quot; (the frontend design that the user interacts with) is tightly coupled with the &quot;body&quot; (the backend database where your content and code live). Every time a user clicks a link, the server must query the database, assemble the HTML, and send it back. Under heavy traffic, this monolithic structure buckles, causing severe latency or total server crashes.
@@ -66,7 +66,7 @@ export default function HomePillarContent() {
                 Headless Architecture severs this connection. We build a highly custom, lightning-fast frontend utilizing React and Next.js. This frontend is then connected to a headless CMS (Content Management System) like Sanity or Strapi via secure APIs. 
               </p>
               <ul className="list-disc pl-6 space-y-3 mb-8">
-                <li><strong>Unmatched Speed:</strong> Because Next.js pre-generates the pages into static files, they are served instantly from global Edge Networks. There is no database to query when the user hits the page.</li>
+                <li><strong>Fast Delivery:</strong> Because Next.js pre-generates pages into static files, they are served directly from global Edge Networks without waiting on a database query for every visit.</li>
                 <li><strong>Iron-Clad Security:</strong> Without a direct connection between the frontend interface and the database, traditional hacking vectors (like SQL injections) are virtually eliminated.</li>
                 <li><strong>Future-Proof Flexibility:</strong> If you decide to change your backend CRM or inventory system in three years, you do not need to rebuild your website. You simply swap the API endpoint.</li>
               </ul>
@@ -101,7 +101,7 @@ export default function HomePillarContent() {
               </p>
               <h3 className="text-2xl font-bold text-text-primary mt-8 mb-4">Core Web Vitals & The Speed Advantage</h3>
               <p className="leading-relaxed mb-6">
-                Google explicitly uses your website&apos;s speed as a ranking factor. They measure Largest Contentful Paint (LCP), Cumulative Layout Shift (CLS), and Interaction to Next Paint (INP). If your site fails these metrics, Google will actively suppress your rankings, regardless of how good your content is. By building our platforms with Next.js, we guarantee near-perfect Core Web Vitals scores out of the box, immediately vaulting you over slower competitors.
+                Google explicitly uses your website&apos;s speed as a ranking factor. They measure Largest Contentful Paint (LCP), Cumulative Layout Shift (CLS), and Interaction to Next Paint (INP). If your site fails these metrics, rankings and user retention suffer regardless of how good your content is. By building our platforms with Next.js, we structure them around strong Core Web Vitals performance from the start.
               </p>
               <h3 className="text-2xl font-bold text-text-primary mt-8 mb-4">Programmatic SEO for Large Catalogs</h3>
               <p className="leading-relaxed mb-6">
@@ -109,7 +109,7 @@ export default function HomePillarContent() {
               </p>
               <h3 className="text-2xl font-bold text-text-primary mt-8 mb-4">Semantic Schema Engineering</h3>
               <p className="leading-relaxed mb-6">
-                We do not leave it to Google to guess what your business does. We inject sophisticated JSON-LD structured data deep into your codebase. This code explicitly tells search engine crawlers: &quot;This is a product, it costs exactly this much, it has 45 five-star reviews, and here are the technical specifications.&quot; This data structuring is critical not just for Google Search, but for Answer Engine Optimization (AEO)—ensuring AI models like ChatGPT cite your business as the definitive source of truth in your industry.
+                We do not leave it to Google to guess what your business does. We inject accurate JSON-LD structured data matching visible page content. This helps search crawlers understand your organization, services, products, and FAQs clearly—supporting both traditional search and AI-assisted answer tools.
               </p>
             </div>
 
@@ -120,10 +120,10 @@ export default function HomePillarContent() {
                 Over 60% of all global web traffic currently originates from mobile devices. Google uses &quot;Mobile-First Indexing,&quot; meaning they primarily use the mobile version of your website for ranking and indexing. If your mobile experience is an afterthought, your entire digital strategy is fundamentally flawed.
               </p>
               <p className="leading-relaxed mb-6">
-                We design and engineer natively for mobile devices first. We focus heavily on &quot;thumb-zones&quot;—ensuring that primary navigation and checkout buttons are easily reachable on large smartphones. We utilize CSS Grid and Flexbox to create fluid layouts that adapt flawlessly to any screen size, and we aggressively optimize images so they do not drain a user&apos;s mobile data plan. 
+                We design and engineer natively for mobile devices first. We focus heavily on &quot;thumb-zones&quot;—ensuring that primary navigation and checkout buttons are easily reachable on large smartphones. We utilize CSS Grid and Flexbox to create fluid layouts that adapt cleanly across screen sizes, and we optimize images so they do not waste mobile bandwidth. 
               </p>
               <p className="leading-relaxed mb-6">
-                For businesses requiring deeper engagement, we engineer premium cross-platform mobile applications using React Native. This allows us to deploy highly performant, offline-capable iOS and Android applications from a single codebase, drastically reducing your development timeline and long-term maintenance costs.
+                For businesses requiring deeper engagement, we build cross-platform mobile applications using React Native. This allows us to ship iOS and Android applications from a single codebase, reducing development time and long-term maintenance overhead.
               </p>
             </div>
 
@@ -134,7 +134,7 @@ export default function HomePillarContent() {
                 A high-performance digital platform requires a significant investment, and like any serious business investment, it must yield a measurable return. We do not operate on vanity metrics like &quot;impressions&quot; or &quot;page views.&quot; We focus on metrics that directly impact your P&L statement: Customer Acquisition Cost (CAC), Lifetime Value (LTV), and Conversion Rate (CVR).
               </p>
               <p className="leading-relaxed mb-6">
-                Before launch, we implement advanced analytics infrastructure. We deploy Google Tag Manager (GTM) to track highly specific user events—not just button clicks, but scroll depth, video engagement, and form abandonment points. We integrate server-side tracking (like the Facebook Conversions API) to bypass ad-blockers and iOS privacy restrictions, ensuring you have 100% accurate data on exactly which marketing channels are driving actual revenue.
+                Before launch, we implement practical analytics tracking—configuring Google Analytics 4 and event tracking for enquiries, WhatsApp clicks, phone clicks, and key conversion steps so you can see which channels bring real leads.
               </p>
               <p className="leading-relaxed mb-6">
                 By treating your digital presence as a measurable, iterative software product rather than a static brochure, we transform your website from a sunk marketing cost into a predictable, scalable engine for enterprise growth.

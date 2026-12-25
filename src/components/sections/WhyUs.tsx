@@ -6,26 +6,26 @@ const stories = [
   {
     id: "01",
     title: "Fast Delivery",
-    content: "We don't believe in endless development cycles. By utilizing the modern MERN stack and Next.js architectures, we cut time-to-market in half without sacrificing a single pixel of quality. Your competitors are moving fast; we help you move faster.",
+    content: "We avoid endless development cycles. By utilizing modern React and Next.js architectures, we move quickly from scope to launch without sacrificing code quality or maintainability.",
     highlight: "Speed to Market"
   },
   {
     id: "02",
     title: "SEO Focus",
-    content: "A beautiful website is useless if nobody sees it. We engineer our platforms with semantic HTML, server-side rendering, and flawless Core Web Vitals to ensure you dominate Google rankings from day one.",
-    highlight: "Organic Dominance"
+    content: "A well-designed website needs to be discoverable. We engineer our platforms with semantic HTML, server-side rendering, and strong Core Web Vitals foundations to support organic search visibility.",
+    highlight: "Technical SEO"
   },
   {
     id: "03",
     title: "Mobile First",
-    content: "Over 70% of your traffic is on mobile. We don't just 'make it responsive'. We design specifically for the thumb, optimizing touch targets, animations, and load times for cellular networks.",
-    highlight: "Flawless Mobile"
+    content: "Most local visitors browse on phones. We design specifically for mobile screens, keeping touch targets clear, layouts readable, and pages light on cellular networks.",
+    highlight: "Mobile-First UX"
   },
   {
     id: "04",
     title: "Modern Stack",
-    content: "No legacy code. No bloated WordPress themes. We build on the same enterprise technologies used by Netflix, Uber, and Airbnb (React, Node, MongoDB) to ensure ultimate scalability.",
-    highlight: "Enterprise Tech"
+    content: "Clean, maintainable code without bloated page-builder themes. We build on React, Next.js, Node.js, and TypeScript so your site stays fast and easy to extend.",
+    highlight: "Modern Tech"
   },
   {
     id: "05",
@@ -55,7 +55,7 @@ export default function WhyUs() {
                 Why Choose Our <br /> Next.js & React Developers?
               </h2>
               <p className="text-text-body text-xl max-w-md">
-                Standard agencies build websites. We build scalable digital ecosystems designed for total market dominance.
+                We build maintainable websites and web apps focused on speed, clear user journeys, and real business enquiries.
               </p>
             </div>
           </div>

@@ -1,52 +1,52 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BarChart3, Gauge, MonitorSmartphone } from "lucide-react";
+import { ArrowRight, Code2, MonitorSmartphone, Search } from "lucide-react";
 
 const projects = [
   {
     id: "01",
     slug: "aura-commerce",
     title: "Aura Commerce",
-    category: "Headless ecommerce",
+    category: "Headless ecommerce demo",
     description:
-      "A storefront rebuilt around fast product discovery, clean checkout paths, and a merchandising system the team can actually operate.",
+      "A reference storefront architecture focused on fast product discovery, clean checkout paths, and manageable merchandising workflows.",
     tech: ["Next.js", "Shopify", "Tailwind"],
-    impact: "+140%",
-    impactLabel: "conversion rate",
+    scope: "Architecture demo",
+    scopeLabel: "Catalog & checkout",
     image: "/images/portfolio/aura-commerce/banner.webp",
   },
   {
     id: "02",
     slug: "fintech-core",
     title: "Fintech Core",
-    category: "Realtime web app",
+    category: "Realtime dashboard demo",
     description:
-      "A dense operations dashboard for market data, alerts, and trading controls without the usual enterprise UI drag.",
+      "A reference operations dashboard showing structured data tables, alert views, and responsive web-app patterns.",
     tech: ["React", "Node.js", "WebSockets"],
-    impact: "<50ms",
-    impactLabel: "data latency",
+    scope: "Capability build",
+    scopeLabel: "Realtime UI",
     image: "/images/portfolio/fintech-core/banner.webp",
   },
   {
     id: "03",
     slug: "nexus-health",
     title: "Nexus Health",
-    category: "Healthcare platform",
+    category: "Healthcare portal demo",
     description:
-      "A patient-first digital product designed for trust, accessibility, and high-intent appointment journeys.",
+      "A reference healthcare interface designed around accessibility, clear service navigation, and appointment booking flows.",
     tech: ["React Native", "Firebase", "WebRTC"],
-    impact: "50k+",
-    impactLabel: "active users",
+    scope: "Capability build",
+    scopeLabel: "Booking & portal",
     image: "/images/portfolio/nexus-health/banner.webp",
   },
 ];
 
 const proofPoints = [
   {
-    label: "Performance",
-    value: "95+",
-    icon: Gauge,
+    label: "Core stack",
+    value: "Next.js & React",
+    icon: Code2,
   },
   {
     label: "Responsive UX",
@@ -54,9 +54,9 @@ const proofPoints = [
     icon: MonitorSmartphone,
   },
   {
-    label: "Growth focus",
-    value: "Revenue first",
-    icon: BarChart3,
+    label: "Technical foundation",
+    value: "SEO & speed",
+    icon: Search,
   },
 ];
 
@@ -73,27 +73,23 @@ export default function Portfolio() {
       <div className="container relative z-10 mx-auto px-6 md:px-12">
         <div className="mb-14 grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
           <div>
-            <p               className="mb-4 text-xs font-bold uppercase text-accent"
-            >
-              Selected work
+            <p className="mb-4 text-xs font-bold uppercase text-accent">
+              Reference builds &amp; capabilities
             </p>
-            <h2               className="max-w-4xl text-4xl font-black leading-[1.05] text-text-primary md:text-6xl"
-            >
-              Websites that look premium and work under pressure.
+            <h2 className="max-w-4xl text-4xl font-black leading-[1.05] text-text-primary md:text-6xl">
+              Architecture examples built around real business needs.
             </h2>
           </div>
 
-          <div             className="max-w-xl lg:justify-self-end"
-          >
+          <div className="max-w-xl lg:justify-self-end">
             <p className="text-base leading-[1.7] text-text-body md:text-lg">
-              Every build below is designed around the business outcome first:
-              speed, search visibility, clear user journeys, and conversion.
+              These reference builds demonstrate the stacks, layouts, and workflows we engineer—not invented client metrics. Live client case studies are published only with permission.
             </p>
             <Link
               href="/portfolio"
               className="mt-7 inline-flex h-12 items-center justify-center rounded-[8px] border border-border-subtle bg-card px-6 text-sm font-bold text-text-primary transition-all duration-300 hover:border-accent hover:bg-card-hover hover:text-accent"
             >
-              View full portfolio
+              Explore reference builds
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </div>
@@ -117,7 +113,7 @@ export default function Portfolio() {
                 <div className="mb-7 flex items-center justify-between gap-4">
                   <span className="text-sm font-black text-text-muted">{featured.id}</span>
                   <span className="rounded-[8px] border border-border-subtle bg-surface px-3 py-1 text-xs font-bold uppercase text-text-muted">
-                    Featured build
+                    Reference build
                   </span>
                 </div>
 
@@ -131,12 +127,12 @@ export default function Portfolio() {
               </div>
 
               <div className="mt-10">
-                <div className="mb-7 grid grid-cols-[auto_1fr] items-end gap-4 border-t border-border-subtle pt-7">
-                  <span className="text-5xl font-black leading-none text-text-primary md:text-6xl">
-                    {featured.impact}
+                <div className="mb-7 border-t border-border-subtle pt-7">
+                  <span className="block text-2xl md:text-3xl font-black leading-tight text-text-primary">
+                    {featured.scope}
                   </span>
-                  <span className="pb-1 text-sm font-bold uppercase text-text-muted">
-                    {featured.impactLabel}
+                  <span className="mt-1 block text-sm font-bold uppercase text-text-muted">
+                    {featured.scopeLabel}
                   </span>
                 </div>
 
@@ -179,8 +175,8 @@ export default function Portfolio() {
                       <h3 className="mt-2 text-2xl font-black text-text-primary">{project.title}</h3>
                     </div>
                     <div className="text-right">
-                      <p className="text-2xl font-black text-text-primary">{project.impact}</p>
-                      <p className="text-xs font-bold uppercase text-text-muted">{project.impactLabel}</p>
+                      <p className="text-sm font-black text-text-primary">{project.scope}</p>
+                      <p className="text-xs font-bold uppercase text-text-muted">{project.scopeLabel}</p>
                     </div>
                   </div>
 
