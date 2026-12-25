@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Noto_Sans_Devanagari } from "next/font/google";
+import localFont from "next/font/local";
 import { AlertTriangle, CheckSquare, ExternalLink, FileText, MessageCircle, QrCode } from "lucide-react";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import { PHARMACY_RULE } from "@/data/pharmacyRule";
 import { SITE } from "@/data/site";
 
-const notoDevanagari = Noto_Sans_Devanagari({
-  subsets: ["devanagari"],
-  weight: ["400", "500", "600", "700"],
+// Self-hosted variable woff2 avoids Turbopack's next/font/google multi-weight query bug on Vercel.
+const notoDevanagari = localFont({
+  src: "./noto-sans-devanagari.woff2",
+  weight: "100 900",
+  style: "normal",
   display: "swap",
+  fallback: ["Inter", "system-ui", "sans-serif"],
 });
 
 const PAGE_URL = `${SITE.url}/up-fsda-medical-store-website-hindi`;
