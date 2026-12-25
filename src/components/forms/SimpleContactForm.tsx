@@ -23,7 +23,7 @@ function trackEvent(eventName: string, params: Record<string, string>) {
 
 type SimpleContactFormValues = z.infer<typeof simpleContactSchema>;
 
-export default function SimpleContactForm() {
+export default function SimpleContactForm({ source }: { source?: string } = {}) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -44,6 +44,7 @@ export default function SimpleContactForm() {
     
     try {
       const formData = new FormData();
+      if (source) formData.append("source", source);
       Object.entries(data).forEach(([key, value]) => {
         if (key !== "website" && value) formData.append(key, value);
       });
@@ -58,7 +59,12 @@ export default function SimpleContactForm() {
       
       if (response.ok) {
         setIsSuccess(true);
-        trackEvent("generate_lead", { form_name: "simple_contact_form" });
+        trackEvent(
+          "generate_lead",
+          source
+            ? { form_name: "simple_contact_form", form_source: source }
+            : { form_name: "simple_contact_form" }
+        );
       } else {
         setIsError(true);
       }

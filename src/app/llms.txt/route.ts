@@ -43,6 +43,12 @@ We build websites and web applications for:
 
 ## Recent Guides
 ${blogPosts.slice(0, 12).map(post => `- [${post.title}](${SITE.url}/blog/${post.slug}) - ${post.category}`).join('\n')}
+
+## UP FSDA Pharmacy Website Guides & Free Tool
+- [UP FSDA Pharmacy Website Rule Guide (English)](${SITE.url}/blog/up-fsda-pharmacy-website-rule-2026) — Summary of press reports, requirements table, enforcement updates, checklist, and unresolved questions (informational only; not legal advice).
+- [UP FSDA मेडिकल स्टोर और अस्पताल फार्मेसी वेबसाइट नियम (Hindi)](${SITE.url}/up-fsda-medical-store-website-hindi) — Plain-Hindi overview for chemists and hospital pharmacy operators around Moradabad and Amroha.
+- [Pharmacy QR Code Poster Generator (Free Browser Tool)](${SITE.url}/tools/pharmacy-qr-poster) — Printable A4 counter QR poster and readiness checklist that runs locally in the browser.
+- [PTR, PTC & MRP Explained for Hospital Pharmacies](${SITE.url}/blog/ptr-ptc-mrp-hospital-medicine-price) — Definitions and a clearly labelled fictional sample table for medicine price disclosure.
 `;
 
   return new NextResponse(content, {

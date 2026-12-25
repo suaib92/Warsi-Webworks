@@ -208,6 +208,30 @@ export default function DoctorsWebsiteDevelopment() {
 
       <section className="container mx-auto px-6 md:px-12 max-w-6xl mb-24">
         <InternalLinks category="service" currentSlug="website-development-for-doctors" />
+
+        <div className="mt-16 bg-surface border border-border-subtle rounded-[16px] p-8 md:p-10">
+          <p className="text-xs font-bold uppercase text-accent mb-2">Uttar Pradesh Update</p>
+          <h2 className="text-2xl md:text-3xl font-bold text-text-primary mb-4">
+            Reported UP FSDA Hospital Pharmacy Website Rule
+          </h2>
+          <p className="text-text-body leading-relaxed mb-4">
+            According to press reports, hospitals and pharmacies in Uttar Pradesh are being asked to maintain a public website and display a counter QR code with licence, pharmacist, stock, and (for hospital pharmacies) PTR/PTC price details. Always confirm exact requirements with your district Drug Inspector — Warsi WebWorks is a private software company, not affiliated with UP FSDA, and this note is informational only, not legal advice.
+          </p>
+          <div className="flex flex-wrap gap-3 text-sm font-semibold">
+            <Link href="/blog/up-fsda-pharmacy-website-rule-2026" className="inline-flex items-center px-4 py-2 rounded-[8px] border border-border-subtle bg-card text-text-primary hover:border-accent hover:text-accent transition-colors">
+              UP FSDA Pharmacy Guide (English)
+            </Link>
+            <Link href="/up-fsda-medical-store-website-hindi" className="inline-flex items-center px-4 py-2 rounded-[8px] border border-border-subtle bg-card text-text-primary hover:border-accent hover:text-accent transition-colors">
+              Hindi Guide (हिंदी)
+            </Link>
+            <Link href="/blog/ptr-ptc-mrp-hospital-medicine-price" className="inline-flex items-center px-4 py-2 rounded-[8px] border border-border-subtle bg-card text-text-primary hover:border-accent hover:text-accent transition-colors">
+              PTR, PTC &amp; MRP Explainer
+            </Link>
+            <Link href="/tools/pharmacy-qr-poster" className="inline-flex items-center px-4 py-2 rounded-[8px] border border-border-subtle bg-card text-text-primary hover:border-accent hover:text-accent transition-colors">
+              Free Pharmacy QR Poster
+            </Link>
+          </div>
+        </div>
         
         <div className="mt-16 text-center bg-card border border-border-subtle rounded-[24px] p-12 shadow-2xl">
           <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-6">Upgrade Your Clinical Infrastructure</h2>

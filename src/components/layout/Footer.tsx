@@ -88,6 +88,9 @@ export default function Footer() {
                 <Link href="/blog" className="text-text-body hover:text-accent-light transition-colors">Blog</Link>
               </li>
               <li>
+                <Link href="/blog/up-fsda-pharmacy-website-rule-2026" className="text-text-body hover:text-accent-light transition-colors">UP FSDA Pharmacy Guide</Link>
+              </li>
+              <li>
                 <Link href="/contact" className="text-text-body hover:text-accent-light transition-colors">Contact Us</Link>
               </li>
             </ul>
@@ -108,6 +111,9 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/tools/qr-code-generator" className="text-text-body hover:text-accent-light transition-colors">QR Code Generator</Link>
+              </li>
+              <li>
+                <Link href="/tools/pharmacy-qr-poster" className="text-text-body hover:text-accent-light transition-colors">Pharmacy QR Poster</Link>
               </li>
               <li>
                 <Link href="/tools/salary-calculator" className="text-text-body hover:text-accent-light transition-colors">Salary Calculator</Link>

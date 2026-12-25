@@ -69,6 +69,13 @@ const TOOLS = [
     category: 'Utility'
   },
   {
+    id: 'pharmacy-qr-poster',
+    name: 'Pharmacy QR Code Poster',
+    description: 'Print a free A4 pharmacy counter QR code poster with licence, pharmacist, and website details plus a readiness checklist.',
+    icon: QrCode,
+    category: 'Utility'
+  },
+  {
     id: 'invoice-generator',
     name: 'Invoice Generator',
     description: 'Create, preview, and download professional PDF invoices.',

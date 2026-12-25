@@ -1,4 +1,5 @@
 import { SITE } from "./site";
+import { PHARMACY_RULE } from "./pharmacyRule";
 
 export interface BlogPost {
   slug: string;
@@ -13,6 +14,9 @@ export interface BlogPost {
   };
   tableOfContents: { id: string; title: string; level: number }[];
   faqs: { question: string; answer: string }[];
+  alternates?: {
+    languages: Record<string, string>;
+  };
 }
 
 export const blogPosts: BlogPost[] = [
@@ -1394,6 +1398,218 @@ export const blogPosts: BlogPost[] = [
       <h2 id="search-visibility">5. Organic Search on Your Own Export Website</h2>
       <p>Importers frequently search Google for specific product combinations (material, finish, and application) alongside supplier country terms. Dedicated category pages with clear descriptions, dimensions, finish options, and FAQ answers help your own site appear for buyers researching suppliers directly—and reinforce trust when prospects check your company after a trade show or outreach email.</p>
       <p>Review our <a href="/website-development-for-brass-industry">Moradabad brass &amp; handicraft exporter website page</a>, explore <a href="/services/ecommerce-development-moradabad">B2B catalog &amp; ecommerce development</a>, or <a href="/contact">talk with Warsi WebWorks</a> about building an export-ready site.</p>
+    `
+  },
+  {
+    slug: "up-fsda-pharmacy-website-rule-2026",
+    title: "UP FSDA Pharmacy Website Rule (2026): Press Reports & Checklist",
+    excerpt: "According to press reports, UP FSDA directed retail and hospital pharmacies to run a public website with weekly stock updates and a counter QR code. Summary, enforcement updates, checklist, and what remains unclear.",
+    category: "Business",
+    date: "December 25, 2026",
+    author: {
+      name: SITE.founderName,
+      role: SITE.founderTitle
+    },
+    alternates: {
+      languages: {
+        en: "/blog/up-fsda-pharmacy-website-rule-2026",
+        hi: "/up-fsda-medical-store-website-hindi",
+        "x-default": "/blog/up-fsda-pharmacy-website-rule-2026",
+      },
+    },
+    tableOfContents: [
+      { id: "quick-answer", title: "Quick Answer", level: 2 },
+      { id: "requirements-table", title: "Reported Requirements: Medical Store vs Hospital Pharmacy", level: 2 },
+      { id: "readiness-checklist", title: "Practical Readiness Checklist", level: 2 },
+      { id: "enforcement-updates", title: "Reported Enforcement Updates (UP & Amroha)", level: 2 },
+      { id: "what-is-unclear", title: "What Is Still Unclear", level: 2 },
+      { id: "sources", title: "Linked Press Sources", level: 2 }
+    ],
+    faqs: [
+      {
+        question: "What was the reported order date and effective date for the UP FSDA website rule?",
+        answer: `According to press reports, the directive was issued on ${PHARMACY_RULE.reportedOrderDate} and was reported to take effect from ${PHARMACY_RULE.reportedEffectiveDate}. Always confirm the signed order and any district-level deadlines directly with your district Drug Inspector.`
+      },
+      {
+        question: "Does this rule require a pharmacy to sell medicines online?",
+        answer: "No. Based on press reports, this is a public disclosure rule—requiring licence details, pharmacist details, weekly stock updates, and a counter QR code—not an online checkout or delivery requirement."
+      },
+      {
+        question: "Do standalone retail medical stores have to display PTR and PTC prices?",
+        answer: "Reports disagree. Most press reports focus PTR and PTC disclosure on hospital pharmacies, whereas a 12 October 2026 TeamLease RegTech summary listed PTR/PTC for retail pharmacies too. Confirm directly with your district Drug Inspector."
+      },
+      {
+        question: "Is there a Hindi version of this guide and a printable QR poster?",
+        answer: "Yes. Read the plain-Hindi guide for chemists and hospital pharmacies at /up-fsda-medical-store-website-hindi, and generate a free printable A4 counter poster at /tools/pharmacy-qr-poster."
+      }
+    ],
+    content: `
+      <p><em>Last checked: ${PHARMACY_RULE.lastChecked}. ${PHARMACY_RULE.disclaimer}</em></p>
+
+      <h2 id="quick-answer">Quick Answer</h2>
+      <p>According to press reports, the Uttar Pradesh Food Safety and Drug Administration (UP FSDA) issued a directive on ${PHARMACY_RULE.reportedOrderDate} asking retail medical stores and hospital pharmacies across UP to maintain a public website from ${PHARMACY_RULE.reportedEffectiveDate}, displaying licence and pharmacist details, a weekly stock list, and a counter QR code. It is disclosure-only and does not require selling online.</p>
+      <p>Read this guide in Hindi: <a href="/up-fsda-medical-store-website-hindi">UP FSDA मेडिकल स्टोर और अस्पताल फार्मेसी वेबसाइट नियम</a>.</p>
+
+      <h2 id="requirements-table">Reported Requirements: Medical Store vs Hospital Pharmacy</h2>
+      <p>The table below summarizes what press and regulatory reports describe. The signed official order has not been independently reviewed here, so verify every item with your district Drug Inspector.</p>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Reported Item</th>
+              <th>Medical Store (Retail)</th>
+              <th>Hospital Pharmacy</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${PHARMACY_RULE.requirements
+              .map(
+                (r) =>
+                  `<tr><td><strong>${r.item}</strong>${r.note ? `<br /><small>${r.note}</small>` : ""}</td><td>${r.medicalStore}</td><td>${r.hospitalPharmacy}</td></tr>`
+              )
+              .join("\n            ")}
+          </tbody>
+        </table>
+      </div>
+      <p>Need a clear explanation of purchase and patient prices? See <a href="/blog/ptr-ptc-mrp-hospital-medicine-price">PTR, PTC &amp; MRP Explained for Hospital Pharmacies</a>.</p>
+
+      <h2 id="readiness-checklist">Practical Readiness Checklist</h2>
+      <ol>
+        ${PHARMACY_RULE.checklist.map((item) => `<li>${item.label}</li>`).join("\n        ")}
+      </ol>
+      <p>Create your printable A4 counter standee right in your browser (no login or upload required) with our <a href="/tools/pharmacy-qr-poster">Free Pharmacy QR Code Poster Generator</a>.</p>
+
+      <h2 id="enforcement-updates">Reported Enforcement Updates (UP &amp; Amroha)</h2>
+      <p>Press reports indicate inspections and notices have begun in parts of Uttar Pradesh, including Amroha near Moradabad:</p>
+      <ul>
+        ${PHARMACY_RULE.enforcementReports
+          .map(
+            (e) =>
+              `<li><strong>${e.date} — ${e.area}:</strong> ${e.summary} (<a href="${e.sourceUrl}" target="_blank" rel="noopener noreferrer">${e.sourceName}</a>)</li>`
+          )
+          .join("\n        ")}
+      </ul>
+
+      <h2 id="what-is-unclear">What Is Still Unclear</h2>
+      <ul>
+        <li><strong>Circular / Order number:</strong> ${PHARMACY_RULE.circularNote}</li>
+        <li><strong>Retail PTR &amp; PTC conflict:</strong> Most press coverage emphasizes PTR/PTC medicine price disclosure for hospital pharmacies, while the 12 October 2026 TeamLease RegTech summary also listed PTR/PTC under retail pharmacy requirements. Check with your district Drug Inspector before publishing or omitting prices.</li>
+        <li><strong>Industry association objection:</strong> Pharmabiz (13 October 2026) reported that the Uttar Pradesh Chemists and Druggists Association (UPCDA) raised concerns over the cost and administrative burden on small and rural chemists. Requirements may change or be clarified.</li>
+        <li><strong>Telemedicine is separate:</strong> Online doctor consultations and telemedicine are not part of this reported UP FSDA website rule; they are governed separately under India's 2020 Telemedicine Practice Guidelines.</li>
+        <li><strong>No guidance on sharing a licence or stock:</strong> We make no claim about whether a medical store and a hospital may share a single drug licence, website, or stock list. Because drug licences are premises-specific, seek confirmation from your district Drug Inspector or a qualified legal advisor.</li>
+      </ul>
+
+      <h2 id="sources">Linked Press Sources</h2>
+      <ul>
+        ${PHARMACY_RULE.sources
+          .map(
+            (s) =>
+              `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name}</a> (${s.date}) — ${s.note}</li>`
+          )
+          .join("\n        ")}
+      </ul>
+
+      <p><strong>Need help setting up a pharmacy or hospital disclosure website?</strong> <a href="/contact">Contact Warsi WebWorks</a> to discuss requirements in Moradabad, Amroha, Rampur, Sambhal, and nearby districts.</p>
+      <p><small><em>${PHARMACY_RULE.disclaimer} Last checked: ${PHARMACY_RULE.lastChecked}.</em></small></p>
+    `
+  },
+  {
+    slug: "ptr-ptc-mrp-hospital-medicine-price",
+    title: "PTR, PTC & MRP Explained for Hospital Pharmacies (Sample Table)",
+    excerpt: "Plain-language guide to PTR (Price to Retailer), PTC (Price to Consumer), and MRP for hospital pharmacy medicine price disclosure, with a clearly labelled fictional sample table.",
+    category: "Business",
+    date: "December 25, 2026",
+    author: {
+      name: SITE.founderName,
+      role: SITE.founderTitle
+    },
+    tableOfContents: [
+      { id: "definitions", title: "What PTR, PTC, and MRP Mean", level: 2 },
+      { id: "disclosure-not-price-fixing", title: "Disclosure Only — Not Price Fixing", level: 2 },
+      { id: "sample-table", title: "Sample Illustrative Table (Fictional Data)", level: 2 },
+      { id: "next-steps", title: "Related Guides & Free QR Poster", level: 2 }
+    ],
+    faqs: [
+      {
+        question: "What is the difference between PTR, PTC, and MRP?",
+        answer: "PTR (Price to Retailer) is the wholesale price billed to the pharmacy or hospital (before retail margin). PTC (Price to Consumer) is the actual price charged to the patient. MRP (Maximum Retail Price) is the printed ceiling price on the pack, inclusive of taxes."
+      },
+      {
+        question: "Does the reported UP FSDA disclosure rule fix medicine prices?",
+        answer: "No. According to press reports, the rule requires disclosing prices transparently—it does not set or change medicine prices. Existing DPCO and NPPA price-control rules continue to apply independently."
+      },
+      {
+        question: "Are the numbers in the sample table real medicine prices?",
+        answer: "No. The sample table on this page uses completely fictional manufacturer names, brands, and rupee figures solely to illustrate the column layout."
+      }
+    ],
+    content: `
+      <p><em>Last checked: ${PHARMACY_RULE.lastChecked}. ${PHARMACY_RULE.disclaimer}</em></p>
+
+      <p>Following press reports on UP FSDA hospital pharmacy price-disclosure checks, many hospital administrators have asked what <strong>PTR</strong>, <strong>PTC</strong>, and <strong>MRP</strong> mean and how to lay them out clearly on a public webpage.</p>
+
+      <h2 id="definitions">What PTR, PTC, and MRP Mean</h2>
+      <ul>
+        <li><strong>PTR (Price to Retailer):</strong> The purchase rate at which the distributor or stockist supplies the medicine to the hospital pharmacy or retailer.</li>
+        <li><strong>PTC (Price to Consumer):</strong> The actual price billed to the patient by the pharmacy for that item.</li>
+        <li><strong>MRP (Maximum Retail Price):</strong> The maximum printed price on the medicine strip, vial, or pack, inclusive of applicable taxes.</li>
+      </ul>
+
+      <h2 id="disclosure-not-price-fixing">Disclosure Only — Not Price Fixing</h2>
+      <p>According to press reports (<a href="https://www.bwhealthcareworld.com/article/up-mandates-hospitals-to-disclose-medicine-purchase-and-selling-prices-636738" target="_blank" rel="noopener noreferrer">BW Healthcare World</a>), the reported directive focuses on <strong>price transparency</strong>—making purchase (PTR) and patient selling (PTC) prices visible to patients. It does not itself fix medicine prices. Existing Drug Price Control Order (DPCO) and National Pharmaceutical Pricing Authority (NPPA) rules continue to apply separately.</p>
+      <p>Whether standalone retail medical stores must also show PTR and PTC is disputed across press reports; see our <a href="/blog/up-fsda-pharmacy-website-rule-2026">full UP FSDA rule summary</a> and confirm with your district Drug Inspector.</p>
+
+      <h2 id="sample-table">Sample Illustrative Table (Fictional Data)</h2>
+      <p><strong>Sample / fictional data for illustration only.</strong> All manufacturers, brands, and rupee values below are invented placeholders to show a readable column layout:</p>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Manufacturer</th>
+              <th>Brand</th>
+              <th>Generic</th>
+              <th>PTR (₹)</th>
+              <th>MRP (₹)</th>
+              <th>PTC (₹)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Example Pharma Co. (Fictional)</td>
+              <td>SampleDol-500 (Demo)</td>
+              <td>Paracetamol 500 mg (10 tabs)</td>
+              <td>10.50</td>
+              <td>20.00</td>
+              <td>18.00</td>
+            </tr>
+            <tr>
+              <td>Demo MedLabs Ltd. (Fictional)</td>
+              <td>SamplePraz-40 (Demo)</td>
+              <td>Pantoprazole 40 mg (10 tabs)</td>
+              <td>28.00</td>
+              <td>95.00</td>
+              <td>65.00</td>
+            </tr>
+            <tr>
+              <td>Illustrative Health (Fictional)</td>
+              <td>SampleCip-500 (Demo)</td>
+              <td>Ciprofloxacin 500 mg (10 tabs)</td>
+              <td>24.00</td>
+              <td>48.00</td>
+              <td>42.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="next-steps">Related Guides &amp; Free QR Poster</h2>
+      <ul>
+        <li><a href="/blog/up-fsda-pharmacy-website-rule-2026">UP FSDA Pharmacy Website Rule (2026): Press Reports &amp; Checklist</a></li>
+        <li><a href="/up-fsda-medical-store-website-hindi">हिंदी गाइड: यूपी एफएसडीए मेडिकल स्टोर व अस्पताल फार्मेसी वेबसाइट नियम</a></li>
+        <li><a href="/tools/pharmacy-qr-poster">Free Printable Pharmacy QR Code Poster Generator</a></li>
+        <li><a href="/contact">Contact Warsi WebWorks</a> to discuss setting up a hospital pharmacy disclosure website.</li>
+      </ul>
+      <p><small><em>${PHARMACY_RULE.disclaimer} Last checked: ${PHARMACY_RULE.lastChecked}.</em></small></p>
     `
   }
 ];

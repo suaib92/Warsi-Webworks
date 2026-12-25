@@ -18,6 +18,7 @@ const TOOLS = [
   "css-gradient-generator",
   "resume-builder",
   "cover-letter-generator",
+  "pharmacy-qr-poster",
 ];
 
 const INDUSTRY_ROUTES = [
@@ -62,10 +63,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/contact`, lastModified: CONTENT_UPDATED_DATE },
     { url: `${base}/services`, lastModified: SITE_LAST_MODIFIED },
     { url: `${base}/locations`, lastModified: CONTENT_UPDATED_DATE },
+    { url: `${base}/up-fsda-medical-store-website-hindi`, lastModified: CONTENT_UPDATED_DATE },
     { url: `${base}/tools`, lastModified: SITE_LAST_MODIFIED },
     ...TOOLS.map((tool) => ({
       url: `${base}/tools/${tool}`,
-      lastModified: tool === "website-cost-calculator" ? CONTENT_UPDATED_DATE : SITE_LAST_MODIFIED,
+      lastModified: tool === "website-cost-calculator" || tool === "pharmacy-qr-poster" ? CONTENT_UPDATED_DATE : SITE_LAST_MODIFIED,
     })),
     ...moradabadServiceSlugs.map((slug) => ({
       url: `${base}/services/${slug}`,

@@ -43,6 +43,14 @@ const SEO_OVERRIDES: Record<string, { title: string; description: string }> = {
     title: "Technical SEO Checklist for New Websites | Warsi WebWorks",
     description: "Check crawling, indexing, performance and structured data before launching a new website, with this technical SEO checklist.",
   },
+  "up-fsda-pharmacy-website-rule-2026": {
+    title: "UP FSDA Pharmacy Website Rule 2026 | Warsi WebWorks",
+    description: "What UP press reports say about the pharmacy website, weekly stock, QR code and hospital PTR/PTC rule, with checklist, sources and open questions.",
+  },
+  "ptr-ptc-mrp-hospital-medicine-price": {
+    title: "PTR, PTC & MRP Explained for Hospitals | Warsi WebWorks",
+    description: "Plain guide to PTR, PTC and MRP for UP hospital pharmacies, including a labelled sample price table and notes on disclosure versus price control.",
+  },
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -61,7 +69,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title,
     description,
     alternates: {
-      canonical: `https://warsiwebworks.com/blog/${slug}`
+      canonical: `https://warsiwebworks.com/blog/${slug}`,
+      ...(post.alternates?.languages ? { languages: post.alternates.languages } : {}),
     },
     openGraph: {
       title,

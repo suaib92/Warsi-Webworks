@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Calculator, Briefcase, FileText, Type, Palette, UserCircle, CreditCard, Hash, QrCode, FileEdit } from 'lucide-react';
 
-type ToolID = 'website-cost' | 'salary' | 'qr-code' | 'invoice' | 'business-name' | 'json' | 'word-counter' | 'css-gradient' | 'resume' | 'cover-letter';
+type ToolID = 'website-cost' | 'salary' | 'qr-code' | 'pharmacy-qr' | 'invoice' | 'business-name' | 'json' | 'word-counter' | 'css-gradient' | 'resume' | 'cover-letter';
 
 interface RelatedToolsProps {
   relatedToolIds: ToolID[];
@@ -11,6 +11,7 @@ const TOOLS_DATA: Record<ToolID, { name: string; href: string; icon: React.React
   'website-cost': { name: 'Cost Calculator', href: '/tools/website-cost-calculator', icon: <Calculator size={20} />, desc: 'Estimate dev costs' },
   'salary': { name: 'Salary Calculator', href: '/tools/salary-calculator', icon: <CreditCard size={20} />, desc: 'Gross to net pay' },
   'qr-code': { name: 'QR Code Generator', href: '/tools/qr-code-generator', icon: <QrCode size={20} />, desc: 'Free SVG/PNG codes' },
+  'pharmacy-qr': { name: 'Pharmacy QR Poster', href: '/tools/pharmacy-qr-poster', icon: <QrCode size={20} />, desc: 'Printable A4 counter poster' },
   'invoice': { name: 'Invoice Generator', href: '/tools/invoice-generator', icon: <FileText size={20} />, desc: 'Create PDF invoices' },
   'business-name': { name: 'Name Generator', href: '/tools/business-name-generator', icon: <Type size={20} />, desc: 'Brandable names' },
   'json': { name: 'JSON Formatter', href: '/tools/json-formatter', icon: <Hash size={20} />, desc: 'Validate & format' },

@@ -33,7 +33,7 @@ export default function ToolLayout({ children, title, description }: ToolLayoutP
         <div className="bg-accent/10 border border-accent/20 rounded-2xl p-8 md:p-12 text-center mb-16">
           <h2 className="text-2xl md:text-3xl font-bold mb-4 text-text-primary">Need this built professionally?</h2>
           <p className="text-text-body mb-8 max-w-2xl mx-auto">
-            Warsi WebWorks is a premium agency specializing in high-performance web applications, ecommerce, and corporate websites. Let&apos;s build something amazing together.
+            Warsi WebWorks is a Moradabad web development studio building React and Next.js websites, online stores, and business web apps.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link 
